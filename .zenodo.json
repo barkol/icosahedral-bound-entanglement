@@ -1,0 +1,34 @@
+{
+ "upload_type": "dataset",
+ "title": "Data and code for: Icosahedral symmetry and separability of a bound entangled two-qutrit family certified on a superconducting processor",
+ "license": "cc-by-4.0",
+ "description": "<p>Data and code supporting the article <em>Icosahedral symmetry and separability of a bound entangled two-qutrit family certified on a superconducting processor</em> (K. Bartkiewicz, P. Tulewicz, F. Nori, submitted to Physical Review Research). The companion article <em>Partial-transpose moments as spin-chirality correlators</em> has its own repository, https://github.com/barkol/pt-moments-chirality-correlators.</p><p>The deposit contains the measured bit strings and counts of the experiment on ibm_aachen (job db0cks6p9f3c73dakfeg) and of the two experiments on ibm_kingston (purification and the twirl applied by gates), with the transpiled circuits, calibration snapshots, design tables and the analysis plan; the analysis, audit and figure code with their archived outputs; and two documents with extended derivations and additional results (docs/). <code>reproduce.sh</code> recomputes every number that comes from hardware data or from a simulation and compares it with the archived copy; <code>VERIFICATION.md</code> records such a run; <code>MANIFEST.sha256</code> lists the SHA-256 checksum of every file.</p>",
+ "creators": [
+  {
+   "name": "Bartkiewicz, Karol",
+   "orcid": "0000-0002-5355-7756",
+   "affiliation": "Institute of Spintronics and Quantum Information, Faculty of Physics and Astronomy, Adam Mickiewicz University, Poznań, Poland"
+  },
+  {
+   "name": "Tulewicz, Patrycja",
+   "orcid": "0000-0002-7180-4490",
+   "affiliation": "Institute of Spintronics and Quantum Information, Faculty of Physics and Astronomy, Adam Mickiewicz University, Poznań, Poland; Poznan Supercomputing and Networking Center, Institute of Bioorganic Chemistry, Polish Academy of Sciences, Poznań, Poland"
+  },
+  {
+   "name": "Nori, Franco",
+   "orcid": "0000-0003-3682-7432",
+   "affiliation": "Theoretical Quantum Physics Laboratory, RIKEN Cluster for Pioneering Research, Wako-shi, Saitama, Japan; Department of Physics, University of Michigan, Ann Arbor, Michigan, USA"
+  }
+ ],
+ "keywords": [
+  "bound entanglement",
+  "realignment criterion",
+  "product-vector gap",
+  "icosahedral symmetry",
+  "unextendible product basis",
+  "superconducting qubits",
+  "IBM Quantum",
+  "entanglement certification"
+ ],
+ "notes": "Funding: Polish National Science Centre, Maestro Grant No. DEC-2019/34/A/ST2/00081 (K.B., P.T.); EuroHPC JU, Horizon Europe Grant No. 101194322 (QEC4QEA), co-funded by NCBiR, Decision No. DWM/EuroHPC/2023/429/2025 (K.B., P.T.); JST CREST Quantum Frontiers JPMJCR24I2, Q-LEAP, Moonshot R&D JPMJMS2061 and ASPIRE JPMJAP2513 (F.N.). We acknowledge the use of IBM Quantum services. Licences: code (*.py, *.sh) MIT License (LICENSE-CODE-MIT.txt); data, figures and documents CC BY 4.0 (LICENSE-DATA-CC-BY-4.0.txt)."
+}

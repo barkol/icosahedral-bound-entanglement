@@ -1,0 +1,11 @@
+{
+ "taken_utc": "2026-10-04T10:52:01.457003+00:00",
+ "backend": "ibm_aachen",
+ "read_instance": "ibm-account",
+ "last_update_date": "2026-10-04 12:26:16+02:00",
+ "usage": {
+  "usage_consumed_seconds": 304,
+  "usage_limit_seconds": 350,
+  "usage_remaining_seconds": 46
+ }
+}

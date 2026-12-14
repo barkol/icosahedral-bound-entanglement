@@ -1,0 +1,23 @@
+{
+ "job_id": "db12j6p4b8bs73aaofa0",
+ "plan_hash": "7d80796d56dbbcac7dddeb9befb2a01c7d1b82119e57d9935157e1e613629327",
+ "created": "2026-10-04 12:25:31.349134+02:00",
+ "metrics": {
+  "caller": "qiskit_ibm_runtime~sampler.py",
+  "qiskit_version": "qiskit_ibm_runtime-0.46.1,qiskit-2.4.1*,qiskit_aer-0.17.2,qiskit_experiments-0.13.0,qiskit_machine_learning-0.9.0",
+  "timestamps": {
+   "created": "2026-10-04T10:25:31.349134Z",
+   "finished": "2026-10-04T10:26:26.705472Z",
+   "running": "2026-10-04T10:25:33.908655Z"
+  },
+  "bss": {
+   "seconds": 38
+  },
+  "usage": {
+   "quantum_seconds": 38,
+   "seconds": 38,
+   "status": "complete"
+  }
+ },
+ "usage_seconds": 38
+}

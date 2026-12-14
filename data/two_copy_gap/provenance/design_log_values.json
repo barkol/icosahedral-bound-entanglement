@@ -1,0 +1,39 @@
+{
+ "two_copy_experiment": {
+  "isa_single_tile_vs_logical_max_abs_dp": 6.9e-09,
+  "isa_tolerance": 1e-07,
+  "connected_9_qubit_subsets_after_filters": 2556,
+  "final_tile_selection": {
+   "time_utc": "2026-10-04T10:15:00Z",
+   "n9": 9,
+   "n4": 4,
+   "active_qubits": 97,
+   "cost9": [
+    0.53,
+    0.613,
+    0.629,
+    0.639,
+    0.701,
+    0.703,
+    0.76,
+    0.764,
+    0.776
+   ]
+  }
+ },
+ "null_control": {
+  "angle_screen_F0_aer_8x8": {
+   "min": 0.0159,
+   "median": 0.0288,
+   "max": 0.0423
+  },
+  "probe_overlaps_p_i": [
+   0.5728,
+   0.1024,
+   0.0144,
+   0.3104
+  ],
+  "F_numeric_200_starts": -6.4e-14
+ },
+ "note": "Values written to the design logs of the two jobs (tile selection, plan construction, choice of the null-target angles, null target); recorded here because the logs are not part of the repository."
+}

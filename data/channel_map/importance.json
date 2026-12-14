@@ -1,0 +1,220 @@
+{
+ "opis": "Waznosc cech klasyfikatora RF z podzialem grupowym (zadanie 7c, sekcja SI \"Physical interpretation\").\n\n(a) waznosc permutacyjna na zbiorze testowym (held-out, ziarno 42, fold 0 StratifiedGroupKFold jak w\n    grupowy.py); miary: spadek ROC AUC i spadek recall przy progu zerowego FP (T_rf), 30 permutacji;\n    dodatkowo waznosc grupowa (S1+S2, G1+G2, D1+D2, C3+C4), bo cechy sa silnie skorelowane;\n(b) ROC AUC pojedynczej cechy na pelnym zbiorze z certyfikatem (13 428 stanow), AUC symetryzowane\n    max(AUC, 1-AUC) z kierunkiem;\n(c) najwieksze wspolczynniki Lasso (LR L1 na cechach wielomianowych stopnia 2) z rys1g_dane.npz.\nKontrola: model z rys1g_modele.pkl na odtworzonym X_te daje dokladnie h_rf.\nWynik: waznosc.json, log: waznosc.log.",
+ "test": {
+  "n": 2687,
+  "n_BE": 1186,
+  "n_SEP": 1501,
+  "AUC": 0.9989161244948561,
+  "recall_przy_T": 0.5295109612141653,
+  "FP_przy_T": 0,
+  "T_rf": 0.998
+ },
+ "permutacyjna": {
+  "S1": {
+   "dAUC_mean": 0.11468582496435761,
+   "dAUC_std": 0.005263934589228534,
+   "drecall_mean": 0.36582349634626193,
+   "drecall_std": 0.008054324139022549,
+   "FP_mean": 0.6666666666666666
+  },
+  "S2": {
+   "dAUC_mean": 0.0314900708877237,
+   "dAUC_std": 0.0016550458032123865,
+   "drecall_mean": 0.3538504777965149,
+   "drecall_std": 0.008739012833454752,
+   "FP_mean": 0.0
+  },
+  "G1": {
+   "dAUC_mean": 0.0034492088654406007,
+   "dAUC_std": 0.0005412534175538331,
+   "drecall_mean": 0.46987071388420465,
+   "drecall_std": 0.006454277726546293,
+   "FP_mean": 0.0
+  },
+  "G2": {
+   "dAUC_mean": 0.004008981832984456,
+   "dAUC_std": 0.0005524984448084027,
+   "drecall_mean": 0.43493535694210245,
+   "drecall_std": 0.00738623403575759,
+   "FP_mean": 0.0
+  },
+  "D1": {
+   "dAUC_mean": 0.0027217287032552996,
+   "dAUC_std": 0.00048343645333107706,
+   "drecall_mean": 0.43293985385047773,
+   "drecall_std": 0.007077051971043035,
+   "FP_mean": 0.0
+  },
+  "D2": {
+   "dAUC_mean": 0.0038629484035188548,
+   "dAUC_std": 0.0004479620114484126,
+   "drecall_mean": 0.40598650927487356,
+   "drecall_std": 0.007875860747162488,
+   "FP_mean": 0.0
+  },
+  "C3": {
+   "dAUC_mean": 0.004820245375108693,
+   "dAUC_std": 0.0007782154554092229,
+   "drecall_mean": 0.4186340640809444,
+   "drecall_std": 0.008498192036391714,
+   "FP_mean": 0.0
+  },
+  "C4": {
+   "dAUC_mean": 0.00470651194126153,
+   "dAUC_std": 0.000609417450390208,
+   "drecall_mean": 0.4139123102866779,
+   "drecall_std": 0.007542644340547529,
+   "FP_mean": 0.0
+  },
+  "S1+S2": {
+   "dAUC_mean": 0.2509353423368868,
+   "dAUC_std": 0.007965745396359566,
+   "drecall_mean": 0.45222034851039905,
+   "drecall_std": 0.006061971765955218,
+   "FP_mean": 0.13333333333333333
+  },
+  "G1+G2": {
+   "dAUC_mean": 0.009751172068536611,
+   "dAUC_std": 0.0010083107727759512,
+   "drecall_mean": 0.4924395727937043,
+   "drecall_std": 0.004285447657541592,
+   "FP_mean": 0.0
+  },
+  "D1+D2": {
+   "dAUC_mean": 0.004999449495726826,
+   "dAUC_std": 0.0005926104011796414,
+   "drecall_mean": 0.4772062956717257,
+   "drecall_std": 0.004453574940415735,
+   "FP_mean": 0.0
+  },
+  "C3+C4": {
+   "dAUC_mean": 0.03326900484930597,
+   "dAUC_std": 0.0020278989983504025,
+   "drecall_mean": 0.41750983698707145,
+   "drecall_std": 0.00665724959020913,
+   "FP_mean": 0.0
+  }
+ },
+ "n_permutacji": 30,
+ "AUC_pojedynczej_cechy": {
+  "S1": {
+   "AUC_raw": 0.8875875393612236,
+   "AUC": 0.8875875393612236,
+   "kierunek": "wieksza => BE",
+   "zero_wariancji_BE": false
+  },
+  "S2": {
+   "AUC_raw": 0.47140838956365266,
+   "AUC": 0.5285916104363473,
+   "kierunek": "mniejsza => BE",
+   "zero_wariancji_BE": false
+  },
+  "G1": {
+   "AUC_raw": 0.6316547458389563,
+   "AUC": 0.6316547458389563,
+   "kierunek": "wieksza => BE",
+   "zero_wariancji_BE": false
+  },
+  "G2": {
+   "AUC_raw": 0.7410545659019343,
+   "AUC": 0.7410545659019343,
+   "kierunek": "wieksza => BE",
+   "zero_wariancji_BE": false
+  },
+  "D1": {
+   "AUC_raw": 0.5086843904633378,
+   "AUC": 0.5086843904633378,
+   "kierunek": "wieksza => BE",
+   "zero_wariancji_BE": false
+  },
+  "D2": {
+   "AUC_raw": 0.39255488079172285,
+   "AUC": 0.6074451192082772,
+   "kierunek": "mniejsza => BE",
+   "zero_wariancji_BE": false
+  },
+  "C3": {
+   "AUC_raw": 0.2990567251461988,
+   "AUC": 0.7009432748538011,
+   "kierunek": "mniejsza => BE",
+   "zero_wariancji_BE": false
+  },
+  "C4": {
+   "AUC_raw": 0.2998989541160594,
+   "AUC": 0.7001010458839406,
+   "kierunek": "mniejsza => BE",
+   "zero_wariancji_BE": false
+  }
+ },
+ "C34_zero": {
+  "BE_C34_zero": 0.5592105263157895,
+  "SEP_C34_zero": 0.5366666666666666,
+  "BE_C34_zero_per_rodzina": {
+   "Chess": 1.0,
+   "Horo": 0.0,
+   "MN_Chess": 1.0,
+   "MN_Horo": 0.0,
+   "MN_Pyramid": 1.0,
+   "MN_Tiles": 1.0,
+   "Mixed": 0.0,
+   "Pyramid": 1.0,
+   "Tiles": 1.0
+  }
+ },
+ "lasso": {
+  "niezerowe": 22,
+  "wszystkie": 44,
+  "top": [
+   {
+    "cecha": "S1",
+    "wsp": 3.679781160563101
+   },
+   {
+    "cecha": "G1 C4",
+    "wsp": -1.7473410842328152
+   },
+   {
+    "cecha": "C4^2",
+    "wsp": -1.5210791704041138
+   },
+   {
+    "cecha": "G2",
+    "wsp": 1.227276855114853
+   },
+   {
+    "cecha": "S2 C3",
+    "wsp": -1.0622016443825821
+   },
+   {
+    "cecha": "S1 G2",
+    "wsp": -1.0022054075612101
+   },
+   {
+    "cecha": "D2 C3",
+    "wsp": -0.9648130189379783
+   },
+   {
+    "cecha": "C3^2",
+    "wsp": 0.9053423072834781
+   },
+   {
+    "cecha": "S2 D1",
+    "wsp": -0.9011167652833296
+   },
+   {
+    "cecha": "D2",
+    "wsp": -0.8710569451040281
+   }
+  ]
+ },
+ "rf_MDI": {
+  "S1": 0.2445751750793118,
+  "S2": 0.18750359241733847,
+  "G1": 0.08478322140962424,
+  "G2": 0.11135280362210596,
+  "D1": 0.07524651202862144,
+  "D2": 0.09668914598045045,
+  "C3": 0.10238487966070241,
+  "C4": 0.09746466980184519
+ }
+}

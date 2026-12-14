@@ -1,0 +1,15 @@
+variant,W,z_W,lambda,z_lambda,independent_code
+planned analysis,1.0211,27.7,0.012,25.2,False
+maximum likelihood ($\rho \geq 0$),1.0204,32.6,0.0124,31.1,False
+two-stage bootstrap (tile population),1.0211,7.6,0.012,5.2,False
+no readout mitigation,0.9969,-5.2,0.0152,32.0,False
+readout error rates $\times 0.8$,1.0161,24.5,0.0127,25.9,False
+readout error rates $\times 1.2$,1.0261,36.0,0.0113,22.8,False
+readout error rates $\times 1.5$,1.0339,41.9,0.0097,19.7,False
+$p = 0.06$,1.0854,107.4,0.0027,5.4,False
+$p = 0.16$,1.005,6.6,0.0143,30.2,False
+independent reconstruction,1.0213,24.7,0.012,28.6,True
+qubit 127 with provider calibration,1.0221,27.8,0.0113,23.9,True
+calibration circuits 1 and 70 only,1.019,22.6,0.0125,28.6,True
+calibration circuits 139 and 208 only,1.0183,21.3,0.0124,25.2,True
+"without $|\psi_i\rangle$ slots on tiles 6, 13, 22",1.0239,27.5,0.0138,33.0,True

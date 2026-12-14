@@ -1,0 +1,161 @@
+{
+ "calibration_last_update": "2026-12-10 15:18:05+01:00",
+ "tiles": [
+  {
+   "tile": 0,
+   "qubits": [
+    15,
+    19,
+    35,
+    34,
+    33,
+    32
+   ],
+   "max_readout_error": 0.019287109375,
+   "min_T1_us": 254.96691706747598,
+   "min_T2_us": 246.17785433934648,
+   "max_cz_error": 0.0033129404199379042,
+   "analysed": true,
+   "within_thresholds": true
+  },
+  {
+   "tile": 1,
+   "qubits": [
+    69,
+    70,
+    71,
+    58,
+    51,
+    50
+   ],
+   "max_readout_error": 0.0181884765625,
+   "min_T1_us": 254.8799292974792,
+   "min_T2_us": 130.50805523369365,
+   "max_cz_error": 0.0016052407234292132,
+   "analysed": true,
+   "within_thresholds": true
+  },
+  {
+   "tile": 2,
+   "qubits": [
+    73,
+    74,
+    75,
+    59,
+    55,
+    54
+   ],
+   "max_readout_error": 0.018798828125,
+   "min_T1_us": 261.0610468523676,
+   "min_T2_us": 84.97259011038808,
+   "max_cz_error": 0.0017748454732966212,
+   "analysed": true,
+   "within_thresholds": true
+  },
+  {
+   "tile": 3,
+   "qubits": [
+    47,
+    57,
+    67,
+    66,
+    65,
+    77
+   ],
+   "max_readout_error": 0.022216796875,
+   "min_T1_us": 149.08444360485925,
+   "min_T2_us": 197.54723408582007,
+   "max_cz_error": 0.0022780313828648924,
+   "analysed": true,
+   "within_thresholds": true
+  },
+  {
+   "tile": 4,
+   "qubits": [
+    109,
+    108,
+    107,
+    106,
+    105,
+    104
+   ],
+   "max_readout_error": 0.015380859375,
+   "min_T1_us": 154.60254815799186,
+   "min_T2_us": 109.5983221367424,
+   "max_cz_error": 0.0015627768183628932,
+   "analysed": true,
+   "within_thresholds": true
+  },
+  {
+   "tile": 5,
+   "qubits": [
+    23,
+    16,
+    3,
+    2,
+    1,
+    0
+   ],
+   "max_readout_error": 0.0155029296875,
+   "min_T1_us": 167.1365937491386,
+   "min_T2_us": 72.48868457770104,
+   "max_cz_error": 0.0046061891755713735,
+   "analysed": true,
+   "within_thresholds": true
+  },
+  {
+   "tile": 6,
+   "qubits": [
+    138,
+    151,
+    150,
+    149,
+    148,
+    147
+   ],
+   "max_readout_error": 0.0179443359375,
+   "min_T1_us": 155.21111487059468,
+   "min_T2_us": 111.07041646305066,
+   "max_cz_error": 0.003789985528556389,
+   "analysed": false,
+   "within_thresholds": true
+  },
+  {
+   "tile": 7,
+   "qubits": [
+    45,
+    44,
+    43,
+    42,
+    41,
+    40
+   ],
+   "max_readout_error": 0.02001953125,
+   "min_T1_us": 170.2956247873679,
+   "min_T2_us": 70.69223417781161,
+   "max_cz_error": 0.0029511194992642986,
+   "analysed": true,
+   "within_thresholds": true
+  },
+  {
+   "tile": 8,
+   "qubits": [
+    80,
+    81,
+    76,
+    61,
+    62,
+    63
+   ],
+   "max_readout_error": 0.0191650390625,
+   "min_T1_us": 125.08498642677527,
+   "min_T2_us": 76.29907350215682,
+   "max_cz_error": 0.002103834177119651,
+   "analysed": true,
+   "within_thresholds": true
+  }
+ ],
+ "all_within_thresholds": true,
+ "tiles_disjoint": true,
+ "no_coupler_between_different_tiles": true
+}

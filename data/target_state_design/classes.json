@@ -1,0 +1,61 @@
+{
+ "pyramid_baza4_S2": {
+  "group": 2,
+  "tuples": 16,
+  "classes": 10
+ },
+ "pyramid_baza4_S4": {
+  "group": 4,
+  "tuples": 256,
+  "classes": 76
+ },
+ "pyramid_baza4_S6": {
+  "group": 6,
+  "tuples": 4096,
+  "classes": 720
+ },
+ "tiles_baza4_S2": {
+  "group": 2,
+  "tuples": 16,
+  "classes": 10
+ },
+ "tiles_baza4_S4": {
+  "group": 4,
+  "tuples": 256,
+  "classes": 76
+ },
+ "tiles_baza4_S6": {
+  "group": 6,
+  "tuples": 4096,
+  "classes": 720
+ },
+ "zespol10_S2": {
+  "group": 2,
+  "tuples": 100,
+  "classes": 55
+ },
+ "zespol10_S4": {
+  "group": 4,
+  "tuples": 10000,
+  "classes": 2575
+ },
+ "zespol10_S6": {
+  "group": 6,
+  "tuples": 1000000,
+  "classes_approx": 166666
+ },
+ "pyramid_Z5_zespol5": {
+  "S2": {
+   "tuples": 25,
+   "classes": 3
+  },
+  "S4": {
+   "tuples": 625,
+   "classes": 35
+  },
+  "S6": {
+   "tuples": 15625,
+   "classes": 535
+  }
+ }
+}

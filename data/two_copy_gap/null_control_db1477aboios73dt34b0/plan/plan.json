@@ -1,0 +1,2653 @@
+{
+ "backend": "ibm_aachen",
+ "instance": "ibm-account",
+ "plan_hash": "96f6d2e61c0f62c69772ae5da4cfe11da195ecc98de03011a09436ce63ec47a1",
+ "qpy_sha256": "6eadc63413f71d87134a1b32be627ee6795dbd8b2b033a3ba72e2af2e1f41ecd",
+ "hashed_inputs": {
+  "params": {
+   "budzet_kons_s": 30.0,
+   "shots_krok": 50,
+   "cel": "rho0 = Pi_R/4, R = J_A C^2 (x) J_B C^2 (Haar isometries, seed 20261004), members: orthonormal basis of R, Schmidt rank 2 with the Schmidt values of the rho_ico members, probe overlaps (9/8) p_i(rho_ico); P0 = (J_A e0, J_B e0) in R: F(P0) = 0, m1 = 1/4, m2 = 1/16 (cel_zerowy.py)",
+   "sondy": [
+    "P0"
+   ],
+   "cykl2": {
+    "cel": {
+     "pary": "16 member pairs (m_i, m_j)",
+     "powt": 1
+    },
+    "ref_v0": {
+     "pary": [
+      "chi1,chi2",
+      "chi2,chi1",
+      "chi1,chi3",
+      "chi3,chi1"
+     ],
+     "powt": 3
+    },
+    "ref_f": {
+     "pary": {
+      "chi1,chi1": 4,
+      "chi2,chi2": 2,
+      "chi3,chi3": 2
+     }
+    }
+   },
+   "warianty": [
+    "n",
+    "f"
+   ],
+   "cykl1": {
+    "czlony": 6,
+    "ref": 4
+   },
+   "ref1": [
+    "chi1",
+    "chi2",
+    "chi3"
+   ],
+   "kal_odczytu": [
+    "00000",
+    "11111",
+    "01010",
+    "10101"
+   ],
+   "seed_kolejnosc": 20261004,
+   "dd": "staggered XY4 (dd_ab_20261002.add_dd, bipartite colouring, windows >= 256 ns between two instructions)",
+   "estymator": {
+    "k1": "P(copy = 0000) per shot, read-out mitigated (per-qubit inverse assignment, per tile, from in-job calibration circuits)",
+    "k2": "s * Z_anc * 1[copy 1 = 0000] per shot (s = +1 variant n, -1 variant f), read-out mitigated as k1; r = 1[copy 1 = 0000] (ancilla ignored) from the same shots",
+    "pooling": "mean over all (circuit, tile) slots of a slot type (equal shots per slot), then mean over the 4 member types (k1) / 32 member-pair types = 16 pairs x 2 variants (k2) with equal weights = ensemble rho (x) rho",
+    "kalibracja": "k1: affine y = f1 v + b1, OLS over chi1, chi2, chi3 (v = 5/6, 1/6, 0); m1 = (y_ens - b1)/f1. k2: y = f2 v + g2 r (no intercept), OLS over the 16 reference types (9 pairs of chi1..chi3 used, both variants; v = Re<ab|x><x|y><y|ab> in {5/6, 1/6, 0}), r = measured population of the same type; m2 = (y_ens - g2 r_ens)/f2. The g2 r term removes the population-proportional bias of Z_anc (ancilla relaxation towards |0>), which in the Aer model is ~0.02 r and would otherwise bias F by -0.06 (affine-in-v model) -- see README",
+    "F": "F_hat(a,b) = 1 - m1_hat^2 / m2_hat (equal-spectrum promise of rho_ico: 4 eigenvalues 1/4)"
+   },
+   "bootstrap": {
+    "B": 2000,
+    "seed": 777,
+    "rodzaj": "multinomial resampling of every (circuit, tile) histogram, including the read-out calibration circuits (primary); two-stage (tiles within tile class, then shots) reported"
+   },
+   "regula": {
+    "N1": "consistent with zero: |F0_hat| <= 2 sd_boot (sd_boot = primary shot bootstrap)",
+    "N2": "bounded well below 1/9: U95 = F0_hat + 1.645 sd_boot <= 1/12 (= 0.75 x 1/9)",
+    "PASS": "N1 and N2 -> 'no calibration artefact at the level of the null control'; report Delta below",
+    "Delta": "Delta = F_ico_hat - F0_hat, sd_Delta = sqrt(sd_ico^2 + sd0^2) (independent jobs), z_Delta = Delta/sd_Delta; also with the two-stage (tile) bootstrap sd of both jobs",
+    "wyniki_negatywne": "N1 fails with F0_hat > 2 sd: positive artefact -> the rho_ico claim is replaced by Delta / z_Delta; N1 fails with F0_hat < -2 sd: negative bias (e.g. contrast transfer), rho_ico likely underestimated, Delta reported; N1 holds but N2 fails: inconclusive (precision too low)",
+    "kontrole": "as in the rho_ico job: (i) leave-one-out reference closure k = 1, 2; (ii) calibrated mean of the 12 off-diagonal member pairs (ideal 0) and of the 4 diagonal pairs (ideal mean 1/4); (iii) m1 from the 2-copy circuits vs 1-copy; (iv) f_k, b1, g2, 3-parameter fit; per-variant n / f; (v) jackknife over 9-tiles; (vi) two-stage bootstrap; also z_delta bands as in the rho_ico job",
+    "NIE": "The null control does not certify anything about entanglement; it tests only whether the protocol + calibration chain produces a spurious positive F on a target with F = 0 under the same hardware conditions. It is a different job (different time) than the rho_ico job; drifts between the jobs are not controlled."
+   },
+   "ico": {
+    "job": "db12j6p4b8bs73aaofa0",
+    "plan_hash": "7d80796d56dbbcac7dddeb9befb2a01c7d1b82119e57d9935157e1e613629327",
+    "F": 0.12880804159708092,
+    "sd_boot": 0.021404142353016846,
+    "sd_dwustopniowe": 0.03416877966707369,
+    "sd_jackknife": 0.02178130095465535
+   },
+   "delta_pasmo": [
+    0.0,
+    0.01,
+    0.02
+   ]
+  },
+  "readme_plan_text_sha256": "40848567d8d77ef86792ba3b3a03099fc807bd76366da728ec19503c11abd7a7",
+  "analiza_sha256": "47ce0854fcde650c5021ecf704431ac5cf018637e47b58f9ec221c923e622307",
+  "sondy_sha256": "81380d7c9b07c8cb00d905bd3f161546a34f6e293a3cff0ff64e3588003e036d",
+  "szablon_sha256": "4d73ec38588b30ead55e0cf93349817d4b8703619fc9ce6d6eeff20cb09630f2",
+  "kafelki_sha256": "ebc1cefb1db2e091075b02aad24f6204e02c7e59880506237a83f877a8f92710",
+  "zespol_zerowy_sha256": "d4281c66d86805ad85417218efe4d8eabf1ed3924c986dfdbab374a6cad7c87b",
+  "cel_zerowy_sha256": "919baf810885b4899ff153bf348141a218d37e4b24f0c84cc8f03604882eb671"
+ },
+ "shots": 1150,
+ "n_circuits": 76,
+ "n9": 9,
+ "n4": 4,
+ "tiles9": [
+  [
+   154,
+   132,
+   133,
+   119,
+   113,
+   155,
+   139,
+   135,
+   134
+  ],
+  [
+   40,
+   64,
+   63,
+   62,
+   61,
+   41,
+   42,
+   43,
+   56
+  ],
+  [
+   4,
+   37,
+   25,
+   26,
+   27,
+   3,
+   16,
+   23,
+   24
+  ],
+  [
+   80,
+   104,
+   103,
+   102,
+   101,
+   81,
+   82,
+   83,
+   96
+  ],
+  [
+   77,
+   106,
+   107,
+   108,
+   109,
+   85,
+   86,
+   87,
+   97
+  ],
+  [
+   120,
+   144,
+   143,
+   142,
+   141,
+   121,
+   122,
+   123,
+   136
+  ],
+  [
+   74,
+   52,
+   53,
+   39,
+   33,
+   75,
+   59,
+   55,
+   54
+  ],
+  [
+   6,
+   18,
+   11,
+   12,
+   13,
+   7,
+   8,
+   9,
+   10
+  ],
+  [
+   66,
+   50,
+   49,
+   38,
+   29,
+   67,
+   57,
+   47,
+   48
+  ]
+ ],
+ "tiles4": [
+  [
+   90,
+   91,
+   98,
+   111
+  ],
+  [
+   58,
+   71,
+   70,
+   69
+  ],
+  [
+   79,
+   93,
+   94,
+   95
+  ],
+  [
+   126,
+   127,
+   128,
+   129
+  ]
+ ],
+ "mpos9": [
+  1,
+  5,
+  6,
+  2,
+  3
+ ],
+ "mpos4": [
+  1,
+  0,
+  2,
+  3
+ ],
+ "design": {
+  "n9": 9,
+  "n4": 4,
+  "shots": 1150,
+  "M": 72,
+  "M2": 72,
+  "M1": 36,
+  "L2": [
+   "k2|P0|m0|m0|n",
+   "k2|P0|m0|m1|n",
+   "k2|P0|m0|m2|n",
+   "k2|P0|m0|m3|n",
+   "k2|P0|m1|m0|n",
+   "k2|P0|m1|m1|n",
+   "k2|P0|m1|m2|n",
+   "k2|P0|m1|m3|n",
+   "k2|P0|m2|m0|n",
+   "k2|P0|m2|m1|n",
+   "k2|P0|m2|m2|n",
+   "k2|P0|m2|m3|n",
+   "k2|P0|m3|m0|n",
+   "k2|P0|m3|m1|n",
+   "k2|P0|m3|m2|n",
+   "k2|P0|m3|m3|n",
+   "k2|P0|chi1|chi2|n",
+   "k2|P0|chi2|chi1|n",
+   "k2|P0|chi1|chi3|n",
+   "k2|P0|chi3|chi1|n",
+   "k2|P0|chi1|chi2|n",
+   "k2|P0|chi2|chi1|n",
+   "k2|P0|chi1|chi3|n",
+   "k2|P0|chi3|chi1|n",
+   "k2|P0|chi1|chi2|n",
+   "k2|P0|chi2|chi1|n",
+   "k2|P0|chi1|chi3|n",
+   "k2|P0|chi3|chi1|n",
+   "k2|P0|chi1|chi1|n",
+   "k2|P0|chi1|chi1|n",
+   "k2|P0|chi1|chi1|n",
+   "k2|P0|chi1|chi1|n",
+   "k2|P0|chi2|chi2|n",
+   "k2|P0|chi2|chi2|n",
+   "k2|P0|chi3|chi3|n",
+   "k2|P0|chi3|chi3|n",
+   "k2|P0|m0|m0|f",
+   "k2|P0|m0|m1|f",
+   "k2|P0|m0|m2|f",
+   "k2|P0|m0|m3|f",
+   "k2|P0|m1|m0|f",
+   "k2|P0|m1|m1|f",
+   "k2|P0|m1|m2|f",
+   "k2|P0|m1|m3|f",
+   "k2|P0|m2|m0|f",
+   "k2|P0|m2|m1|f",
+   "k2|P0|m2|m2|f",
+   "k2|P0|m2|m3|f",
+   "k2|P0|m3|m0|f",
+   "k2|P0|m3|m1|f",
+   "k2|P0|m3|m2|f",
+   "k2|P0|m3|m3|f",
+   "k2|P0|chi1|chi2|f",
+   "k2|P0|chi2|chi1|f",
+   "k2|P0|chi1|chi3|f",
+   "k2|P0|chi3|chi1|f",
+   "k2|P0|chi1|chi2|f",
+   "k2|P0|chi2|chi1|f",
+   "k2|P0|chi1|chi3|f",
+   "k2|P0|chi3|chi1|f",
+   "k2|P0|chi1|chi2|f",
+   "k2|P0|chi2|chi1|f",
+   "k2|P0|chi1|chi3|f",
+   "k2|P0|chi3|chi1|f",
+   "k2|P0|chi1|chi1|f",
+   "k2|P0|chi1|chi1|f",
+   "k2|P0|chi1|chi1|f",
+   "k2|P0|chi1|chi1|f",
+   "k2|P0|chi2|chi2|f",
+   "k2|P0|chi2|chi2|f",
+   "k2|P0|chi3|chi3|f",
+   "k2|P0|chi3|chi3|f"
+  ],
+  "L1": [
+   "k1|P0|m0",
+   "k1|P0|m1",
+   "k1|P0|m2",
+   "k1|P0|m3",
+   "k1|P0|m0",
+   "k1|P0|m1",
+   "k1|P0|m2",
+   "k1|P0|m3",
+   "k1|P0|m0",
+   "k1|P0|m1",
+   "k1|P0|m2",
+   "k1|P0|m3",
+   "k1|P0|m0",
+   "k1|P0|m1",
+   "k1|P0|m2",
+   "k1|P0|m3",
+   "k1|P0|m0",
+   "k1|P0|m1",
+   "k1|P0|m2",
+   "k1|P0|m3",
+   "k1|P0|m0",
+   "k1|P0|m1",
+   "k1|P0|m2",
+   "k1|P0|m3",
+   "k1|P0|chi1",
+   "k1|P0|chi2",
+   "k1|P0|chi3",
+   "k1|P0|chi1",
+   "k1|P0|chi2",
+   "k1|P0|chi3",
+   "k1|P0|chi1",
+   "k1|P0|chi2",
+   "k1|P0|chi3",
+   "k1|P0|chi1",
+   "k1|P0|chi2",
+   "k1|P0|chi3"
+  ],
+  "n_circuits": 76,
+  "circuits": [
+   {
+    "kind": "kal",
+    "k": 0,
+    "t9": [
+     "00000",
+     "11111",
+     "01010",
+     "10101",
+     "00000",
+     "11111",
+     "01010",
+     "10101",
+     "00000"
+    ],
+    "t4": [
+     "0000",
+     "1111",
+     "0101",
+     "1010"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 16,
+    "t9": [
+     "k2|P0|chi1|chi2|n",
+     "k2|P0|chi2|chi1|n",
+     "k2|P0|chi1|chi3|n",
+     "k2|P0|chi3|chi1|n",
+     "k2|P0|chi1|chi2|n",
+     "k2|P0|chi2|chi1|n",
+     "k2|P0|chi1|chi3|n",
+     "k2|P0|chi3|chi1|n",
+     "k2|P0|chi1|chi2|n"
+    ],
+    "t4": [
+     "k1|P0|m0",
+     "k1|P0|m1",
+     "k1|P0|m2",
+     "k1|P0|m3"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 31,
+    "t9": [
+     "k2|P0|chi1|chi1|n",
+     "k2|P0|chi2|chi2|n",
+     "k2|P0|chi2|chi2|n",
+     "k2|P0|chi3|chi3|n",
+     "k2|P0|chi3|chi3|n",
+     "k2|P0|m0|m0|f",
+     "k2|P0|m0|m1|f",
+     "k2|P0|m0|m2|f",
+     "k2|P0|m0|m3|f"
+    ],
+    "t4": [
+     "k1|P0|chi2",
+     "k1|P0|chi3",
+     "k1|P0|chi1",
+     "k1|P0|chi2"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 71,
+    "t9": [
+     "k2|P0|chi3|chi3|f",
+     "k2|P0|m0|m0|n",
+     "k2|P0|m0|m1|n",
+     "k2|P0|m0|m2|n",
+     "k2|P0|m0|m3|n",
+     "k2|P0|m1|m0|n",
+     "k2|P0|m1|m1|n",
+     "k2|P0|m1|m2|n",
+     "k2|P0|m1|m3|n"
+    ],
+    "t4": [
+     "k1|P0|chi3",
+     "k1|P0|m0",
+     "k1|P0|m1",
+     "k1|P0|m2"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 22,
+    "t9": [
+     "k2|P0|chi1|chi3|n",
+     "k2|P0|chi3|chi1|n",
+     "k2|P0|chi1|chi2|n",
+     "k2|P0|chi2|chi1|n",
+     "k2|P0|chi1|chi3|n",
+     "k2|P0|chi3|chi1|n",
+     "k2|P0|chi1|chi1|n",
+     "k2|P0|chi1|chi1|n",
+     "k2|P0|chi1|chi1|n"
+    ],
+    "t4": [
+     "k1|P0|m2",
+     "k1|P0|m3",
+     "k1|P0|chi1",
+     "k1|P0|chi2"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 69,
+    "t9": [
+     "k2|P0|chi2|chi2|f",
+     "k2|P0|chi3|chi3|f",
+     "k2|P0|chi3|chi3|f",
+     "k2|P0|m0|m0|n",
+     "k2|P0|m0|m1|n",
+     "k2|P0|m0|m2|n",
+     "k2|P0|m0|m3|n",
+     "k2|P0|m1|m0|n",
+     "k2|P0|m1|m1|n"
+    ],
+    "t4": [
+     "k1|P0|chi1",
+     "k1|P0|chi2",
+     "k1|P0|chi3",
+     "k1|P0|m0"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 1,
+    "t9": [
+     "k2|P0|m0|m1|n",
+     "k2|P0|m0|m2|n",
+     "k2|P0|m0|m3|n",
+     "k2|P0|m1|m0|n",
+     "k2|P0|m1|m1|n",
+     "k2|P0|m1|m2|n",
+     "k2|P0|m1|m3|n",
+     "k2|P0|m2|m0|n",
+     "k2|P0|m2|m1|n"
+    ],
+    "t4": [
+     "k1|P0|m1",
+     "k1|P0|m2",
+     "k1|P0|m3",
+     "k1|P0|m0"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 35,
+    "t9": [
+     "k2|P0|chi3|chi3|n",
+     "k2|P0|m0|m0|f",
+     "k2|P0|m0|m1|f",
+     "k2|P0|m0|m2|f",
+     "k2|P0|m0|m3|f",
+     "k2|P0|m1|m0|f",
+     "k2|P0|m1|m1|f",
+     "k2|P0|m1|m2|f",
+     "k2|P0|m1|m3|f"
+    ],
+    "t4": [
+     "k1|P0|chi3",
+     "k1|P0|m0",
+     "k1|P0|m1",
+     "k1|P0|m2"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 53,
+    "t9": [
+     "k2|P0|chi2|chi1|f",
+     "k2|P0|chi1|chi3|f",
+     "k2|P0|chi3|chi1|f",
+     "k2|P0|chi1|chi2|f",
+     "k2|P0|chi2|chi1|f",
+     "k2|P0|chi1|chi3|f",
+     "k2|P0|chi3|chi1|f",
+     "k2|P0|chi1|chi2|f",
+     "k2|P0|chi2|chi1|f"
+    ],
+    "t4": [
+     "k1|P0|m1",
+     "k1|P0|m2",
+     "k1|P0|m3",
+     "k1|P0|m0"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 23,
+    "t9": [
+     "k2|P0|chi3|chi1|n",
+     "k2|P0|chi1|chi2|n",
+     "k2|P0|chi2|chi1|n",
+     "k2|P0|chi1|chi3|n",
+     "k2|P0|chi3|chi1|n",
+     "k2|P0|chi1|chi1|n",
+     "k2|P0|chi1|chi1|n",
+     "k2|P0|chi1|chi1|n",
+     "k2|P0|chi1|chi1|n"
+    ],
+    "t4": [
+     "k1|P0|m3",
+     "k1|P0|chi1",
+     "k1|P0|chi2",
+     "k1|P0|chi3"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 20,
+    "t9": [
+     "k2|P0|chi1|chi2|n",
+     "k2|P0|chi2|chi1|n",
+     "k2|P0|chi1|chi3|n",
+     "k2|P0|chi3|chi1|n",
+     "k2|P0|chi1|chi2|n",
+     "k2|P0|chi2|chi1|n",
+     "k2|P0|chi1|chi3|n",
+     "k2|P0|chi3|chi1|n",
+     "k2|P0|chi1|chi1|n"
+    ],
+    "t4": [
+     "k1|P0|m0",
+     "k1|P0|m1",
+     "k1|P0|m2",
+     "k1|P0|m3"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 13,
+    "t9": [
+     "k2|P0|m3|m1|n",
+     "k2|P0|m3|m2|n",
+     "k2|P0|m3|m3|n",
+     "k2|P0|chi1|chi2|n",
+     "k2|P0|chi2|chi1|n",
+     "k2|P0|chi1|chi3|n",
+     "k2|P0|chi3|chi1|n",
+     "k2|P0|chi1|chi2|n",
+     "k2|P0|chi2|chi1|n"
+    ],
+    "t4": [
+     "k1|P0|m1",
+     "k1|P0|m2",
+     "k1|P0|m3",
+     "k1|P0|m0"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 44,
+    "t9": [
+     "k2|P0|m2|m0|f",
+     "k2|P0|m2|m1|f",
+     "k2|P0|m2|m2|f",
+     "k2|P0|m2|m3|f",
+     "k2|P0|m3|m0|f",
+     "k2|P0|m3|m1|f",
+     "k2|P0|m3|m2|f",
+     "k2|P0|m3|m3|f",
+     "k2|P0|chi1|chi2|f"
+    ],
+    "t4": [
+     "k1|P0|m0",
+     "k1|P0|m1",
+     "k1|P0|m2",
+     "k1|P0|m3"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 55,
+    "t9": [
+     "k2|P0|chi3|chi1|f",
+     "k2|P0|chi1|chi2|f",
+     "k2|P0|chi2|chi1|f",
+     "k2|P0|chi1|chi3|f",
+     "k2|P0|chi3|chi1|f",
+     "k2|P0|chi1|chi2|f",
+     "k2|P0|chi2|chi1|f",
+     "k2|P0|chi1|chi3|f",
+     "k2|P0|chi3|chi1|f"
+    ],
+    "t4": [
+     "k1|P0|m3",
+     "k1|P0|m0",
+     "k1|P0|m1",
+     "k1|P0|m2"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 60,
+    "t9": [
+     "k2|P0|chi1|chi2|f",
+     "k2|P0|chi2|chi1|f",
+     "k2|P0|chi1|chi3|f",
+     "k2|P0|chi3|chi1|f",
+     "k2|P0|chi1|chi1|f",
+     "k2|P0|chi1|chi1|f",
+     "k2|P0|chi1|chi1|f",
+     "k2|P0|chi1|chi1|f",
+     "k2|P0|chi2|chi2|f"
+    ],
+    "t4": [
+     "k1|P0|chi1",
+     "k1|P0|chi2",
+     "k1|P0|chi3",
+     "k1|P0|chi1"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 0,
+    "t9": [
+     "k2|P0|m0|m0|n",
+     "k2|P0|m0|m1|n",
+     "k2|P0|m0|m2|n",
+     "k2|P0|m0|m3|n",
+     "k2|P0|m1|m0|n",
+     "k2|P0|m1|m1|n",
+     "k2|P0|m1|m2|n",
+     "k2|P0|m1|m3|n",
+     "k2|P0|m2|m0|n"
+    ],
+    "t4": [
+     "k1|P0|m0",
+     "k1|P0|m1",
+     "k1|P0|m2",
+     "k1|P0|m3"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 62,
+    "t9": [
+     "k2|P0|chi1|chi3|f",
+     "k2|P0|chi3|chi1|f",
+     "k2|P0|chi1|chi1|f",
+     "k2|P0|chi1|chi1|f",
+     "k2|P0|chi1|chi1|f",
+     "k2|P0|chi1|chi1|f",
+     "k2|P0|chi2|chi2|f",
+     "k2|P0|chi2|chi2|f",
+     "k2|P0|chi3|chi3|f"
+    ],
+    "t4": [
+     "k1|P0|chi3",
+     "k1|P0|chi1",
+     "k1|P0|chi2",
+     "k1|P0|chi3"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 7,
+    "t9": [
+     "k2|P0|m1|m3|n",
+     "k2|P0|m2|m0|n",
+     "k2|P0|m2|m1|n",
+     "k2|P0|m2|m2|n",
+     "k2|P0|m2|m3|n",
+     "k2|P0|m3|m0|n",
+     "k2|P0|m3|m1|n",
+     "k2|P0|m3|m2|n",
+     "k2|P0|m3|m3|n"
+    ],
+    "t4": [
+     "k1|P0|m3",
+     "k1|P0|m0",
+     "k1|P0|m1",
+     "k1|P0|m2"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 57,
+    "t9": [
+     "k2|P0|chi2|chi1|f",
+     "k2|P0|chi1|chi3|f",
+     "k2|P0|chi3|chi1|f",
+     "k2|P0|chi1|chi2|f",
+     "k2|P0|chi2|chi1|f",
+     "k2|P0|chi1|chi3|f",
+     "k2|P0|chi3|chi1|f",
+     "k2|P0|chi1|chi1|f",
+     "k2|P0|chi1|chi1|f"
+    ],
+    "t4": [
+     "k1|P0|m1",
+     "k1|P0|m2",
+     "k1|P0|m3",
+     "k1|P0|chi1"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 68,
+    "t9": [
+     "k2|P0|chi2|chi2|f",
+     "k2|P0|chi2|chi2|f",
+     "k2|P0|chi3|chi3|f",
+     "k2|P0|chi3|chi3|f",
+     "k2|P0|m0|m0|n",
+     "k2|P0|m0|m1|n",
+     "k2|P0|m0|m2|n",
+     "k2|P0|m0|m3|n",
+     "k2|P0|m1|m0|n"
+    ],
+    "t4": [
+     "k1|P0|chi3",
+     "k1|P0|chi1",
+     "k1|P0|chi2",
+     "k1|P0|chi3"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 64,
+    "t9": [
+     "k2|P0|chi1|chi1|f",
+     "k2|P0|chi1|chi1|f",
+     "k2|P0|chi1|chi1|f",
+     "k2|P0|chi1|chi1|f",
+     "k2|P0|chi2|chi2|f",
+     "k2|P0|chi2|chi2|f",
+     "k2|P0|chi3|chi3|f",
+     "k2|P0|chi3|chi3|f",
+     "k2|P0|m0|m0|n"
+    ],
+    "t4": [
+     "k1|P0|chi2",
+     "k1|P0|chi3",
+     "k1|P0|chi1",
+     "k1|P0|chi2"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 63,
+    "t9": [
+     "k2|P0|chi3|chi1|f",
+     "k2|P0|chi1|chi1|f",
+     "k2|P0|chi1|chi1|f",
+     "k2|P0|chi1|chi1|f",
+     "k2|P0|chi1|chi1|f",
+     "k2|P0|chi2|chi2|f",
+     "k2|P0|chi2|chi2|f",
+     "k2|P0|chi3|chi3|f",
+     "k2|P0|chi3|chi3|f"
+    ],
+    "t4": [
+     "k1|P0|chi1",
+     "k1|P0|chi2",
+     "k1|P0|chi3",
+     "k1|P0|chi1"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 18,
+    "t9": [
+     "k2|P0|chi1|chi3|n",
+     "k2|P0|chi3|chi1|n",
+     "k2|P0|chi1|chi2|n",
+     "k2|P0|chi2|chi1|n",
+     "k2|P0|chi1|chi3|n",
+     "k2|P0|chi3|chi1|n",
+     "k2|P0|chi1|chi2|n",
+     "k2|P0|chi2|chi1|n",
+     "k2|P0|chi1|chi3|n"
+    ],
+    "t4": [
+     "k1|P0|m2",
+     "k1|P0|m3",
+     "k1|P0|m0",
+     "k1|P0|m1"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 9,
+    "t9": [
+     "k2|P0|m2|m1|n",
+     "k2|P0|m2|m2|n",
+     "k2|P0|m2|m3|n",
+     "k2|P0|m3|m0|n",
+     "k2|P0|m3|m1|n",
+     "k2|P0|m3|m2|n",
+     "k2|P0|m3|m3|n",
+     "k2|P0|chi1|chi2|n",
+     "k2|P0|chi2|chi1|n"
+    ],
+    "t4": [
+     "k1|P0|m1",
+     "k1|P0|m2",
+     "k1|P0|m3",
+     "k1|P0|m0"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 46,
+    "t9": [
+     "k2|P0|m2|m2|f",
+     "k2|P0|m2|m3|f",
+     "k2|P0|m3|m0|f",
+     "k2|P0|m3|m1|f",
+     "k2|P0|m3|m2|f",
+     "k2|P0|m3|m3|f",
+     "k2|P0|chi1|chi2|f",
+     "k2|P0|chi2|chi1|f",
+     "k2|P0|chi1|chi3|f"
+    ],
+    "t4": [
+     "k1|P0|m2",
+     "k1|P0|m3",
+     "k1|P0|m0",
+     "k1|P0|m1"
+    ]
+   },
+   {
+    "kind": "kal",
+    "k": 1,
+    "t9": [
+     "11111",
+     "01010",
+     "10101",
+     "00000",
+     "11111",
+     "01010",
+     "10101",
+     "00000",
+     "11111"
+    ],
+    "t4": [
+     "1111",
+     "0101",
+     "1010",
+     "0000"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 51,
+    "t9": [
+     "k2|P0|m3|m3|f",
+     "k2|P0|chi1|chi2|f",
+     "k2|P0|chi2|chi1|f",
+     "k2|P0|chi1|chi3|f",
+     "k2|P0|chi3|chi1|f",
+     "k2|P0|chi1|chi2|f",
+     "k2|P0|chi2|chi1|f",
+     "k2|P0|chi1|chi3|f",
+     "k2|P0|chi3|chi1|f"
+    ],
+    "t4": [
+     "k1|P0|m3",
+     "k1|P0|m0",
+     "k1|P0|m1",
+     "k1|P0|m2"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 59,
+    "t9": [
+     "k2|P0|chi3|chi1|f",
+     "k2|P0|chi1|chi2|f",
+     "k2|P0|chi2|chi1|f",
+     "k2|P0|chi1|chi3|f",
+     "k2|P0|chi3|chi1|f",
+     "k2|P0|chi1|chi1|f",
+     "k2|P0|chi1|chi1|f",
+     "k2|P0|chi1|chi1|f",
+     "k2|P0|chi1|chi1|f"
+    ],
+    "t4": [
+     "k1|P0|m3",
+     "k1|P0|chi1",
+     "k1|P0|chi2",
+     "k1|P0|chi3"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 10,
+    "t9": [
+     "k2|P0|m2|m2|n",
+     "k2|P0|m2|m3|n",
+     "k2|P0|m3|m0|n",
+     "k2|P0|m3|m1|n",
+     "k2|P0|m3|m2|n",
+     "k2|P0|m3|m3|n",
+     "k2|P0|chi1|chi2|n",
+     "k2|P0|chi2|chi1|n",
+     "k2|P0|chi1|chi3|n"
+    ],
+    "t4": [
+     "k1|P0|m2",
+     "k1|P0|m3",
+     "k1|P0|m0",
+     "k1|P0|m1"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 2,
+    "t9": [
+     "k2|P0|m0|m2|n",
+     "k2|P0|m0|m3|n",
+     "k2|P0|m1|m0|n",
+     "k2|P0|m1|m1|n",
+     "k2|P0|m1|m2|n",
+     "k2|P0|m1|m3|n",
+     "k2|P0|m2|m0|n",
+     "k2|P0|m2|m1|n",
+     "k2|P0|m2|m2|n"
+    ],
+    "t4": [
+     "k1|P0|m2",
+     "k1|P0|m3",
+     "k1|P0|m0",
+     "k1|P0|m1"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 43,
+    "t9": [
+     "k2|P0|m1|m3|f",
+     "k2|P0|m2|m0|f",
+     "k2|P0|m2|m1|f",
+     "k2|P0|m2|m2|f",
+     "k2|P0|m2|m3|f",
+     "k2|P0|m3|m0|f",
+     "k2|P0|m3|m1|f",
+     "k2|P0|m3|m2|f",
+     "k2|P0|m3|m3|f"
+    ],
+    "t4": [
+     "k1|P0|m3",
+     "k1|P0|m0",
+     "k1|P0|m1",
+     "k1|P0|m2"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 36,
+    "t9": [
+     "k2|P0|m0|m0|f",
+     "k2|P0|m0|m1|f",
+     "k2|P0|m0|m2|f",
+     "k2|P0|m0|m3|f",
+     "k2|P0|m1|m0|f",
+     "k2|P0|m1|m1|f",
+     "k2|P0|m1|m2|f",
+     "k2|P0|m1|m3|f",
+     "k2|P0|m2|m0|f"
+    ],
+    "t4": [
+     "k1|P0|m0",
+     "k1|P0|m1",
+     "k1|P0|m2",
+     "k1|P0|m3"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 52,
+    "t9": [
+     "k2|P0|chi1|chi2|f",
+     "k2|P0|chi2|chi1|f",
+     "k2|P0|chi1|chi3|f",
+     "k2|P0|chi3|chi1|f",
+     "k2|P0|chi1|chi2|f",
+     "k2|P0|chi2|chi1|f",
+     "k2|P0|chi1|chi3|f",
+     "k2|P0|chi3|chi1|f",
+     "k2|P0|chi1|chi2|f"
+    ],
+    "t4": [
+     "k1|P0|m0",
+     "k1|P0|m1",
+     "k1|P0|m2",
+     "k1|P0|m3"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 56,
+    "t9": [
+     "k2|P0|chi1|chi2|f",
+     "k2|P0|chi2|chi1|f",
+     "k2|P0|chi1|chi3|f",
+     "k2|P0|chi3|chi1|f",
+     "k2|P0|chi1|chi2|f",
+     "k2|P0|chi2|chi1|f",
+     "k2|P0|chi1|chi3|f",
+     "k2|P0|chi3|chi1|f",
+     "k2|P0|chi1|chi1|f"
+    ],
+    "t4": [
+     "k1|P0|m0",
+     "k1|P0|m1",
+     "k1|P0|m2",
+     "k1|P0|m3"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 6,
+    "t9": [
+     "k2|P0|m1|m2|n",
+     "k2|P0|m1|m3|n",
+     "k2|P0|m2|m0|n",
+     "k2|P0|m2|m1|n",
+     "k2|P0|m2|m2|n",
+     "k2|P0|m2|m3|n",
+     "k2|P0|m3|m0|n",
+     "k2|P0|m3|m1|n",
+     "k2|P0|m3|m2|n"
+    ],
+    "t4": [
+     "k1|P0|m2",
+     "k1|P0|m3",
+     "k1|P0|m0",
+     "k1|P0|m1"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 17,
+    "t9": [
+     "k2|P0|chi2|chi1|n",
+     "k2|P0|chi1|chi3|n",
+     "k2|P0|chi3|chi1|n",
+     "k2|P0|chi1|chi2|n",
+     "k2|P0|chi2|chi1|n",
+     "k2|P0|chi1|chi3|n",
+     "k2|P0|chi3|chi1|n",
+     "k2|P0|chi1|chi2|n",
+     "k2|P0|chi2|chi1|n"
+    ],
+    "t4": [
+     "k1|P0|m1",
+     "k1|P0|m2",
+     "k1|P0|m3",
+     "k1|P0|m0"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 45,
+    "t9": [
+     "k2|P0|m2|m1|f",
+     "k2|P0|m2|m2|f",
+     "k2|P0|m2|m3|f",
+     "k2|P0|m3|m0|f",
+     "k2|P0|m3|m1|f",
+     "k2|P0|m3|m2|f",
+     "k2|P0|m3|m3|f",
+     "k2|P0|chi1|chi2|f",
+     "k2|P0|chi2|chi1|f"
+    ],
+    "t4": [
+     "k1|P0|m1",
+     "k1|P0|m2",
+     "k1|P0|m3",
+     "k1|P0|m0"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 54,
+    "t9": [
+     "k2|P0|chi1|chi3|f",
+     "k2|P0|chi3|chi1|f",
+     "k2|P0|chi1|chi2|f",
+     "k2|P0|chi2|chi1|f",
+     "k2|P0|chi1|chi3|f",
+     "k2|P0|chi3|chi1|f",
+     "k2|P0|chi1|chi2|f",
+     "k2|P0|chi2|chi1|f",
+     "k2|P0|chi1|chi3|f"
+    ],
+    "t4": [
+     "k1|P0|m2",
+     "k1|P0|m3",
+     "k1|P0|m0",
+     "k1|P0|m1"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 39,
+    "t9": [
+     "k2|P0|m0|m3|f",
+     "k2|P0|m1|m0|f",
+     "k2|P0|m1|m1|f",
+     "k2|P0|m1|m2|f",
+     "k2|P0|m1|m3|f",
+     "k2|P0|m2|m0|f",
+     "k2|P0|m2|m1|f",
+     "k2|P0|m2|m2|f",
+     "k2|P0|m2|m3|f"
+    ],
+    "t4": [
+     "k1|P0|m3",
+     "k1|P0|m0",
+     "k1|P0|m1",
+     "k1|P0|m2"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 37,
+    "t9": [
+     "k2|P0|m0|m1|f",
+     "k2|P0|m0|m2|f",
+     "k2|P0|m0|m3|f",
+     "k2|P0|m1|m0|f",
+     "k2|P0|m1|m1|f",
+     "k2|P0|m1|m2|f",
+     "k2|P0|m1|m3|f",
+     "k2|P0|m2|m0|f",
+     "k2|P0|m2|m1|f"
+    ],
+    "t4": [
+     "k1|P0|m1",
+     "k1|P0|m2",
+     "k1|P0|m3",
+     "k1|P0|m0"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 19,
+    "t9": [
+     "k2|P0|chi3|chi1|n",
+     "k2|P0|chi1|chi2|n",
+     "k2|P0|chi2|chi1|n",
+     "k2|P0|chi1|chi3|n",
+     "k2|P0|chi3|chi1|n",
+     "k2|P0|chi1|chi2|n",
+     "k2|P0|chi2|chi1|n",
+     "k2|P0|chi1|chi3|n",
+     "k2|P0|chi3|chi1|n"
+    ],
+    "t4": [
+     "k1|P0|m3",
+     "k1|P0|m0",
+     "k1|P0|m1",
+     "k1|P0|m2"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 14,
+    "t9": [
+     "k2|P0|m3|m2|n",
+     "k2|P0|m3|m3|n",
+     "k2|P0|chi1|chi2|n",
+     "k2|P0|chi2|chi1|n",
+     "k2|P0|chi1|chi3|n",
+     "k2|P0|chi3|chi1|n",
+     "k2|P0|chi1|chi2|n",
+     "k2|P0|chi2|chi1|n",
+     "k2|P0|chi1|chi3|n"
+    ],
+    "t4": [
+     "k1|P0|m2",
+     "k1|P0|m3",
+     "k1|P0|m0",
+     "k1|P0|m1"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 38,
+    "t9": [
+     "k2|P0|m0|m2|f",
+     "k2|P0|m0|m3|f",
+     "k2|P0|m1|m0|f",
+     "k2|P0|m1|m1|f",
+     "k2|P0|m1|m2|f",
+     "k2|P0|m1|m3|f",
+     "k2|P0|m2|m0|f",
+     "k2|P0|m2|m1|f",
+     "k2|P0|m2|m2|f"
+    ],
+    "t4": [
+     "k1|P0|m2",
+     "k1|P0|m3",
+     "k1|P0|m0",
+     "k1|P0|m1"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 15,
+    "t9": [
+     "k2|P0|m3|m3|n",
+     "k2|P0|chi1|chi2|n",
+     "k2|P0|chi2|chi1|n",
+     "k2|P0|chi1|chi3|n",
+     "k2|P0|chi3|chi1|n",
+     "k2|P0|chi1|chi2|n",
+     "k2|P0|chi2|chi1|n",
+     "k2|P0|chi1|chi3|n",
+     "k2|P0|chi3|chi1|n"
+    ],
+    "t4": [
+     "k1|P0|m3",
+     "k1|P0|m0",
+     "k1|P0|m1",
+     "k1|P0|m2"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 61,
+    "t9": [
+     "k2|P0|chi2|chi1|f",
+     "k2|P0|chi1|chi3|f",
+     "k2|P0|chi3|chi1|f",
+     "k2|P0|chi1|chi1|f",
+     "k2|P0|chi1|chi1|f",
+     "k2|P0|chi1|chi1|f",
+     "k2|P0|chi1|chi1|f",
+     "k2|P0|chi2|chi2|f",
+     "k2|P0|chi2|chi2|f"
+    ],
+    "t4": [
+     "k1|P0|chi2",
+     "k1|P0|chi3",
+     "k1|P0|chi1",
+     "k1|P0|chi2"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 58,
+    "t9": [
+     "k2|P0|chi1|chi3|f",
+     "k2|P0|chi3|chi1|f",
+     "k2|P0|chi1|chi2|f",
+     "k2|P0|chi2|chi1|f",
+     "k2|P0|chi1|chi3|f",
+     "k2|P0|chi3|chi1|f",
+     "k2|P0|chi1|chi1|f",
+     "k2|P0|chi1|chi1|f",
+     "k2|P0|chi1|chi1|f"
+    ],
+    "t4": [
+     "k1|P0|m2",
+     "k1|P0|m3",
+     "k1|P0|chi1",
+     "k1|P0|chi2"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 32,
+    "t9": [
+     "k2|P0|chi2|chi2|n",
+     "k2|P0|chi2|chi2|n",
+     "k2|P0|chi3|chi3|n",
+     "k2|P0|chi3|chi3|n",
+     "k2|P0|m0|m0|f",
+     "k2|P0|m0|m1|f",
+     "k2|P0|m0|m2|f",
+     "k2|P0|m0|m3|f",
+     "k2|P0|m1|m0|f"
+    ],
+    "t4": [
+     "k1|P0|chi3",
+     "k1|P0|chi1",
+     "k1|P0|chi2",
+     "k1|P0|chi3"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 12,
+    "t9": [
+     "k2|P0|m3|m0|n",
+     "k2|P0|m3|m1|n",
+     "k2|P0|m3|m2|n",
+     "k2|P0|m3|m3|n",
+     "k2|P0|chi1|chi2|n",
+     "k2|P0|chi2|chi1|n",
+     "k2|P0|chi1|chi3|n",
+     "k2|P0|chi3|chi1|n",
+     "k2|P0|chi1|chi2|n"
+    ],
+    "t4": [
+     "k1|P0|m0",
+     "k1|P0|m1",
+     "k1|P0|m2",
+     "k1|P0|m3"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 11,
+    "t9": [
+     "k2|P0|m2|m3|n",
+     "k2|P0|m3|m0|n",
+     "k2|P0|m3|m1|n",
+     "k2|P0|m3|m2|n",
+     "k2|P0|m3|m3|n",
+     "k2|P0|chi1|chi2|n",
+     "k2|P0|chi2|chi1|n",
+     "k2|P0|chi1|chi3|n",
+     "k2|P0|chi3|chi1|n"
+    ],
+    "t4": [
+     "k1|P0|m3",
+     "k1|P0|m0",
+     "k1|P0|m1",
+     "k1|P0|m2"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 70,
+    "t9": [
+     "k2|P0|chi3|chi3|f",
+     "k2|P0|chi3|chi3|f",
+     "k2|P0|m0|m0|n",
+     "k2|P0|m0|m1|n",
+     "k2|P0|m0|m2|n",
+     "k2|P0|m0|m3|n",
+     "k2|P0|m1|m0|n",
+     "k2|P0|m1|m1|n",
+     "k2|P0|m1|m2|n"
+    ],
+    "t4": [
+     "k1|P0|chi2",
+     "k1|P0|chi3",
+     "k1|P0|m0",
+     "k1|P0|m1"
+    ]
+   },
+   {
+    "kind": "kal",
+    "k": 2,
+    "t9": [
+     "01010",
+     "10101",
+     "00000",
+     "11111",
+     "01010",
+     "10101",
+     "00000",
+     "11111",
+     "01010"
+    ],
+    "t4": [
+     "0101",
+     "1010",
+     "0000",
+     "1111"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 48,
+    "t9": [
+     "k2|P0|m3|m0|f",
+     "k2|P0|m3|m1|f",
+     "k2|P0|m3|m2|f",
+     "k2|P0|m3|m3|f",
+     "k2|P0|chi1|chi2|f",
+     "k2|P0|chi2|chi1|f",
+     "k2|P0|chi1|chi3|f",
+     "k2|P0|chi3|chi1|f",
+     "k2|P0|chi1|chi2|f"
+    ],
+    "t4": [
+     "k1|P0|m0",
+     "k1|P0|m1",
+     "k1|P0|m2",
+     "k1|P0|m3"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 4,
+    "t9": [
+     "k2|P0|m1|m0|n",
+     "k2|P0|m1|m1|n",
+     "k2|P0|m1|m2|n",
+     "k2|P0|m1|m3|n",
+     "k2|P0|m2|m0|n",
+     "k2|P0|m2|m1|n",
+     "k2|P0|m2|m2|n",
+     "k2|P0|m2|m3|n",
+     "k2|P0|m3|m0|n"
+    ],
+    "t4": [
+     "k1|P0|m0",
+     "k1|P0|m1",
+     "k1|P0|m2",
+     "k1|P0|m3"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 29,
+    "t9": [
+     "k2|P0|chi1|chi1|n",
+     "k2|P0|chi1|chi1|n",
+     "k2|P0|chi1|chi1|n",
+     "k2|P0|chi2|chi2|n",
+     "k2|P0|chi2|chi2|n",
+     "k2|P0|chi3|chi3|n",
+     "k2|P0|chi3|chi3|n",
+     "k2|P0|m0|m0|f",
+     "k2|P0|m0|m1|f"
+    ],
+    "t4": [
+     "k1|P0|chi3",
+     "k1|P0|chi1",
+     "k1|P0|chi2",
+     "k1|P0|chi3"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 25,
+    "t9": [
+     "k2|P0|chi2|chi1|n",
+     "k2|P0|chi1|chi3|n",
+     "k2|P0|chi3|chi1|n",
+     "k2|P0|chi1|chi1|n",
+     "k2|P0|chi1|chi1|n",
+     "k2|P0|chi1|chi1|n",
+     "k2|P0|chi1|chi1|n",
+     "k2|P0|chi2|chi2|n",
+     "k2|P0|chi2|chi2|n"
+    ],
+    "t4": [
+     "k1|P0|chi2",
+     "k1|P0|chi3",
+     "k1|P0|chi1",
+     "k1|P0|chi2"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 3,
+    "t9": [
+     "k2|P0|m0|m3|n",
+     "k2|P0|m1|m0|n",
+     "k2|P0|m1|m1|n",
+     "k2|P0|m1|m2|n",
+     "k2|P0|m1|m3|n",
+     "k2|P0|m2|m0|n",
+     "k2|P0|m2|m1|n",
+     "k2|P0|m2|m2|n",
+     "k2|P0|m2|m3|n"
+    ],
+    "t4": [
+     "k1|P0|m3",
+     "k1|P0|m0",
+     "k1|P0|m1",
+     "k1|P0|m2"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 26,
+    "t9": [
+     "k2|P0|chi1|chi3|n",
+     "k2|P0|chi3|chi1|n",
+     "k2|P0|chi1|chi1|n",
+     "k2|P0|chi1|chi1|n",
+     "k2|P0|chi1|chi1|n",
+     "k2|P0|chi1|chi1|n",
+     "k2|P0|chi2|chi2|n",
+     "k2|P0|chi2|chi2|n",
+     "k2|P0|chi3|chi3|n"
+    ],
+    "t4": [
+     "k1|P0|chi3",
+     "k1|P0|chi1",
+     "k1|P0|chi2",
+     "k1|P0|chi3"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 66,
+    "t9": [
+     "k2|P0|chi1|chi1|f",
+     "k2|P0|chi1|chi1|f",
+     "k2|P0|chi2|chi2|f",
+     "k2|P0|chi2|chi2|f",
+     "k2|P0|chi3|chi3|f",
+     "k2|P0|chi3|chi3|f",
+     "k2|P0|m0|m0|n",
+     "k2|P0|m0|m1|n",
+     "k2|P0|m0|m2|n"
+    ],
+    "t4": [
+     "k1|P0|chi1",
+     "k1|P0|chi2",
+     "k1|P0|chi3",
+     "k1|P0|chi1"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 34,
+    "t9": [
+     "k2|P0|chi3|chi3|n",
+     "k2|P0|chi3|chi3|n",
+     "k2|P0|m0|m0|f",
+     "k2|P0|m0|m1|f",
+     "k2|P0|m0|m2|f",
+     "k2|P0|m0|m3|f",
+     "k2|P0|m1|m0|f",
+     "k2|P0|m1|m1|f",
+     "k2|P0|m1|m2|f"
+    ],
+    "t4": [
+     "k1|P0|chi2",
+     "k1|P0|chi3",
+     "k1|P0|m0",
+     "k1|P0|m1"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 47,
+    "t9": [
+     "k2|P0|m2|m3|f",
+     "k2|P0|m3|m0|f",
+     "k2|P0|m3|m1|f",
+     "k2|P0|m3|m2|f",
+     "k2|P0|m3|m3|f",
+     "k2|P0|chi1|chi2|f",
+     "k2|P0|chi2|chi1|f",
+     "k2|P0|chi1|chi3|f",
+     "k2|P0|chi3|chi1|f"
+    ],
+    "t4": [
+     "k1|P0|m3",
+     "k1|P0|m0",
+     "k1|P0|m1",
+     "k1|P0|m2"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 65,
+    "t9": [
+     "k2|P0|chi1|chi1|f",
+     "k2|P0|chi1|chi1|f",
+     "k2|P0|chi1|chi1|f",
+     "k2|P0|chi2|chi2|f",
+     "k2|P0|chi2|chi2|f",
+     "k2|P0|chi3|chi3|f",
+     "k2|P0|chi3|chi3|f",
+     "k2|P0|m0|m0|n",
+     "k2|P0|m0|m1|n"
+    ],
+    "t4": [
+     "k1|P0|chi3",
+     "k1|P0|chi1",
+     "k1|P0|chi2",
+     "k1|P0|chi3"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 30,
+    "t9": [
+     "k2|P0|chi1|chi1|n",
+     "k2|P0|chi1|chi1|n",
+     "k2|P0|chi2|chi2|n",
+     "k2|P0|chi2|chi2|n",
+     "k2|P0|chi3|chi3|n",
+     "k2|P0|chi3|chi3|n",
+     "k2|P0|m0|m0|f",
+     "k2|P0|m0|m1|f",
+     "k2|P0|m0|m2|f"
+    ],
+    "t4": [
+     "k1|P0|chi1",
+     "k1|P0|chi2",
+     "k1|P0|chi3",
+     "k1|P0|chi1"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 42,
+    "t9": [
+     "k2|P0|m1|m2|f",
+     "k2|P0|m1|m3|f",
+     "k2|P0|m2|m0|f",
+     "k2|P0|m2|m1|f",
+     "k2|P0|m2|m2|f",
+     "k2|P0|m2|m3|f",
+     "k2|P0|m3|m0|f",
+     "k2|P0|m3|m1|f",
+     "k2|P0|m3|m2|f"
+    ],
+    "t4": [
+     "k1|P0|m2",
+     "k1|P0|m3",
+     "k1|P0|m0",
+     "k1|P0|m1"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 33,
+    "t9": [
+     "k2|P0|chi2|chi2|n",
+     "k2|P0|chi3|chi3|n",
+     "k2|P0|chi3|chi3|n",
+     "k2|P0|m0|m0|f",
+     "k2|P0|m0|m1|f",
+     "k2|P0|m0|m2|f",
+     "k2|P0|m0|m3|f",
+     "k2|P0|m1|m0|f",
+     "k2|P0|m1|m1|f"
+    ],
+    "t4": [
+     "k1|P0|chi1",
+     "k1|P0|chi2",
+     "k1|P0|chi3",
+     "k1|P0|m0"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 49,
+    "t9": [
+     "k2|P0|m3|m1|f",
+     "k2|P0|m3|m2|f",
+     "k2|P0|m3|m3|f",
+     "k2|P0|chi1|chi2|f",
+     "k2|P0|chi2|chi1|f",
+     "k2|P0|chi1|chi3|f",
+     "k2|P0|chi3|chi1|f",
+     "k2|P0|chi1|chi2|f",
+     "k2|P0|chi2|chi1|f"
+    ],
+    "t4": [
+     "k1|P0|m1",
+     "k1|P0|m2",
+     "k1|P0|m3",
+     "k1|P0|m0"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 67,
+    "t9": [
+     "k2|P0|chi1|chi1|f",
+     "k2|P0|chi2|chi2|f",
+     "k2|P0|chi2|chi2|f",
+     "k2|P0|chi3|chi3|f",
+     "k2|P0|chi3|chi3|f",
+     "k2|P0|m0|m0|n",
+     "k2|P0|m0|m1|n",
+     "k2|P0|m0|m2|n",
+     "k2|P0|m0|m3|n"
+    ],
+    "t4": [
+     "k1|P0|chi2",
+     "k1|P0|chi3",
+     "k1|P0|chi1",
+     "k1|P0|chi2"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 24,
+    "t9": [
+     "k2|P0|chi1|chi2|n",
+     "k2|P0|chi2|chi1|n",
+     "k2|P0|chi1|chi3|n",
+     "k2|P0|chi3|chi1|n",
+     "k2|P0|chi1|chi1|n",
+     "k2|P0|chi1|chi1|n",
+     "k2|P0|chi1|chi1|n",
+     "k2|P0|chi1|chi1|n",
+     "k2|P0|chi2|chi2|n"
+    ],
+    "t4": [
+     "k1|P0|chi1",
+     "k1|P0|chi2",
+     "k1|P0|chi3",
+     "k1|P0|chi1"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 27,
+    "t9": [
+     "k2|P0|chi3|chi1|n",
+     "k2|P0|chi1|chi1|n",
+     "k2|P0|chi1|chi1|n",
+     "k2|P0|chi1|chi1|n",
+     "k2|P0|chi1|chi1|n",
+     "k2|P0|chi2|chi2|n",
+     "k2|P0|chi2|chi2|n",
+     "k2|P0|chi3|chi3|n",
+     "k2|P0|chi3|chi3|n"
+    ],
+    "t4": [
+     "k1|P0|chi1",
+     "k1|P0|chi2",
+     "k1|P0|chi3",
+     "k1|P0|chi1"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 50,
+    "t9": [
+     "k2|P0|m3|m2|f",
+     "k2|P0|m3|m3|f",
+     "k2|P0|chi1|chi2|f",
+     "k2|P0|chi2|chi1|f",
+     "k2|P0|chi1|chi3|f",
+     "k2|P0|chi3|chi1|f",
+     "k2|P0|chi1|chi2|f",
+     "k2|P0|chi2|chi1|f",
+     "k2|P0|chi1|chi3|f"
+    ],
+    "t4": [
+     "k1|P0|m2",
+     "k1|P0|m3",
+     "k1|P0|m0",
+     "k1|P0|m1"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 21,
+    "t9": [
+     "k2|P0|chi2|chi1|n",
+     "k2|P0|chi1|chi3|n",
+     "k2|P0|chi3|chi1|n",
+     "k2|P0|chi1|chi2|n",
+     "k2|P0|chi2|chi1|n",
+     "k2|P0|chi1|chi3|n",
+     "k2|P0|chi3|chi1|n",
+     "k2|P0|chi1|chi1|n",
+     "k2|P0|chi1|chi1|n"
+    ],
+    "t4": [
+     "k1|P0|m1",
+     "k1|P0|m2",
+     "k1|P0|m3",
+     "k1|P0|chi1"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 41,
+    "t9": [
+     "k2|P0|m1|m1|f",
+     "k2|P0|m1|m2|f",
+     "k2|P0|m1|m3|f",
+     "k2|P0|m2|m0|f",
+     "k2|P0|m2|m1|f",
+     "k2|P0|m2|m2|f",
+     "k2|P0|m2|m3|f",
+     "k2|P0|m3|m0|f",
+     "k2|P0|m3|m1|f"
+    ],
+    "t4": [
+     "k1|P0|m1",
+     "k1|P0|m2",
+     "k1|P0|m3",
+     "k1|P0|m0"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 28,
+    "t9": [
+     "k2|P0|chi1|chi1|n",
+     "k2|P0|chi1|chi1|n",
+     "k2|P0|chi1|chi1|n",
+     "k2|P0|chi1|chi1|n",
+     "k2|P0|chi2|chi2|n",
+     "k2|P0|chi2|chi2|n",
+     "k2|P0|chi3|chi3|n",
+     "k2|P0|chi3|chi3|n",
+     "k2|P0|m0|m0|f"
+    ],
+    "t4": [
+     "k1|P0|chi2",
+     "k1|P0|chi3",
+     "k1|P0|chi1",
+     "k1|P0|chi2"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 40,
+    "t9": [
+     "k2|P0|m1|m0|f",
+     "k2|P0|m1|m1|f",
+     "k2|P0|m1|m2|f",
+     "k2|P0|m1|m3|f",
+     "k2|P0|m2|m0|f",
+     "k2|P0|m2|m1|f",
+     "k2|P0|m2|m2|f",
+     "k2|P0|m2|m3|f",
+     "k2|P0|m3|m0|f"
+    ],
+    "t4": [
+     "k1|P0|m0",
+     "k1|P0|m1",
+     "k1|P0|m2",
+     "k1|P0|m3"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 5,
+    "t9": [
+     "k2|P0|m1|m1|n",
+     "k2|P0|m1|m2|n",
+     "k2|P0|m1|m3|n",
+     "k2|P0|m2|m0|n",
+     "k2|P0|m2|m1|n",
+     "k2|P0|m2|m2|n",
+     "k2|P0|m2|m3|n",
+     "k2|P0|m3|m0|n",
+     "k2|P0|m3|m1|n"
+    ],
+    "t4": [
+     "k1|P0|m1",
+     "k1|P0|m2",
+     "k1|P0|m3",
+     "k1|P0|m0"
+    ]
+   },
+   {
+    "kind": "pomiar",
+    "r": 8,
+    "t9": [
+     "k2|P0|m2|m0|n",
+     "k2|P0|m2|m1|n",
+     "k2|P0|m2|m2|n",
+     "k2|P0|m2|m3|n",
+     "k2|P0|m3|m0|n",
+     "k2|P0|m3|m1|n",
+     "k2|P0|m3|m2|n",
+     "k2|P0|m3|m3|n",
+     "k2|P0|chi1|chi2|n"
+    ],
+    "t4": [
+     "k1|P0|m0",
+     "k1|P0|m1",
+     "k1|P0|m2",
+     "k1|P0|m3"
+    ]
+   },
+   {
+    "kind": "kal",
+    "k": 3,
+    "t9": [
+     "10101",
+     "00000",
+     "11111",
+     "01010",
+     "10101",
+     "00000",
+     "11111",
+     "01010",
+     "10101"
+    ],
+    "t4": [
+     "1010",
+     "0000",
+     "1111",
+     "0101"
+    ]
+   }
+  ]
+ },
+ "budzet": {
+  "obwody": 76,
+  "strzaly_na_obwod": 1150,
+  "strzaly": 87400,
+  "szac_kons_s": 29.0282,
+  "szac_fit_aachen_s": 25.329640198511164,
+  "model": "kons = 293 us * strzaly + 45 ms * obwody; fit Aachen = 250.7 us * strzaly + 45 ms * obwody (db0cks6p9f3c73dakfeg: 208 x 3100 -> 171 s)",
+  "wymagane_pozostale_s": 44.0282,
+  "budzet_kons_s": 30.0,
+  "usage_dry_run": {
+   "consumed": 304.0,
+   "limit": 350,
+   "remaining": 46.0,
+   "raw": {
+    "plan_id": "5304b575-3cff-4455-90dc-ae4367762093",
+    "usage_consumed_seconds": 304,
+    "usage_consumed_ru": 5.0102,
+    "usage_limit_seconds": 350,
+    "usage_limit_ru": 5.8333,
+    "usage_limit_reached": false,
+    "usage_remaining_seconds": 46
+   }
+  }
+ },
+ "cz_szablony_2k": {
+  "k2|P0|chi1|chi1|f": [
+   75,
+   10
+  ],
+  "k2|P0|chi1|chi1|n": [
+   75,
+   10
+  ],
+  "k2|P0|chi1|chi2|f": [
+   76,
+   11
+  ],
+  "k2|P0|chi1|chi2|n": [
+   76,
+   11
+  ],
+  "k2|P0|chi1|chi3|f": [
+   76,
+   11
+  ],
+  "k2|P0|chi1|chi3|n": [
+   76,
+   11
+  ],
+  "k2|P0|chi2|chi1|f": [
+   76,
+   11
+  ],
+  "k2|P0|chi2|chi1|n": [
+   76,
+   11
+  ],
+  "k2|P0|chi2|chi2|f": [
+   77,
+   12
+  ],
+  "k2|P0|chi2|chi2|n": [
+   77,
+   12
+  ],
+  "k2|P0|chi3|chi1|f": [
+   76,
+   11
+  ],
+  "k2|P0|chi3|chi1|n": [
+   76,
+   11
+  ],
+  "k2|P0|chi3|chi3|f": [
+   77,
+   12
+  ],
+  "k2|P0|chi3|chi3|n": [
+   77,
+   12
+  ],
+  "k2|P0|m0|m0|f": [
+   75,
+   10
+  ],
+  "k2|P0|m0|m0|n": [
+   75,
+   10
+  ],
+  "k2|P0|m0|m1|f": [
+   75,
+   10
+  ],
+  "k2|P0|m0|m1|n": [
+   75,
+   10
+  ],
+  "k2|P0|m0|m2|f": [
+   75,
+   10
+  ],
+  "k2|P0|m0|m2|n": [
+   75,
+   10
+  ],
+  "k2|P0|m0|m3|f": [
+   75,
+   10
+  ],
+  "k2|P0|m0|m3|n": [
+   75,
+   10
+  ],
+  "k2|P0|m1|m0|f": [
+   75,
+   10
+  ],
+  "k2|P0|m1|m0|n": [
+   75,
+   10
+  ],
+  "k2|P0|m1|m1|f": [
+   75,
+   10
+  ],
+  "k2|P0|m1|m1|n": [
+   75,
+   10
+  ],
+  "k2|P0|m1|m2|f": [
+   75,
+   10
+  ],
+  "k2|P0|m1|m2|n": [
+   75,
+   10
+  ],
+  "k2|P0|m1|m3|f": [
+   75,
+   10
+  ],
+  "k2|P0|m1|m3|n": [
+   75,
+   10
+  ],
+  "k2|P0|m2|m0|f": [
+   75,
+   10
+  ],
+  "k2|P0|m2|m0|n": [
+   75,
+   10
+  ],
+  "k2|P0|m2|m1|f": [
+   75,
+   10
+  ],
+  "k2|P0|m2|m1|n": [
+   75,
+   10
+  ],
+  "k2|P0|m2|m2|f": [
+   75,
+   10
+  ],
+  "k2|P0|m2|m2|n": [
+   75,
+   10
+  ],
+  "k2|P0|m2|m3|f": [
+   75,
+   10
+  ],
+  "k2|P0|m2|m3|n": [
+   75,
+   10
+  ],
+  "k2|P0|m3|m0|f": [
+   75,
+   10
+  ],
+  "k2|P0|m3|m0|n": [
+   75,
+   10
+  ],
+  "k2|P0|m3|m1|f": [
+   75,
+   10
+  ],
+  "k2|P0|m3|m1|n": [
+   75,
+   10
+  ],
+  "k2|P0|m3|m2|f": [
+   75,
+   10
+  ],
+  "k2|P0|m3|m2|n": [
+   75,
+   10
+  ],
+  "k2|P0|m3|m3|f": [
+   75,
+   10
+  ],
+  "k2|P0|m3|m3|n": [
+   75,
+   10
+  ]
+ },
+ "cz_szablony_1k": {
+  "k1|P0|chi1": [
+   9,
+   5
+  ],
+  "k1|P0|chi2": [
+   10,
+   6
+  ],
+  "k1|P0|chi3": [
+   10,
+   6
+  ],
+  "k1|P0|m0": [
+   9,
+   5
+  ],
+  "k1|P0|m1": [
+   9,
+   5
+  ],
+  "k1|P0|m2": [
+   9,
+   5
+  ],
+  "k1|P0|m3": [
+   9,
+   5
+  ]
+ },
+ "rdzen_identyczny": {
+  "P0|f": 1,
+  "P0|n": 1
+ },
+ "cz_na_obwod": {
+  "min": 0,
+  "max": 722
+ },
+ "czas_obwodu_us": {
+  "min": 7.78,
+  "max": 7.972000000000001
+ },
+ "dd": {
+  "opis": "staggered XY4 (dd_ab_20261002.add_dd, bipartite colouring, windows >= 256 ns between two instructions)",
+  "bloki_XY4": 16848,
+  "bezczynnosc_pokryta": 0.934520921684237
+ },
+ "aktywne_kubity": 97,
+ "target_meta": {
+  "taken_utc": "2026-10-04T10:52:01.457003+00:00",
+  "backend": "ibm_aachen",
+  "read_instance": "ibm-account",
+  "last_update_date": "2026-10-04 12:26:16+02:00",
+  "usage": {
+   "usage_consumed_seconds": 304,
+   "usage_limit_seconds": 350,
+   "usage_remaining_seconds": 46
+  }
+ },
+ "target_sha256": "817acf96cd915e3373bde043248008a4497515f94db39b4256f0641429c6680e",
+ "kafelki_kontrola": [
+  {
+   "kind": "9",
+   "tile": [
+    154,
+    132,
+    133,
+    119,
+    113,
+    155,
+    139,
+    135,
+    134
+   ],
+   "ok": true,
+   "cz_max": 0.0018804352828911408,
+   "ro": [
+    0.0059814453125,
+    0.0052490234375,
+    0.00537109375,
+    0.00390625,
+    0.0140380859375,
+    0.00537109375,
+    0.0115966796875,
+    0.00537109375,
+    0.0040283203125
+   ]
+  },
+  {
+   "kind": "9",
+   "tile": [
+    40,
+    64,
+    63,
+    62,
+    61,
+    41,
+    42,
+    43,
+    56
+   ],
+   "ok": true,
+   "cz_max": 0.0035648315868553604,
+   "ro": [
+    0.004150390625,
+    0.0118408203125,
+    0.003662109375,
+    0.002685546875,
+    0.0032958984375,
+    0.005859375,
+    0.0032958984375,
+    0.010009765625,
+    0.0101318359375
+   ]
+  },
+  {
+   "kind": "9",
+   "tile": [
+    4,
+    37,
+    25,
+    26,
+    27,
+    3,
+    16,
+    23,
+    24
+   ],
+   "ok": true,
+   "cz_max": 0.0016598795977309788,
+   "ro": [
+    0.0057373046875,
+    0.00732421875,
+    0.001953125,
+    0.01318359375,
+    0.0025634765625,
+    0.0111083984375,
+    0.023681640625,
+    0.0059814453125,
+    0.006103515625
+   ]
+  },
+  {
+   "kind": "9",
+   "tile": [
+    80,
+    104,
+    103,
+    102,
+    101,
+    81,
+    82,
+    83,
+    96
+   ],
+   "ok": true,
+   "cz_max": 0.004431983468938888,
+   "ro": [
+    0.0029296875,
+    0.0028076171875,
+    0.010986328125,
+    0.0040283203125,
+    0.00146484375,
+    0.0096435546875,
+    0.0040283203125,
+    0.005615234375,
+    0.011962890625
+   ]
+  },
+  {
+   "kind": "9",
+   "tile": [
+    77,
+    106,
+    107,
+    108,
+    109,
+    85,
+    86,
+    87,
+    97
+   ],
+   "ok": true,
+   "cz_max": 0.005861008890573088,
+   "ro": [
+    0.023681640625,
+    0.00634765625,
+    0.003662109375,
+    0.0035400390625,
+    0.004638671875,
+    0.00537109375,
+    0.00537109375,
+    0.0030517578125,
+    0.0018310546875
+   ]
+  },
+  {
+   "kind": "9",
+   "tile": [
+    120,
+    144,
+    143,
+    142,
+    141,
+    121,
+    122,
+    123,
+    136
+   ],
+   "ok": true,
+   "cz_max": 0.004826097559460368,
+   "ro": [
+    0.017578125,
+    0.015625,
+    0.0120849609375,
+    0.015625,
+    0.0107421875,
+    0.0155029296875,
+    0.0048828125,
+    0.0115966796875,
+    0.006103515625
+   ]
+  },
+  {
+   "kind": "9",
+   "tile": [
+    74,
+    52,
+    53,
+    39,
+    33,
+    75,
+    59,
+    55,
+    54
+   ],
+   "ok": true,
+   "cz_max": 0.006146547735409624,
+   "ro": [
+    0.002197265625,
+    0.0040283203125,
+    0.0018310546875,
+    0.006591796875,
+    0.002685546875,
+    0.00537109375,
+    0.0057373046875,
+    0.00439453125,
+    0.0032958984375
+   ]
+  },
+  {
+   "kind": "9",
+   "tile": [
+    6,
+    18,
+    11,
+    12,
+    13,
+    7,
+    8,
+    9,
+    10
+   ],
+   "ok": true,
+   "cz_max": 0.006981094437079477,
+   "ro": [
+    0.0103759765625,
+    0.0093994140625,
+    0.0067138671875,
+    0.0037841796875,
+    0.00341796875,
+    0.0059814453125,
+    0.00390625,
+    0.003662109375,
+    0.0045166015625
+   ]
+  },
+  {
+   "kind": "9",
+   "tile": [
+    66,
+    50,
+    49,
+    38,
+    29,
+    67,
+    57,
+    47,
+    48
+   ],
+   "ok": true,
+   "cz_max": 0.00243449693320974,
+   "ro": [
+    0.019775390625,
+    0.0150146484375,
+    0.0059814453125,
+    0.006591796875,
+    0.0076904296875,
+    0.010986328125,
+    0.0084228515625,
+    0.009765625,
+    0.0111083984375
+   ]
+  },
+  {
+   "kind": "4",
+   "tile": [
+    90,
+    91,
+    98,
+    111
+   ],
+   "ok": true,
+   "cz_max": 0.0013894335973759775,
+   "ro": [
+    0.010498046875,
+    0.005615234375,
+    0.005859375,
+    0.0057373046875
+   ]
+  },
+  {
+   "kind": "4",
+   "tile": [
+    58,
+    71,
+    70,
+    69
+   ],
+   "ok": true,
+   "cz_max": 0.0021481054224683216,
+   "ro": [
+    0.00146484375,
+    0.005615234375,
+    0.0025634765625,
+    0.0020751953125
+   ]
+  },
+  {
+   "kind": "4",
+   "tile": [
+    79,
+    93,
+    94,
+    95
+   ],
+   "ok": true,
+   "cz_max": 0.0013765990146360485,
+   "ro": [
+    0.0054931640625,
+    0.0087890625,
+    0.0125732421875,
+    0.0068359375
+   ]
+  },
+  {
+   "kind": "4",
+   "tile": [
+    126,
+    127,
+    128,
+    129
+   ],
+   "ok": true,
+   "cz_max": 0.0031013866522852374,
+   "ro": [
+    0.009033203125,
+    0.0211181640625,
+    0.0115966796875,
+    0.0068359375
+   ]
+  }
+ ],
+ "names": [
+  "protF0_000_kal0",
+  "protF0_001_r016",
+  "protF0_002_r031",
+  "protF0_003_r071",
+  "protF0_004_r022",
+  "protF0_005_r069",
+  "protF0_006_r001",
+  "protF0_007_r035",
+  "protF0_008_r053",
+  "protF0_009_r023",
+  "protF0_010_r020",
+  "protF0_011_r013",
+  "protF0_012_r044",
+  "protF0_013_r055",
+  "protF0_014_r060",
+  "protF0_015_r000",
+  "protF0_016_r062",
+  "protF0_017_r007",
+  "protF0_018_r057",
+  "protF0_019_r068",
+  "protF0_020_r064",
+  "protF0_021_r063",
+  "protF0_022_r018",
+  "protF0_023_r009",
+  "protF0_024_r046",
+  "protF0_025_kal1",
+  "protF0_026_r051",
+  "protF0_027_r059",
+  "protF0_028_r010",
+  "protF0_029_r002",
+  "protF0_030_r043",
+  "protF0_031_r036",
+  "protF0_032_r052",
+  "protF0_033_r056",
+  "protF0_034_r006",
+  "protF0_035_r017",
+  "protF0_036_r045",
+  "protF0_037_r054",
+  "protF0_038_r039",
+  "protF0_039_r037",
+  "protF0_040_r019",
+  "protF0_041_r014",
+  "protF0_042_r038",
+  "protF0_043_r015",
+  "protF0_044_r061",
+  "protF0_045_r058",
+  "protF0_046_r032",
+  "protF0_047_r012",
+  "protF0_048_r011",
+  "protF0_049_r070",
+  "protF0_050_kal2",
+  "protF0_051_r048",
+  "protF0_052_r004",
+  "protF0_053_r029",
+  "protF0_054_r025",
+  "protF0_055_r003",
+  "protF0_056_r026",
+  "protF0_057_r066",
+  "protF0_058_r034",
+  "protF0_059_r047",
+  "protF0_060_r065",
+  "protF0_061_r030",
+  "protF0_062_r042",
+  "protF0_063_r033",
+  "protF0_064_r049",
+  "protF0_065_r067",
+  "protF0_066_r024",
+  "protF0_067_r027",
+  "protF0_068_r050",
+  "protF0_069_r021",
+  "protF0_070_r041",
+  "protF0_071_r028",
+  "protF0_072_r040",
+  "protF0_073_r005",
+  "protF0_074_r008",
+  "protF0_075_kal3"
+ ],
+ "built_utc": "2026-10-04T11:38:34.983577+00:00",
+ "porownanie_ico": {
+  "plan_hash_ico": "7d80796d56dbbcac7dddeb9befb2a01c7d1b82119e57d9935157e1e613629327",
+  "cz_2k_ico": [
+   75,
+   77
+  ],
+  "cz_2k_zero": [
+   75,
+   77
+  ],
+  "cz_1k_ico": [
+   9,
+   10
+  ],
+  "cz_1k_zero": [
+   9,
+   10
+  ],
+  "cz_na_obwod_ico": {
+   "min": 0,
+   "max": 722
+  },
+  "czas_obwodu_us_ico": {
+   "min": 7.78,
+   "max": 7.972000000000001
+  },
+  "tiles_identyczne": true
+ }
+}

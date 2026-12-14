@@ -1,0 +1,25 @@
+{
+ "sloty_ref_i_kal": 508,
+ "identyczne_ref_i_kal": 508,
+ "sloty_czlonow": 480,
+ "rdzen_szablonu_sha256": {
+  "zero": {
+   "k2|P0|m0|m1|n": "deb438ccaeed2eb7",
+   "k2|P0|m2|m3|f": "f244b0b20ef80718",
+   "k2|P0|chi1|chi1|n": "deb438ccaeed2eb7",
+   "k2|P0|chi1|chi1|f": "f244b0b20ef80718"
+  },
+  "ico": {
+   "k2|P0|m0|m1|n": "deb438ccaeed2eb7",
+   "k2|P0|m2|m3|f": "f244b0b20ef80718",
+   "k2|P0|chi1|chi1|n": "deb438ccaeed2eb7",
+   "k2|P0|chi1|chi1|f": "f244b0b20ef80718"
+  }
+ },
+ "rdzen_identyczny_z_ico": true,
+ "roznica_CZ_czlonow_zero_minus_ico": {
+  "min": 0,
+  "max": 0,
+  "srednia": 0.0
+ }
+}

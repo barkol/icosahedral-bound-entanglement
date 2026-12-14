@@ -1,0 +1,100 @@
+{
+ "dryf_powtorzenia": {
+  "G": 14606.061110063378,
+  "dof": 14001,
+  "p": 0.00017919991496775732,
+  "n_testow": 322,
+  "n_p<1e-3": 4,
+  "najgorsze": [
+   {
+    "G": 160.71795185824598,
+    "dof": 42,
+    "kafelek": 6,
+    "ust": 80
+   },
+   {
+    "G": 95.73290975563785,
+    "dof": 45,
+    "kafelek": 6,
+    "ust": 56
+   },
+   {
+    "G": 84.42547901258773,
+    "dof": 45,
+    "kafelek": 6,
+    "ust": 0
+   },
+   {
+    "G": 70.93256897469392,
+    "dof": 36,
+    "kafelek": 22,
+    "ust": 24
+   },
+   {
+    "G": 77.51697446298459,
+    "dof": 45,
+    "kafelek": 6,
+    "ust": 36
+   }
+  ]
+ },
+ "dryf_odczytu": {
+  "G": 273.05202335757326,
+  "dof": 184,
+  "p": 2.194530339267406e-05,
+  "istotne": [
+   {
+    "kafelek": 18,
+    "kubit_fiz": 50,
+    "stan": "1",
+    "bledy": [
+     47,
+     96
+    ],
+    "obwody": [
+     0,
+     207
+    ]
+   },
+   {
+    "kafelek": 6,
+    "kubit_fiz": 105,
+    "stan": "1",
+    "bledy": [
+     46,
+     10
+    ],
+    "obwody": [
+     69,
+     207
+    ]
+   },
+   {
+    "kafelek": 22,
+    "kubit_fiz": 127,
+    "stan": "1",
+    "bledy": [
+     1328,
+     1489
+    ],
+    "obwody": [
+     69,
+     207
+    ]
+   }
+  ]
+ },
+ "autokorelacja_lag1": {
+  "srednia": 6.552287409503378e-05,
+  "z_sredniej": 0.06959121500854074,
+  "max": 0.10852211434735709,
+  "n": 364
+ },
+ "przesluch": {
+  "par": 28,
+  "G": 1109027.6352271761,
+  "dof": 1166553,
+  "z": -37.66102588200814,
+  "uwaga": "G przy malych liczebnosciach jest obciazony w gore; z>0 umiarkowane nie oznacza przeslychu"
+ }
+}

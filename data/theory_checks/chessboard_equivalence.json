@@ -1,0 +1,28 @@
+{
+ "O_A orthogonal": true,
+ "O_B orthogonal": true,
+ "max |(O_A x O_B) rho_ico (O_A x O_B)^T - rho_chess|": 7.385034492441932e-17,
+ "max |rho_chess^{T_A} - rho_chess|": 0.0,
+ "spectrum of rho_chess": [
+  -0.0,
+  -0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.25,
+  0.25,
+  0.25,
+  0.25
+ ],
+ "singular values of R(rho_chess)": [
+  0.333333333333,
+  0.166666666667,
+  0.166666666667,
+  0.166666666667,
+  0.166666666667,
+  0.166666666667,
+  0.0,
+  0.0,
+  0.0
+ ]
+}

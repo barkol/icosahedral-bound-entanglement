@@ -1,0 +1,13 @@
+{
+ "regula": "budzet 200 s (293 us + 45 ms): max_(N,p) min_scen min(lam_dolna_emp/tau_S, (Wu_dolna_emp-1)/tau_W), scen = aer, pesym, koher, koher_kaf, 4 realizacje; remis -> wieksze N",
+ "N": 23,
+ "p": 0.14,
+ "min_wynik": 0.2021379479495594,
+ "min_odsetek_zdanych": 1.0,
+ "budzet_kons_s": 200.0,
+ "poprzedni": {
+  "N": 20,
+  "p": 0.14,
+  "budzet": 95
+ }
+}

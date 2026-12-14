@@ -1,0 +1,26 @@
+{
+ "T0": 0.9822700336065525,
+ "T1": 0.9561574940843054,
+ "rodziny": {
+  "MN_Tiles": [
+   200,
+   200,
+   200
+  ],
+  "SEP_szum_Tiles": [
+   0,
+   1,
+   87
+  ],
+  "Tiles": [
+   100,
+   100,
+   100
+  ]
+ },
+ "n_usunietych_przeciekow": 0,
+ "n_wstrzymanych": 387,
+ "test_rec0": 0.3108348134991119,
+ "test_fp0": 0,
+ "sekundy": 26
+}

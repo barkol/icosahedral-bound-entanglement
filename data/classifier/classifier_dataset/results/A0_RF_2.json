@@ -1,0 +1,261 @@
+{
+ "prog": [
+  Infinity,
+  0.988
+ ],
+ "AUC": 0.9986096244131455,
+ "recall": [
+  0.0,
+  0.7830985915492957
+ ],
+ "FP": [
+  0,
+  2
+ ],
+ "n_sep": 1500,
+ "rodziny": {
+  "Chess": {
+   "n": 400,
+   "klasa": 1,
+   "P_sr": 0.9821500000000001,
+   "oznaczone_BE": [
+    0,
+    314
+   ]
+  },
+  "Horo": {
+   "n": 400,
+   "klasa": 1,
+   "P_sr": 0.9997800000000001,
+   "oznaczone_BE": [
+    0,
+    400
+   ]
+  },
+  "MN_Chess": {
+   "n": 200,
+   "klasa": 1,
+   "P_sr": 0.9165399999999999,
+   "oznaczone_BE": [
+    0,
+    61
+   ]
+  },
+  "MN_Horo": {
+   "n": 200,
+   "klasa": 1,
+   "P_sr": 0.97166,
+   "oznaczone_BE": [
+    0,
+    123
+   ]
+  },
+  "MN_Pyramid": {
+   "n": 40,
+   "klasa": 1,
+   "P_sr": 0.99975,
+   "oznaczone_BE": [
+    0,
+    40
+   ]
+  },
+  "MN_Tiles": {
+   "n": 40,
+   "klasa": 1,
+   "P_sr": 0.9993500000000001,
+   "oznaczone_BE": [
+    0,
+    39
+   ]
+  },
+  "Mixed": {
+   "n": 100,
+   "klasa": 1,
+   "P_sr": 0.99822,
+   "oznaczone_BE": [
+    0,
+    95
+   ]
+  },
+  "Pyramid": {
+   "n": 20,
+   "klasa": 1,
+   "P_sr": 1.0,
+   "oznaczone_BE": [
+    0,
+    20
+   ]
+  },
+  "SEP_klasKorel": {
+   "n": 200,
+   "klasa": 0,
+   "P_sr": 0.030490000000000003,
+   "oznaczone_BE": [
+    0,
+    0
+   ]
+  },
+  "SEP_kulaGB": {
+   "n": 100,
+   "klasa": 0,
+   "P_sr": 2e-05,
+   "oznaczone_BE": [
+    0,
+    0
+   ]
+  },
+  "SEP_prodMieszany": {
+   "n": 200,
+   "klasa": 0,
+   "P_sr": 0.0035499999999999998,
+   "oznaczone_BE": [
+    0,
+    0
+   ]
+  },
+  "SEP_sep5": {
+   "n": 200,
+   "klasa": 0,
+   "P_sr": 0.024860000000000004,
+   "oznaczone_BE": [
+    0,
+    0
+   ]
+  },
+  "SEP_sepN": {
+   "n": 200,
+   "klasa": 0,
+   "P_sr": 0.016030000000000003,
+   "oznaczone_BE": [
+    0,
+    0
+   ]
+  },
+  "SEP_sepReal": {
+   "n": 200,
+   "klasa": 0,
+   "P_sr": 0.1448,
+   "oznaczone_BE": [
+    0,
+    1
+   ]
+  },
+  "SEP_sepSzum": {
+   "n": 200,
+   "klasa": 0,
+   "P_sr": 0.004070000000000001,
+   "oznaczone_BE": [
+    0,
+    0
+   ]
+  },
+  "SEP_szum_Chess_123122": {
+   "n": 17,
+   "klasa": 0,
+   "P_sr": 0.025176470588235293,
+   "oznaczone_BE": [
+    0,
+    0
+   ]
+  },
+  "SEP_szum_Chess_231213": {
+   "n": 19,
+   "klasa": 0,
+   "P_sr": 0.016736842105263158,
+   "oznaczone_BE": [
+    0,
+    0
+   ]
+  },
+  "SEP_szum_Chess_312121": {
+   "n": 18,
+   "klasa": 0,
+   "P_sr": 0.05655555555555555,
+   "oznaczone_BE": [
+    0,
+    0
+   ]
+  },
+  "SEP_szum_Chess_411332": {
+   "n": 22,
+   "klasa": 0,
+   "P_sr": 0.022454545454545453,
+   "oznaczone_BE": [
+    0,
+    0
+   ]
+  },
+  "SEP_szum_Horo_0.1": {
+   "n": 17,
+   "klasa": 0,
+   "P_sr": 0.1312941176470588,
+   "oznaczone_BE": [
+    0,
+    0
+   ]
+  },
+  "SEP_szum_Horo_0.3": {
+   "n": 17,
+   "klasa": 0,
+   "P_sr": 0.05082352941176471,
+   "oznaczone_BE": [
+    0,
+    0
+   ]
+  },
+  "SEP_szum_Horo_0.5": {
+   "n": 19,
+   "klasa": 0,
+   "P_sr": 0.17757894736842103,
+   "oznaczone_BE": [
+    0,
+    0
+   ]
+  },
+  "SEP_szum_Horo_0.7": {
+   "n": 17,
+   "klasa": 0,
+   "P_sr": 0.3563529411764706,
+   "oznaczone_BE": [
+    0,
+    0
+   ]
+  },
+  "SEP_szum_Horo_0.9": {
+   "n": 20,
+   "klasa": 0,
+   "P_sr": 0.12710000000000002,
+   "oznaczone_BE": [
+    0,
+    1
+   ]
+  },
+  "SEP_szum_Pyramid": {
+   "n": 17,
+   "klasa": 0,
+   "P_sr": 0.017176470588235297,
+   "oznaczone_BE": [
+    0,
+    0
+   ]
+  },
+  "SEP_szum_Tiles": {
+   "n": 17,
+   "klasa": 0,
+   "P_sr": 0.005058823529411765,
+   "oznaczone_BE": [
+    0,
+    0
+   ]
+  },
+  "Tiles": {
+   "n": 20,
+   "klasa": 1,
+   "P_sr": 0.9991999999999999,
+   "oznaczone_BE": [
+    0,
+    20
+   ]
+  }
+ }
+}

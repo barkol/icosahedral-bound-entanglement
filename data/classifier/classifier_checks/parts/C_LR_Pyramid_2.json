@@ -1,0 +1,26 @@
+{
+ "T0": 0.9822855608553162,
+ "T1": 0.9548488878327526,
+ "rodziny": {
+  "MN_Pyramid": [
+   200,
+   200,
+   200
+  ],
+  "Pyramid": [
+   100,
+   100,
+   100
+  ],
+  "SEP_szum_Pyramid": [
+   0,
+   0,
+   88
+  ]
+ },
+ "n_usunietych_przeciekow": 0,
+ "n_wstrzymanych": 388,
+ "test_rec0": 0.3342222222222222,
+ "test_fp0": 0,
+ "sekundy": 32
+}

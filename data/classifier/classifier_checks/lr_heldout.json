@@ -1,0 +1,592 @@
+{
+ "C_LR_Pyramid_42": {
+  "T0": 0.9818787187590885,
+  "T1": 0.9624683304505226,
+  "rodziny": {
+   "MN_Pyramid": [
+    200,
+    200,
+    200
+   ],
+   "Pyramid": [
+    100,
+    100,
+    100
+   ],
+   "SEP_szum_Pyramid": [
+    0,
+    0,
+    88
+   ]
+  },
+  "n_usunietych_przeciekow": 0,
+  "n_wstrzymanych": 388,
+  "test_rec0": 0.35346358792184723,
+  "test_fp0": 0,
+  "sekundy": 23
+ },
+ "C_LR_Pyramid_0": {
+  "T0": 0.9825107864871061,
+  "T1": 0.9573464040898713,
+  "rodziny": {
+   "MN_Pyramid": [
+    200,
+    200,
+    200
+   ],
+   "Pyramid": [
+    100,
+    100,
+    100
+   ],
+   "SEP_szum_Pyramid": [
+    0,
+    0,
+    88
+   ]
+  },
+  "n_usunietych_przeciekow": 0,
+  "n_wstrzymanych": 388,
+  "test_rec0": 0.3401420959147424,
+  "test_fp0": 0,
+  "sekundy": 25
+ },
+ "C_LR_Pyramid_1": {
+  "T0": 0.9827626353885794,
+  "T1": 0.9582082173927922,
+  "rodziny": {
+   "MN_Pyramid": [
+    200,
+    200,
+    200
+   ],
+   "Pyramid": [
+    100,
+    100,
+    100
+   ],
+   "SEP_szum_Pyramid": [
+    0,
+    0,
+    88
+   ]
+  },
+  "n_usunietych_przeciekow": 0,
+  "n_wstrzymanych": 388,
+  "test_rec0": 0.32948490230905864,
+  "test_fp0": 0,
+  "sekundy": 24
+ },
+ "C_LR_Pyramid_2": {
+  "T0": 0.9822855608553162,
+  "T1": 0.9548488878327526,
+  "rodziny": {
+   "MN_Pyramid": [
+    200,
+    200,
+    200
+   ],
+   "Pyramid": [
+    100,
+    100,
+    100
+   ],
+   "SEP_szum_Pyramid": [
+    0,
+    0,
+    88
+   ]
+  },
+  "n_usunietych_przeciekow": 0,
+  "n_wstrzymanych": 388,
+  "test_rec0": 0.3342222222222222,
+  "test_fp0": 0,
+  "sekundy": 32
+ },
+ "C_LR_Pyramid_7": {
+  "T0": 0.9791686450062993,
+  "T1": 0.9570116013837787,
+  "rodziny": {
+   "MN_Pyramid": [
+    200,
+    200,
+    200
+   ],
+   "Pyramid": [
+    100,
+    100,
+    100
+   ],
+   "SEP_szum_Pyramid": [
+    0,
+    0,
+    88
+   ]
+  },
+  "n_usunietych_przeciekow": 0,
+  "n_wstrzymanych": 388,
+  "test_rec0": 0.3768888888888889,
+  "test_fp0": 0,
+  "sekundy": 23
+ },
+ "C_LR_Tiles_42": {
+  "T0": 0.9798872751836297,
+  "T1": 0.9503941459775852,
+  "rodziny": {
+   "MN_Tiles": [
+    200,
+    200,
+    200
+   ],
+   "SEP_szum_Tiles": [
+    0,
+    1,
+    87
+   ],
+   "Tiles": [
+    100,
+    100,
+    100
+   ]
+  },
+  "n_usunietych_przeciekow": 0,
+  "n_wstrzymanych": 387,
+  "test_rec0": 0.3401420959147424,
+  "test_fp0": 0,
+  "sekundy": 23
+ },
+ "C_LR_Tiles_0": {
+  "T0": 0.9783306870666306,
+  "T1": 0.9541881880638602,
+  "rodziny": {
+   "MN_Tiles": [
+    200,
+    200,
+    200
+   ],
+   "SEP_szum_Tiles": [
+    0,
+    1,
+    87
+   ],
+   "Tiles": [
+    100,
+    100,
+    100
+   ]
+  },
+  "n_usunietych_przeciekow": 0,
+  "n_wstrzymanych": 387,
+  "test_rec0": 0.3738898756660746,
+  "test_fp0": 1,
+  "sekundy": 20
+ },
+ "C_LR_Tiles_1": {
+  "T0": 0.9811883490095,
+  "T1": 0.9565007425179094,
+  "rodziny": {
+   "MN_Tiles": [
+    200,
+    200,
+    200
+   ],
+   "SEP_szum_Tiles": [
+    0,
+    1,
+    87
+   ],
+   "Tiles": [
+    100,
+    100,
+    100
+   ]
+  },
+  "n_usunietych_przeciekow": 0,
+  "n_wstrzymanych": 387,
+  "test_rec0": 0.35790408525754885,
+  "test_fp0": 0,
+  "sekundy": 23
+ },
+ "C_LR_Tiles_2": {
+  "T0": 0.9839353858006468,
+  "T1": 0.9665280934439949,
+  "rodziny": {
+   "MN_Tiles": [
+    200,
+    200,
+    200
+   ],
+   "SEP_szum_Tiles": [
+    0,
+    0,
+    87
+   ],
+   "Tiles": [
+    100,
+    100,
+    100
+   ]
+  },
+  "n_usunietych_przeciekow": 0,
+  "n_wstrzymanych": 387,
+  "test_rec0": 0.3111111111111111,
+  "test_fp0": 0,
+  "sekundy": 25
+ },
+ "C_LR_Tiles_7": {
+  "T0": 0.9822700336065525,
+  "T1": 0.9561574940843054,
+  "rodziny": {
+   "MN_Tiles": [
+    200,
+    200,
+    200
+   ],
+   "SEP_szum_Tiles": [
+    0,
+    1,
+    87
+   ],
+   "Tiles": [
+    100,
+    100,
+    100
+   ]
+  },
+  "n_usunietych_przeciekow": 0,
+  "n_wstrzymanych": 387,
+  "test_rec0": 0.3108348134991119,
+  "test_fp0": 0,
+  "sekundy": 26
+ },
+ "B_LR_szum_42": {
+  "T0": 0.975692407623513,
+  "T1": 0.9483365575813196,
+  "rodziny": {
+   "SEP_szum_Chess_123122": [
+    0,
+    0,
+    85
+   ],
+   "SEP_szum_Chess_231213": [
+    0,
+    0,
+    94
+   ],
+   "SEP_szum_Chess_312121": [
+    0,
+    0,
+    88
+   ],
+   "SEP_szum_Chess_411332": [
+    0,
+    0,
+    108
+   ],
+   "SEP_szum_Horo_0.1": [
+    11,
+    17,
+    87
+   ],
+   "SEP_szum_Horo_0.3": [
+    24,
+    30,
+    83
+   ],
+   "SEP_szum_Horo_0.5": [
+    29,
+    34,
+    94
+   ],
+   "SEP_szum_Horo_0.7": [
+    35,
+    35,
+    85
+   ],
+   "SEP_szum_Horo_0.9": [
+    43,
+    45,
+    101
+   ],
+   "SEP_szum_Pyramid": [
+    0,
+    2,
+    88
+   ],
+   "SEP_szum_Tiles": [
+    0,
+    4,
+    87
+   ]
+  },
+  "n_usunietych_przeciekow": 0,
+  "n_wstrzymanych": 1000,
+  "test_rec0": 0.596964586846543,
+  "test_fp0": 0,
+  "sekundy": 41
+ },
+ "B_LR_szum_0": {
+  "T0": 0.9805567140111584,
+  "T1": 0.9368344055905793,
+  "rodziny": {
+   "SEP_szum_Chess_123122": [
+    0,
+    0,
+    85
+   ],
+   "SEP_szum_Chess_231213": [
+    0,
+    0,
+    94
+   ],
+   "SEP_szum_Chess_312121": [
+    0,
+    0,
+    88
+   ],
+   "SEP_szum_Chess_411332": [
+    0,
+    0,
+    108
+   ],
+   "SEP_szum_Horo_0.1": [
+    9,
+    18,
+    87
+   ],
+   "SEP_szum_Horo_0.3": [
+    22,
+    30,
+    83
+   ],
+   "SEP_szum_Horo_0.5": [
+    28,
+    34,
+    94
+   ],
+   "SEP_szum_Horo_0.7": [
+    33,
+    35,
+    85
+   ],
+   "SEP_szum_Horo_0.9": [
+    43,
+    45,
+    101
+   ],
+   "SEP_szum_Pyramid": [
+    0,
+    11,
+    88
+   ],
+   "SEP_szum_Tiles": [
+    0,
+    4,
+    87
+   ]
+  },
+  "n_usunietych_przeciekow": 0,
+  "n_wstrzymanych": 1000,
+  "test_rec0": 0.6037099494097807,
+  "test_fp0": 0,
+  "sekundy": 48
+ },
+ "B_LR_szum_1": {
+  "T0": 0.9899857121717418,
+  "T1": 0.9438181434370296,
+  "rodziny": {
+   "SEP_szum_Chess_123122": [
+    0,
+    0,
+    85
+   ],
+   "SEP_szum_Chess_231213": [
+    0,
+    0,
+    94
+   ],
+   "SEP_szum_Chess_312121": [
+    0,
+    0,
+    88
+   ],
+   "SEP_szum_Chess_411332": [
+    0,
+    0,
+    108
+   ],
+   "SEP_szum_Horo_0.1": [
+    0,
+    18,
+    87
+   ],
+   "SEP_szum_Horo_0.3": [
+    20,
+    30,
+    83
+   ],
+   "SEP_szum_Horo_0.5": [
+    27,
+    34,
+    94
+   ],
+   "SEP_szum_Horo_0.7": [
+    31,
+    35,
+    85
+   ],
+   "SEP_szum_Horo_0.9": [
+    43,
+    45,
+    101
+   ],
+   "SEP_szum_Pyramid": [
+    0,
+    2,
+    88
+   ],
+   "SEP_szum_Tiles": [
+    0,
+    4,
+    87
+   ]
+  },
+  "n_usunietych_przeciekow": 0,
+  "n_wstrzymanych": 1000,
+  "test_rec0": 0.5008431703204047,
+  "test_fp0": 0,
+  "sekundy": 44
+ },
+ "B_LR_szum_2": {
+  "T0": 0.9795725882853372,
+  "T1": 0.9408161357180211,
+  "rodziny": {
+   "SEP_szum_Chess_123122": [
+    0,
+    0,
+    85
+   ],
+   "SEP_szum_Chess_231213": [
+    0,
+    0,
+    94
+   ],
+   "SEP_szum_Chess_312121": [
+    0,
+    0,
+    88
+   ],
+   "SEP_szum_Chess_411332": [
+    0,
+    0,
+    108
+   ],
+   "SEP_szum_Horo_0.1": [
+    9,
+    17,
+    87
+   ],
+   "SEP_szum_Horo_0.3": [
+    21,
+    27,
+    83
+   ],
+   "SEP_szum_Horo_0.5": [
+    27,
+    34,
+    94
+   ],
+   "SEP_szum_Horo_0.7": [
+    32,
+    35,
+    85
+   ],
+   "SEP_szum_Horo_0.9": [
+    43,
+    44,
+    101
+   ],
+   "SEP_szum_Pyramid": [
+    0,
+    7,
+    88
+   ],
+   "SEP_szum_Tiles": [
+    0,
+    4,
+    87
+   ]
+  },
+  "n_usunietych_przeciekow": 0,
+  "n_wstrzymanych": 1000,
+  "test_rec0": 0.5994940978077572,
+  "test_fp0": 0,
+  "sekundy": 42
+ },
+ "B_LR_szum_7": {
+  "T0": 0.9823055238217938,
+  "T1": 0.934522338358437,
+  "rodziny": {
+   "SEP_szum_Chess_123122": [
+    0,
+    0,
+    85
+   ],
+   "SEP_szum_Chess_231213": [
+    0,
+    0,
+    94
+   ],
+   "SEP_szum_Chess_312121": [
+    0,
+    0,
+    88
+   ],
+   "SEP_szum_Chess_411332": [
+    0,
+    0,
+    108
+   ],
+   "SEP_szum_Horo_0.1": [
+    9,
+    18,
+    87
+   ],
+   "SEP_szum_Horo_0.3": [
+    22,
+    30,
+    83
+   ],
+   "SEP_szum_Horo_0.5": [
+    27,
+    34,
+    94
+   ],
+   "SEP_szum_Horo_0.7": [
+    33,
+    35,
+    85
+   ],
+   "SEP_szum_Horo_0.9": [
+    43,
+    45,
+    101
+   ],
+   "SEP_szum_Pyramid": [
+    0,
+    10,
+    88
+   ],
+   "SEP_szum_Tiles": [
+    0,
+    4,
+    87
+   ]
+  },
+  "n_usunietych_przeciekow": 0,
+  "n_wstrzymanych": 1000,
+  "test_rec0": 0.5784148397976391,
+  "test_fp0": 0,
+  "sekundy": 39
+ }
+}

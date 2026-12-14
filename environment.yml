@@ -1,0 +1,24 @@
+# Single environment for every step of the repository (analysis, figures, symmetric-extension checks, circuits).
+# Versions are those used for the analyses of the article (Linux x86-64).
+name: realignment-gap
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - numpy==2.3.5
+      - scipy==1.17.1
+      - scikit-learn==1.8.0
+      - joblib==1.5.3
+      - matplotlib==3.10.9
+      - pillow==12.0.0
+      - sympy==1.14.0
+      - cvxpy==1.8.2
+      - clarabel==0.11.1
+      - scs==3.2.11
+      - Mosek==11.1.11      # commercial solver, free academic licences; needed only for symmetric-extension (DPS) steps
+      - qiskit==2.4.1
+      - qiskit-aer==0.17.2
+# Optional, only for submitting or retrieving IBM Quantum jobs (needs an account; not used by reproduce.sh):
+#   pip install qiskit-ibm-runtime==0.46.1

@@ -1,0 +1,157 @@
+{
+ "two_copy_experiment": {
+  "job": "db12j6p4b8bs73aaofa0",
+  "plan_commit": {
+   "hash": "503bd6aaada59d3694b52681c33849e494981818",
+   "time_utc": "2026-10-04T10:21:27Z",
+   "content": "plan, tiles, simulations, plan record with the plan hash"
+  },
+  "rule_commit": {
+   "hash": "f37f6504d9248244baebf9cc4e310204eb017d28",
+   "time_utc": "2026-10-04T10:14:32Z",
+   "content": "plan text (README section 1), parameters, analysis code"
+  },
+  "results_commit": {
+   "hash": "eb990c9d2e601859bb2be7fe2d162a5b35ab6a86",
+   "time_utc": "2026-10-04T10:26:59Z",
+   "content": "results of the job and their analysis"
+  },
+  "checks": {
+   "rule_files_unchanged_between_rule_and_plan_commit": true,
+   "plan_record_record_identical_to_plan_commit": true,
+   "analysis_parameters_readme_identical_to_plan_commit": true
+  }
+ },
+ "null_control": {
+  "job": "db1477aboios73dt34b0",
+  "code_commit": {
+   "hash": "5b406017add2d323ac8ed2c818b72120200c19c2",
+   "time_utc": "2026-10-04T11:00:33Z",
+   "content": "analysis code and parameters"
+  },
+  "simulation_plan_commit": {
+   "hash": "b22f55791a53348e31ecaba1bf8b903e9340b223",
+   "time_utc": "2026-10-04T11:26:55Z",
+   "content": "earlier plan used for the simulations before submission",
+   "plan_hash": "29addf3b5e87ba9951462aae30f70dfebb857d0b0a8178dc42140f56ab3ac834",
+   "qpy_sha256": "6eadc63413f71d87134a1b32be627ee6795dbd8b2b033a3ba72e2af2e1f41ecd",
+   "shots": 1150,
+   "hashed_inputs": {
+    "params": {
+     "budzet_kons_s": 30.0,
+     "shots_krok": 50,
+     "cel": "rho0 = Pi_R/4, R = J_A C^2 (x) J_B C^2 (Haar isometries, seed 20261004), members: orthonormal basis of R, Schmidt rank 2 with the Schmidt values of the rho_ico members, probe overlaps (9/8) p_i(rho_ico); P0 = (J_A e0, J_B e0) in R: F(P0) = 0, m1 = 1/4, m2 = 1/16 (cel_zerowy.py)",
+     "sondy": [
+      "P0"
+     ],
+     "cykl2": {
+      "cel": {
+       "pary": "16 member pairs (m_i, m_j)",
+       "powt": 1
+      },
+      "ref_v0": {
+       "pary": [
+        "chi1,chi2",
+        "chi2,chi1",
+        "chi1,chi3",
+        "chi3,chi1"
+       ],
+       "powt": 3
+      },
+      "ref_f": {
+       "pary": {
+        "chi1,chi1": 4,
+        "chi2,chi2": 2,
+        "chi3,chi3": 2
+       }
+      }
+     },
+     "warianty": [
+      "n",
+      "f"
+     ],
+     "cykl1": {
+      "czlony": 6,
+      "ref": 4
+     },
+     "ref1": [
+      "chi1",
+      "chi2",
+      "chi3"
+     ],
+     "kal_odczytu": [
+      "00000",
+      "11111",
+      "01010",
+      "10101"
+     ],
+     "seed_kolejnosc": 20261004,
+     "dd": "staggered XY4 (dd_ab_20261002.add_dd, bipartite colouring, windows >= 256 ns between two instructions)",
+     "estymator": {
+      "k1": "P(copy = 0000) per shot, read-out mitigated (per-qubit inverse assignment, per tile, from in-job calibration circuits)",
+      "k2": "s * Z_anc * 1[copy 1 = 0000] per shot (s = +1 variant n, -1 variant f), read-out mitigated as k1; r = 1[copy 1 = 0000] (ancilla ignored) from the same shots",
+      "pooling": "mean over all (circuit, tile) slots of a slot type (equal shots per slot), then mean over the 4 member types (k1) / 32 member-pair types = 16 pairs x 2 variants (k2) with equal weights = ensemble rho (x) rho",
+      "kalibracja": "k1: affine y = f1 v + b1, OLS over chi1, chi2, chi3 (v = 5/6, 1/6, 0); m1 = (y_ens - b1)/f1. k2: y = f2 v + g2 r (no intercept), OLS over the 16 reference types (9 pairs of chi1..chi3 used, both variants; v = Re<ab|x><x|y><y|ab> in {5/6, 1/6, 0}), r = measured population of the same type; m2 = (y_ens - g2 r_ens)/f2. The g2 r term removes the population-proportional bias of Z_anc (ancilla relaxation towards |0>), which in the Aer model is ~0.02 r and would otherwise bias F by -0.06 (affine-in-v model) -- see README",
+      "F": "F_hat(a,b) = 1 - m1_hat^2 / m2_hat (equal-spectrum promise of rho_ico: 4 eigenvalues 1/4)"
+     },
+     "bootstrap": {
+      "B": 2000,
+      "seed": 777,
+      "rodzaj": "multinomial resampling of every (circuit, tile) histogram, including the read-out calibration circuits (primary); two-stage (tiles within tile class, then shots) reported"
+     },
+     "regula": {
+      "N1": "consistent with zero: |F0_hat| <= 2 sd_boot (sd_boot = primary shot bootstrap)",
+      "N2": "bounded well below 1/9: U95 = F0_hat + 1.645 sd_boot <= 1/12 (= 0.75 x 1/9)",
+      "PASS": "N1 and N2 -> 'no calibration artefact at the level of the null control'; report Delta below",
+      "Delta": "Delta = F_ico_hat - F0_hat, sd_Delta = sqrt(sd_ico^2 + sd0^2) (independent jobs), z_Delta = Delta/sd_Delta; also with the two-stage (tile) bootstrap sd of both jobs",
+      "wyniki_negatywne": "N1 fails with F0_hat > 2 sd: positive artefact -> the rho_ico claim is replaced by Delta / z_Delta; N1 fails with F0_hat < -2 sd: negative bias (e.g. contrast transfer), rho_ico likely underestimated, Delta reported; N1 holds but N2 fails: inconclusive (precision too low)",
+      "kontrole": "as in the rho_ico job: (i) leave-one-out reference closure k = 1, 2; (ii) calibrated mean of the 12 off-diagonal member pairs (ideal 0) and of the 4 diagonal pairs (ideal mean 1/4); (iii) m1 from the 2-copy circuits vs 1-copy; (iv) f_k, b1, g2, 3-parameter fit; per-variant n / f; (v) jackknife over 9-tiles; (vi) two-stage bootstrap; also z_delta bands as in the rho_ico job",
+      "NIE": "The null control does not certify anything about entanglement; it tests only whether the protocol + calibration chain produces a spurious positive F on a target with F = 0 under the same hardware conditions. It is a different job (different time) than the rho_ico job; drifts between the jobs are not controlled."
+     },
+     "ico": {
+      "job": "db12j6p4b8bs73aaofa0",
+      "plan_hash": "7d80796d56dbbcac7dddeb9befb2a01c7d1b82119e57d9935157e1e613629327",
+      "F": 0.12880804159708092,
+      "sd_boot": 0.021404142353016846,
+      "sd_dwustopniowe": 0.03416877966707369,
+      "sd_jackknife": 0.02178130095465535
+     },
+     "delta_pasmo": [
+      0.0,
+      0.01,
+      0.02
+     ]
+    },
+    "readme_plan_text_sha256": "a3629ecdeb288a690b83d5fde4ec52abb512222446a291e7e2ad115d8511cd32",
+    "analiza_sha256": "47ce0854fcde650c5021ecf704431ac5cf018637e47b58f9ec221c923e622307",
+    "sondy_sha256": "81380d7c9b07c8cb00d905bd3f161546a34f6e293a3cff0ff64e3588003e036d",
+    "szablon_sha256": "4d73ec38588b30ead55e0cf93349817d4b8703619fc9ce6d6eeff20cb09630f2",
+    "kafelki_sha256": "ebc1cefb1db2e091075b02aad24f6204e02c7e59880506237a83f877a8f92710",
+    "zespol_zerowy_sha256": "d4281c66d86805ad85417218efe4d8eabf1ed3924c986dfdbab374a6cad7c87b",
+    "cel_zerowy_sha256": "919baf810885b4899ff153bf348141a218d37e4b24f0c84cc8f03604882eb671"
+   }
+  },
+  "hash_commit": {
+   "hash": "a461217c10ab9df7bcb4ffef717f13639c19bd93",
+   "time_utc": "2026-10-04T12:15:38Z",
+   "content": "final plan text, plan and the file with the plan hash"
+  },
+  "job_commit": {
+   "hash": "8ac33c9f99e91fa31835e9495aec6e0f2d1f6bbc",
+   "time_utc": "2026-10-04T12:15:58Z",
+   "content": "file of the null ensemble (hashed input of the plan); commit named in the job tags"
+  },
+  "results_commit": {
+   "hash": "8d97933fade1d55bc38b2739d6ce346684aa0cce",
+   "time_utc": "2026-10-04T12:18:18Z",
+   "content": "results of the job and their analysis"
+  },
+  "checks": {
+   "plan_record_text_identical_at_hash_commit_and_job_commit": true,
+   "analysis_parameters_null_target_code_identical_to_job_commit": true,
+   "ensemble_file_first_committed_in_job_commit": true,
+   "simulation_plan_differs_only_in_readme_hash": true
+  }
+ },
+ "note": "Times are commit times (UTC) of the authors' offline git repository; the job tags stored by the provider contain the plan hash and the commit hash."
+}

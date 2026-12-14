@@ -1,0 +1,35 @@
+{
+ "prog": [
+  0.998,
+  0.972
+ ],
+ "rodziny": {
+  "MN_Pyramid": {
+   "n": 200,
+   "klasa": 1,
+   "P_sr": 0.9705699999999999,
+   "oznaczone_BE": [
+    0,
+    145
+   ]
+  },
+  "Pyramid": {
+   "n": 100,
+   "klasa": 1,
+   "P_sr": 0.98878,
+   "oznaczone_BE": [
+    0,
+    96
+   ]
+  },
+  "SEP_szum_Pyramid": {
+   "n": 88,
+   "klasa": 0,
+   "P_sr": 0.05129545454545455,
+   "oznaczone_BE": [
+    0,
+    0
+   ]
+  }
+ }
+}

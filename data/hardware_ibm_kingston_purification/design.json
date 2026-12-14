@@ -1,0 +1,2881 @@
+{
+ "backend": "ibm_kingston",
+ "date": "2026-12-10",
+ "dt_s": 4e-09,
+ "tiles_physical_qubits": [
+  [
+   15,
+   19,
+   35,
+   34,
+   33,
+   32
+  ],
+  [
+   69,
+   70,
+   71,
+   58,
+   51,
+   50
+  ],
+  [
+   73,
+   74,
+   75,
+   59,
+   55,
+   54
+  ],
+  [
+   47,
+   57,
+   67,
+   66,
+   65,
+   77
+  ],
+  [
+   109,
+   108,
+   107,
+   106,
+   105,
+   104
+  ],
+  [
+   23,
+   16,
+   3,
+   2,
+   1,
+   0
+  ],
+  [
+   138,
+   151,
+   150,
+   149,
+   148,
+   147
+  ],
+  [
+   45,
+   44,
+   43,
+   42,
+   41,
+   40
+  ],
+  [
+   80,
+   81,
+   76,
+   61,
+   62,
+   63
+  ]
+ ],
+ "tile_layout": "each tile is a line of six qubits: positions 0,1 = qutrit A (high, low bit), 2,3 = purifying ancillas, 4,5 = qutrit B (high, low bit)",
+ "tiles_excluded_from_analysis": [
+  6
+ ],
+ "exclusion_reason": "outlier: lambda of tile 6 deviates from zero by 11 standard deviations of the shot bootstrap, below 3 for every other tile",
+ "system_positions": [
+  0,
+  1,
+  4,
+  5
+ ],
+ "n_cz_preparation": 14,
+ "delay_dt": [
+  0,
+  624,
+  1248,
+  1872,
+  2496,
+  3120,
+  3744
+ ],
+ "delay_us": [
+  0.0,
+  2.4960000000000004,
+  4.992000000000001,
+  7.488,
+  9.984000000000002,
+  12.48,
+  14.976
+ ],
+ "settings_letters": "0 = X, 1 = Y, 2 = Z on the system qubits 0..3 (A high, A low, B high, B low)",
+ "settings_stage1": [
+  [
+   2,
+   2,
+   2,
+   2
+  ],
+  [
+   0,
+   2,
+   2,
+   0
+  ],
+  [
+   2,
+   0,
+   0,
+   2
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   1,
+   1
+  ],
+  [
+   1,
+   1,
+   0,
+   0
+  ],
+  [
+   1,
+   1,
+   1,
+   1
+  ]
+ ],
+ "settings_stage2": [
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   1
+  ],
+  [
+   0,
+   0,
+   0,
+   2
+  ],
+  [
+   0,
+   0,
+   1,
+   0
+  ],
+  [
+   0,
+   0,
+   1,
+   1
+  ],
+  [
+   0,
+   0,
+   1,
+   2
+  ],
+  [
+   0,
+   0,
+   2,
+   0
+  ],
+  [
+   0,
+   0,
+   2,
+   1
+  ],
+  [
+   0,
+   0,
+   2,
+   2
+  ],
+  [
+   0,
+   1,
+   0,
+   0
+  ],
+  [
+   0,
+   1,
+   0,
+   1
+  ],
+  [
+   0,
+   1,
+   0,
+   2
+  ],
+  [
+   0,
+   1,
+   1,
+   0
+  ],
+  [
+   0,
+   1,
+   1,
+   1
+  ],
+  [
+   0,
+   1,
+   1,
+   2
+  ],
+  [
+   0,
+   1,
+   2,
+   0
+  ],
+  [
+   0,
+   1,
+   2,
+   1
+  ],
+  [
+   0,
+   1,
+   2,
+   2
+  ],
+  [
+   0,
+   2,
+   0,
+   0
+  ],
+  [
+   0,
+   2,
+   0,
+   1
+  ],
+  [
+   0,
+   2,
+   0,
+   2
+  ],
+  [
+   0,
+   2,
+   1,
+   0
+  ],
+  [
+   0,
+   2,
+   1,
+   1
+  ],
+  [
+   0,
+   2,
+   1,
+   2
+  ],
+  [
+   0,
+   2,
+   2,
+   0
+  ],
+  [
+   0,
+   2,
+   2,
+   1
+  ],
+  [
+   0,
+   2,
+   2,
+   2
+  ],
+  [
+   1,
+   0,
+   0,
+   0
+  ],
+  [
+   1,
+   0,
+   0,
+   1
+  ],
+  [
+   1,
+   0,
+   0,
+   2
+  ],
+  [
+   1,
+   0,
+   1,
+   0
+  ],
+  [
+   1,
+   0,
+   1,
+   1
+  ],
+  [
+   1,
+   0,
+   1,
+   2
+  ],
+  [
+   1,
+   0,
+   2,
+   0
+  ],
+  [
+   1,
+   0,
+   2,
+   1
+  ],
+  [
+   1,
+   0,
+   2,
+   2
+  ],
+  [
+   1,
+   1,
+   0,
+   0
+  ],
+  [
+   1,
+   1,
+   0,
+   1
+  ],
+  [
+   1,
+   1,
+   0,
+   2
+  ],
+  [
+   1,
+   1,
+   1,
+   0
+  ],
+  [
+   1,
+   1,
+   1,
+   1
+  ],
+  [
+   1,
+   1,
+   1,
+   2
+  ],
+  [
+   1,
+   1,
+   2,
+   0
+  ],
+  [
+   1,
+   1,
+   2,
+   1
+  ],
+  [
+   1,
+   1,
+   2,
+   2
+  ],
+  [
+   1,
+   2,
+   0,
+   0
+  ],
+  [
+   1,
+   2,
+   0,
+   1
+  ],
+  [
+   1,
+   2,
+   0,
+   2
+  ],
+  [
+   1,
+   2,
+   1,
+   0
+  ],
+  [
+   1,
+   2,
+   1,
+   1
+  ],
+  [
+   1,
+   2,
+   1,
+   2
+  ],
+  [
+   1,
+   2,
+   2,
+   0
+  ],
+  [
+   1,
+   2,
+   2,
+   1
+  ],
+  [
+   1,
+   2,
+   2,
+   2
+  ],
+  [
+   2,
+   0,
+   0,
+   0
+  ],
+  [
+   2,
+   0,
+   0,
+   1
+  ],
+  [
+   2,
+   0,
+   0,
+   2
+  ],
+  [
+   2,
+   0,
+   1,
+   0
+  ],
+  [
+   2,
+   0,
+   1,
+   1
+  ],
+  [
+   2,
+   0,
+   1,
+   2
+  ],
+  [
+   2,
+   0,
+   2,
+   0
+  ],
+  [
+   2,
+   0,
+   2,
+   1
+  ],
+  [
+   2,
+   0,
+   2,
+   2
+  ],
+  [
+   2,
+   1,
+   0,
+   0
+  ],
+  [
+   2,
+   1,
+   0,
+   1
+  ],
+  [
+   2,
+   1,
+   0,
+   2
+  ],
+  [
+   2,
+   1,
+   1,
+   0
+  ],
+  [
+   2,
+   1,
+   1,
+   1
+  ],
+  [
+   2,
+   1,
+   1,
+   2
+  ],
+  [
+   2,
+   1,
+   2,
+   0
+  ],
+  [
+   2,
+   1,
+   2,
+   1
+  ],
+  [
+   2,
+   1,
+   2,
+   2
+  ],
+  [
+   2,
+   2,
+   0,
+   0
+  ],
+  [
+   2,
+   2,
+   0,
+   1
+  ],
+  [
+   2,
+   2,
+   0,
+   2
+  ],
+  [
+   2,
+   2,
+   1,
+   0
+  ],
+  [
+   2,
+   2,
+   1,
+   1
+  ],
+  [
+   2,
+   2,
+   1,
+   2
+  ],
+  [
+   2,
+   2,
+   2,
+   0
+  ],
+  [
+   2,
+   2,
+   2,
+   1
+  ],
+  [
+   2,
+   2,
+   2,
+   2
+  ]
+ ],
+ "calibration_patterns": [
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   1,
+   1,
+   1,
+   1
+  ],
+  [
+   0,
+   1,
+   0,
+   1
+  ],
+  [
+   1,
+   0,
+   1,
+   0
+  ]
+ ],
+ "outcome_index": "o = 0..15, bit of system qubit i is (o >> (3 - i)) & 1; counts K[circuit, tile, o]",
+ "omega_target_for_delay_choice": 0.075,
+ "stage1": {
+  "job_id": "dcdenkvamn1s73aq1pk0",
+  "shots": 500,
+  "usage_s": 9,
+  "submitted_utc": "2026-12-10T18:13:39.997661+00:00",
+  "circuits_file": "stage1_circuits.qpy",
+  "circuits": [
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     0,
+     1
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     3,
+     4,
+     5,
+     6,
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     4,
+     5,
+     6,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     5,
+     6,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     6,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     0
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 1,
+    "delay_dt": 624,
+    "setting_index": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     0,
+     1
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 1,
+    "delay_dt": 624,
+    "setting_index": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 1,
+    "delay_dt": 624,
+    "setting_index": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 1,
+    "delay_dt": 624,
+    "setting_index": [
+     3,
+     4,
+     5,
+     6,
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 1,
+    "delay_dt": 624,
+    "setting_index": [
+     4,
+     5,
+     6,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 1,
+    "delay_dt": 624,
+    "setting_index": [
+     5,
+     6,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 1,
+    "delay_dt": 624,
+    "setting_index": [
+     6,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     0
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 2,
+    "delay_dt": 1248,
+    "setting_index": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     0,
+     1
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 2,
+    "delay_dt": 1248,
+    "setting_index": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 2,
+    "delay_dt": 1248,
+    "setting_index": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 2,
+    "delay_dt": 1248,
+    "setting_index": [
+     3,
+     4,
+     5,
+     6,
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 2,
+    "delay_dt": 1248,
+    "setting_index": [
+     4,
+     5,
+     6,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 2,
+    "delay_dt": 1248,
+    "setting_index": [
+     5,
+     6,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 2,
+    "delay_dt": 1248,
+    "setting_index": [
+     6,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     0
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 3,
+    "delay_dt": 1872,
+    "setting_index": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     0,
+     1
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 3,
+    "delay_dt": 1872,
+    "setting_index": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 3,
+    "delay_dt": 1872,
+    "setting_index": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 3,
+    "delay_dt": 1872,
+    "setting_index": [
+     3,
+     4,
+     5,
+     6,
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 3,
+    "delay_dt": 1872,
+    "setting_index": [
+     4,
+     5,
+     6,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 3,
+    "delay_dt": 1872,
+    "setting_index": [
+     5,
+     6,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 3,
+    "delay_dt": 1872,
+    "setting_index": [
+     6,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     0
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 4,
+    "delay_dt": 2496,
+    "setting_index": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     0,
+     1
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 4,
+    "delay_dt": 2496,
+    "setting_index": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 4,
+    "delay_dt": 2496,
+    "setting_index": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 4,
+    "delay_dt": 2496,
+    "setting_index": [
+     3,
+     4,
+     5,
+     6,
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 4,
+    "delay_dt": 2496,
+    "setting_index": [
+     4,
+     5,
+     6,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 4,
+    "delay_dt": 2496,
+    "setting_index": [
+     5,
+     6,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 4,
+    "delay_dt": 2496,
+    "setting_index": [
+     6,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     0
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 5,
+    "delay_dt": 3120,
+    "setting_index": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     0,
+     1
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 5,
+    "delay_dt": 3120,
+    "setting_index": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 5,
+    "delay_dt": 3120,
+    "setting_index": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 5,
+    "delay_dt": 3120,
+    "setting_index": [
+     3,
+     4,
+     5,
+     6,
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 5,
+    "delay_dt": 3120,
+    "setting_index": [
+     4,
+     5,
+     6,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 5,
+    "delay_dt": 3120,
+    "setting_index": [
+     5,
+     6,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 5,
+    "delay_dt": 3120,
+    "setting_index": [
+     6,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     0
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 6,
+    "delay_dt": 3744,
+    "setting_index": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     0,
+     1
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 6,
+    "delay_dt": 3744,
+    "setting_index": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 6,
+    "delay_dt": 3744,
+    "setting_index": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 6,
+    "delay_dt": 3744,
+    "setting_index": [
+     3,
+     4,
+     5,
+     6,
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 6,
+    "delay_dt": 3744,
+    "setting_index": [
+     4,
+     5,
+     6,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 6,
+    "delay_dt": 3744,
+    "setting_index": [
+     5,
+     6,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 6,
+    "delay_dt": 3744,
+    "setting_index": [
+     6,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     0
+    ]
+   },
+   {
+    "kind": "calibration",
+    "pattern_index": [
+     0,
+     1,
+     2,
+     3,
+     0,
+     1,
+     2,
+     3,
+     0
+    ]
+   },
+   {
+    "kind": "calibration",
+    "pattern_index": [
+     1,
+     2,
+     3,
+     0,
+     1,
+     2,
+     3,
+     0,
+     1
+    ]
+   },
+   {
+    "kind": "calibration",
+    "pattern_index": [
+     2,
+     3,
+     0,
+     1,
+     2,
+     3,
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "kind": "calibration",
+    "pattern_index": [
+     3,
+     0,
+     1,
+     2,
+     3,
+     0,
+     1,
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ "stage2": {
+  "job_id": "dcdfj8om0k8s738l23d0",
+  "shots": 10000,
+  "usage_s": 225,
+  "submitted_utc": "2026-12-10T19:12:35.500191+00:00",
+  "delay_index": 0,
+  "circuits_file": "stage2_circuits.qpy",
+  "circuits": [
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79,
+     80
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79,
+     80,
+     0
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     74,
+     75,
+     76,
+     77,
+     78,
+     79,
+     80,
+     0,
+     1
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     75,
+     76,
+     77,
+     78,
+     79,
+     80,
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     76,
+     77,
+     78,
+     79,
+     80,
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     77,
+     78,
+     79,
+     80,
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     78,
+     79,
+     80,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     79,
+     80,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "kind": "measurement",
+    "delay_index": 0,
+    "delay_dt": 0,
+    "setting_index": [
+     80,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "kind": "calibration",
+    "pattern_index": [
+     0,
+     1,
+     2,
+     3,
+     0,
+     1,
+     2,
+     3,
+     0
+    ]
+   },
+   {
+    "kind": "calibration",
+    "pattern_index": [
+     1,
+     2,
+     3,
+     0,
+     1,
+     2,
+     3,
+     0,
+     1
+    ]
+   },
+   {
+    "kind": "calibration",
+    "pattern_index": [
+     2,
+     3,
+     0,
+     1,
+     2,
+     3,
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "kind": "calibration",
+    "pattern_index": [
+     3,
+     0,
+     1,
+     2,
+     3,
+     0,
+     1,
+     2,
+     3
+    ]
+   }
+  ]
+ }
+}

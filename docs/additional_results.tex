@@ -1,0 +1,976 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathrsfs,bm,booktabs,multirow,graphicx,xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xr}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\externaldocument[ED-]{extended_derivations}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+\renewcommand{\thesection}{A\arabic{section}}
+\renewcommand{\theequation}{A\arabic{equation}}
+\renewcommand{\thefigure}{A\arabic{figure}}
+\renewcommand{\thetable}{A\arabic{table}}
+\graphicspath{{figures/}}
+\sloppy\setlength\tabcolsep{3pt}
+\renewcommand{\texttt}[1]{{\ttfamily\hyphenchar\font=`\-\relax #1}}
+\setcounter{tocdepth}{2}
+\title{Additional results\\[2pt]\large for the article ``Icosahedral symmetry and separability of a bound entangled two-qutrit family certified on a superconducting processor''}
+\author{Karol Bartkiewicz, Patrycja Tulewicz and Franco Nori}
+\date{}
+\begin{document}
+\maketitle
+\noindent This document gives the feature definitions and test states of the spectral analysis, the symmetric-extension certification and the classifier study, and the design, analysis plan, analysis and robustness checks of the two ibm\_aachen experiments and of the null control. Numbers ``of the article'' refer to sections, equations and figures of the article. The article is shorter than this material: the spectral identities, the classifier study, the range-overlap protocol and the two-copy experiment are not part of it, and we state them here in full. The experiment on ibm\_kingston (section~II\,D of the article) is documented in section~4a of the file \texttt{README.md} of the repository. Sections, equations, figures and tables of this document carry the prefix A, and those of the companion document (extended derivations) the prefix E.
+\tableofcontents
+\section{Spectral moment features for bound entanglement detection}
+\label{sec:bound_features}
+
+In dimensions $d_A d_B > 6$ (already for $2 \times 4$ and $3 \times 3$~\cite{Horodecki1997}), bound entangled (BE) states exist, that is, states that are entangled but have positive partial transpose (PPT). Thus, they cannot be detected by negativity. Here we develop the spectral moment features and chirality corrections that allow machine-learning classifiers to detect bound entanglement (the classifier is described in section~\ref{subsec:classifier}). The chirality corrections $C_3 = \mu_3 - I_3$ and $C_4 = \mu_4 - I_4$ enter as classification features and open a detection channel that is not available to realignment-based criteria alone. The recall figures are given in section~\ref{subsubsec:clf_overview}.
+
+\subsection{Extended feature definitions}
+
+The realignment matrix $R = R(\rho)$ of size $d_A^2 \times d_B^2$ has the elements $R_{(i,k),(j,l)} = \langle i,j|\rho|k,l\rangle$. Its singular-value moments are $\Sigma_k = \mathrm{Tr}[(R^\dagger R)^{k/2}]$, its eigenvalue moments are $G_k = \mathrm{Re}\,\mathrm{Tr}[R^k]$, and $D_k = \Sigma_k - G_k$ measures the non-Hermiticity of $R$. Besides them we use the partial-transpose moments $\mu_k = \mathrm{Tr}[(\rho^{T_A})^k]$ and the purity moments $I_k = \mathrm{Tr}[\rho^k]$. We take the real part of $G_k$ because the eigenvalues of the non-Hermitian matrix $R(\rho)$ can be complex.
+
+Three cases matter. The first moment $\Sigma_1 = \|R(\rho)\|_1$ is the trace norm used in the computable cross-norm or realignment (CCNR) criterion, and $\Sigma_1 \leq 1$ for all separable states. The second, $\Sigma_2 = \mathrm{Tr}[R^\dagger R] = \mathrm{Tr}[\rho^2] = I_2 = \mu_2$, follows because realignment preserves the Frobenius norm. Thus, the standard two-copy SWAP test delivers it at no additional cost. The higher moments $\Sigma_k$ with $k \geq 3$ characterize the singular-value distribution and do not reduce to purity or partial-transpose moments.
+
+For Hermitian (or normal) matrices, eigenvalues equal singular values (up to sign), so $D_k \approx 0$. Large $|D_k|$ indicates a strong non-Hermitian character of the realignment matrix. It is not by itself a signature of bound entanglement, since separable states populate the whole range of $D_2$ (section~\ref{sec:spin_geom}).
+
+We also consider the Chebyshev-type ratios $\Sigma_2\Sigma_6/\Sigma_4^2$, $G_2G_6/G_4^2$ and $\Sigma_2^2/\Sigma_4$, inspired by moment inequalities. From the Cauchy--Schwarz inequality, we know that these ratios satisfy $\geq 1$ for any probability distribution. Deviations from unity reflect the spectral shape.
+
+\subsection{Feature summary}
+
+Table~\ref{tab:bound_features} groups the spectral-moment features considered in this work. The code that computes every feature from a density matrix is in the repository file \texttt{code/classifier\_dataset/common.py}, and the feature values of every state of the classification set are in \texttt{data/classifier}.
+
+\begin{table}[htbp]
+\centering
+\caption{Feature groups for bound entanglement detection (moments of order $k = 1, \ldots, 9$ unless noted). Features marked $[\dagger]$ are analytically zero for all states and are excluded. The classifier uses $\Sigma_1$, $G_1$, $D_1$, $\Sigma_2$, $G_2$, $D_2$ and the chirality corrections $C_k = \mu_k - I_k$ for $k = 3, 4$ (section~\ref{subsubsec:extended_dataset}).}
+\label{tab:bound_features}
+\small
+\begin{tabular}{@{}lp{0.70\textwidth}@{}}
+\toprule
+\textbf{Group} & \textbf{Features} \\
+\midrule
+State and PT moments & $I_k = \mathrm{Tr}[\rho^k]$, $\mu_k = \mathrm{Tr}[(\rho^{T_A})^k]$ \\
+Realignment $R(\rho)$ & $\Sigma_k$, $G_k$, $D_k$, $\mathcal{R} = \Sigma_2^2/\Sigma_4$, $Q_k = G_k/\Sigma_k$ ($k = 2, 4$) \\
+Realignment of the PT, $R(\rho^{T_A})$ & $SP_k = \sum_i \sigma_i(R(\rho^{T_A}))^k$, $GP_k = \mathrm{Re}\,\mathrm{Tr}[R(\rho^{T_A})^k]$, $DP_k = SP_k - GP_k$, $\mathcal{R}' = SP_2^2/SP_4$, $QP_k = GP_k/SP_k$ ($k = 2, 4$) \\
+Cross-structure differences & $\delta G_2 = G_2 - GP_2$, $\delta Q_2 = Q_2 - QP_2$, $\Sigma_2 - SP_2$ $[\dagger]$ (identically 0: $\|R(\rho)\|_F = \|R(\rho^{T_A})\|_F$) \\
+Rank structure & $\Delta_{\mathrm{EG}} = \lambda_4 - \lambda_5$ (chessboard states have rank 4), $\mathcal{R}_4 = \sum_{i\leq4}\lambda_i^2/\sum_i\lambda_i^2$, $\lambda_{\min}^{PT}/I_2$, $SE_{\mathrm{gap}} = H(\rho^{T_A}) - H(\rho)$, $SV_{\mathrm{ent}} = -\sum_i \hat\sigma_i \ln\hat\sigma_i$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\label{sec:spurious}
+\textbf{Remark on analytically spurious features.} Two features that appear natural are in fact identically zero for \emph{all} quantum states, and we excluded them from the classifier. First, $I_2 - \mu_2 = \mathrm{Tr}[\rho^2] - \mathrm{Tr}[(\rho^{T_A})^2] = 0$ for all $\rho$, since partial transpose preserves the Frobenius norm: $\|\rho^{T_A}\|_F = \|\rho\|_F$. Second, $\Sigma_2 - SP_2 = \|R(\rho)\|_F^2 - \|R(\rho^{T_A})\|_F^2 = 0$, since both equal $\|\rho\|_F^2$ under the reshuffling map. Including these features would only capture floating-point noise at the level of $10^{-16}$.
+
+\subsection{Spin-vector interpretation of realignment features}
+\label{sec:spin_geom}
+
+The realignment matrix $R(\rho)$ admits a direct interpretation in terms of spin-component correlations between subsystems. We expand $\rho_{AB}$ in the Gell-Mann basis $\{\Lambda_\alpha\}_{\alpha=1}^{8}$ (generators of SU(3), comprising three spin-dipole operators $J_x, J_y, J_z$ and five quadrupole operators $Q_{xy}, Q_{xz}, \ldots$) as
+\begin{equation}
+\begin{aligned}
+\rho_{AB} = \frac{1}{9}\Big( &\mathbf{I} + \sum_\alpha a_\alpha\,\Lambda_\alpha^A\otimes\mathbf{I} + \sum_\beta b_\beta\,\mathbf{I}\otimes\Lambda_\beta^B \\
+&+ \sum_{\alpha\beta} T_{\alpha\beta}\,\Lambda_\alpha^A\otimes\Lambda_\beta^B\Big),
+\end{aligned}
+\end{equation}
+where $T_{\alpha\beta} = \langle\Lambda_\alpha^A\otimes\Lambda_\beta^B\rangle$ is the $8\times 8$ spin correlation tensor. Up to normalization and a basis relabeling, $R(\rho)$ is equivalent to $T$. Hence, the singular values of $R(\rho)$ are the principal A--B spin correlations, and all realignment-matrix features have direct spin interpretations.
+
+\subsubsection{\texorpdfstring{$D_k$}{Dk} as the A--B spin cross-product}
+
+The spin-dipole block of $T$ is the $3\times 3$ matrix $C_{\alpha\beta} = \langle J_\alpha^A J_\beta^B\rangle$, $\alpha,\beta\in\{x,y,z\}$. Its antisymmetric part is proportional to the cross-product of the A and B spin vectors:
+\begin{equation}
+\frac{C - C^\top}{2}\;\propto\;\langle\mathbf{J}_A\times\mathbf{J}_B\rangle
+= \begin{pmatrix}\langle J_y^A J_z^B - J_z^A J_y^B\rangle \\ \langle J_z^A J_x^B - J_x^A J_z^B\rangle \\ \langle J_x^A J_y^B - J_y^A J_x^B\rangle\end{pmatrix}.
+\end{equation}
+The non-Hermiticity $D_k = \Sigma_k - G_k$ between singular-value and eigenvalue moments of $R(\rho)$ measures this antisymmetric component of $T$ (together with its quadrupole analogues). For $k = 2$ it can be measured on two state copies as the difference between a standard SWAP ($A_1\leftrightarrow A_2$, $B_1\leftrightarrow B_2$), which yields $\Sigma_2$, and a crossed SWAP ($A_1\leftrightarrow B_2$, $B_1\leftrightarrow A_2$), which yields $G_2$ for real states. The moment $\Sigma_1$ and the other odd singular-value moments are not polynomials in $\rho$. Thus, the gap $D_k$ measures whether $\langle J_\alpha^A J_\beta^B\rangle = \langle J_\beta^A J_\alpha^B\rangle$ for all spin components, that is, whether the A--B spin correlations have a preferred handedness.
+
+\paragraph{Limits of $D_k$.} Partial transposition on $A$ is physically equivalent to reversing the time direction of A-spin: $J_y^A\to-J_y^A$ (odd under time reversal), while $J_x^A, J_z^A$ and all $B$ components are unchanged. However, positivity under this reversal does not force the antisymmetric part of $T$ to vanish for every PPT state. The bound entangled families studied here sit inside the separable range. We find that chessboard states of the classification grid give $D_1$ between $0.10$ and $1.02$ and $D_2$ between $0.004$ and $0.66$, the Tiles state gives $D_1 = 0.84$, while the separable states of the classification set populate the whole interval $D_2 \in [0,1]$. Only the Horodecki family at large $a$ has a small gap. No threshold on $D_k$ alone separates the two classes, and the value of $D_k$ comes from combination with the remaining channels.
+
+\textit{Spin-reversal asymmetry.} The cross-structure difference $\delta G_2 = \mathrm{Re}\,\mathrm{Tr}[R(\rho)^2] - \mathrm{Re}\,\mathrm{Tr}[R(\rho^{T_A})^2]$ measures how the eigenvalue-moment structure changes under A-spin time reversal. Up to quadrupole terms, $\delta G_2 \propto \sum_\beta[\langle J_y^A J_\beta^B\rangle^2 - \langle J_x^A J_\beta^B\rangle^2]$, since $J_y^A$ (odd under time reversal) contributes with opposite sign after the reversal, while $J_x^A$ and $J_z^A$ (even) are unchanged. Hence, even when $D_k\approx 0$ (no net chirality), $\delta G_2\neq 0$ when the $y$-component of A-spin contributes differently from $x$ and $z$, a second-order time-reversal asymmetry that provides discriminating information beyond $D_k$.
+
+\subsubsection{Correlation-ellipsoid dimensionality and chessboard geometry}
+\label{sec:chess_anatomy}
+
+\textbf{Correlation tensor structure.} For a representative chessboard state ($a=1, b=1, c=2, d=1, m=1, n=3$, $mn/ab = 3$), we find that the correlation tensor $T_{\alpha\beta}$ is extremely sparse: only 9 of 64 entries are nonzero (due to the checkerboard zero pattern of $\rho$), whereas a generic complex separable state has all 64 entries nonzero. Despite this sparsity, $T$ has 5 nonzero singular values (the map from $\rho$ to $T$ is linear, but, as realignment, it rearranges the indices of $\rho$, so rank($T$) is not bounded by rank($\rho$)). The Frobenius norm $\|T\|_F = 0.674$ lies below the value $1.886$ for the maximally entangled state $|\Phi^+\rangle = \sum_i |ii\rangle/\sqrt{3}$, but within the range of separable states, for which $\|T\|_F \leq 4/3$ with equality for pure product states.
+
+\textbf{Flat correlation ellipsoid.} The singular value decomposition of $T$ yields the principal A--B spin-correlation axes. The Shannon entropy of the normalized singular value spectrum,
+\begin{equation}
+H_\sigma = -\sum_{i=1}^{8} \hat\sigma_i\ln\hat\sigma_i, \qquad \hat\sigma_i = \sigma_i/\textstyle\sum_j\sigma_j,
+\end{equation}
+measures the effective dimensionality of the correlation ellipsoid (figure~\ref{fig:si_states}a).
+The chessboard ellipsoid is a flat, 5-dimensional object in 8-dimensional SU(3) space ($H_\sigma/\ln 8 = 0.64$). The separable states of the classification set cover the whole range from $H_\sigma = 0$ (product states) to $H_\sigma/\ln 8 = 0.95$, so flatness alone does not indicate entanglement. The leading singular value of the chessboard state, $\sigma_1(T) = 0.575$, is close to that of the maximally entangled state ($\sigma_1 = 0.667$). This means that the correlation `energy' is concentrated in a few channels, which produces a highly anisotropic ellipsoid, although the state is PPT.
+
+The singular-value entropy $SV_{\mathrm{ent}} = -\sum_i\hat\sigma_i\ln\hat\sigma_i$ equals $H_\sigma = 1.34$ for the chessboard state of figure~\ref{fig:si_states}a, because only 5 of 8 principal A--B spin-correlation channels are active. A low entropy does not, however, separate bound entangled from separable states, since a mixture of a few product states also has a correlation tensor of low rank. In the classification set, 65\% of the separable states have a lower $H_\sigma$. The chirality corrections $C_3$ and $C_4$ provide a further channel that distinguishes Horodecki states ($C_3 \neq 0$) from chessboard and Tiles states, which are isospectral under partial transposition and hence have $C_k = 0$ for every $k$. The random forest classifier on the eight base features is described in section~\ref{subsec:classifier}.
+
+We state and prove the spectral identities that underlie these observations (the universal singular-value identity, the $P$-sector decomposition of real states, the antisymmetric-sector witness and its annihilation on chessboard states) in section~\ref{ED-app:spectral}. Spectral channels and the product-vector gap are complementary: the spectra resolve Horodecki states, on which the gap vanishes, and the gap resolves every chessboard state (Methods of the article and section~\ref{ED-app:pvgap}).
+
+\subsection{Test states}
+\label{subsec:bound_states_3x3}
+
+Here we give explicit definitions of the bound entangled state families used to train the machine-learning classifiers. All states below are PPT but entangled, and are therefore undetectable by the Peres--Horodecki criterion.
+
+\subsubsection{Horodecki state}
+
+The first bound entangled state was discovered by P.~Horodecki~\cite{Horodecki1997}. For a parameter $a \in (0, 1)$, the $3\times 3$ Horodecki state in the computational basis $\{|ij\rangle\}_{i,j=0}^{2}$ is:
+{\small\setlength{\arraycolsep}{2.5pt}
+\begin{equation}
+\rho_{\mathrm{H}}(a) = \frac{1}{8a+1}\begin{pmatrix}
+a & \cdot & \cdot & \cdot & a & \cdot & \cdot & \cdot & a \\
+\cdot & a & \cdot & \cdot & \cdot & \cdot & \cdot & \cdot & \cdot \\
+\cdot & \cdot & a & \cdot & \cdot & \cdot & \cdot & \cdot & \cdot \\
+\cdot & \cdot & \cdot & a & \cdot & \cdot & \cdot & \cdot & \cdot \\
+a & \cdot & \cdot & \cdot & a & \cdot & \cdot & \cdot & a \\
+\cdot & \cdot & \cdot & \cdot & \cdot & a & \cdot & \cdot & \cdot \\
+\cdot & \cdot & \cdot & \cdot & \cdot & \cdot & c & \cdot & b \\
+\cdot & \cdot & \cdot & \cdot & \cdot & \cdot & \cdot & a & \cdot \\
+a & \cdot & \cdot & \cdot & a & \cdot & b & \cdot & c
+\end{pmatrix},
+\label{eq:horodecki_state_si}
+\end{equation}}
+where $b = \tfrac{1}{2}\sqrt{1-a^2}$, $c = \tfrac{1+a}{2}$, and dots denote zeros. We follow the parametrization of \cite{Horodecki1997}, which we verified against the QETLAB library implementation~\cite{QETLAB}.
+
+This state is positive semidefinite, PPT, and bound entangled for all $a \in (0,1)$. It has rank~7 for every $a \in (0,1)$ and is detected by the realignment criterion ($\|R(\rho)\|_1 > 1$) throughout the parameter range.
+
+
+\subsubsection{Tiles (UPB) state}
+
+Bound entangled states can be constructed from unextendible product bases~\cite{Bennett1999upb}. The `Tiles' UPB for $3\times 3$ consists of five orthogonal product states $|\psi_1\rangle, \ldots, |\psi_5\rangle$ (explicit vectors in the repository file \texttt{code/grobner-negativity-chirality/common/state\_generators.py}).
+
+We construct the bound entangled state as the normalized projection onto the orthogonal complement,
+\begin{equation}
+\rho_{\mathrm{Tiles}} = \frac{1}{4}\left(\mathbb{I}_9 - \sum_{k=1}^{5}|\psi_k\rangle\langle\psi_k|\right)
+\label{eq:tiles_state}
+\end{equation}
+
+This state is PPT by construction (as the complement of product states), entangled because the UPB cannot be extended to a complete product basis, rank~4 (dimension~9 minus 5 UPB states), and has low purity $I_2 \approx 0.25$.
+
+\subsubsection{Chessboard states}
+
+The chessboard construction~\cite{Bruss2000chess} creates bound entangled states as rank-4 density matrices whose nonzero entries form a checkerboard pattern in the computational basis. For six real parameters $a, b, c, d, m, n$ with $mn \neq ab$ (entanglement condition), we define $s = ac/n$ and $t = ad/m$ and the four range vectors
+\begin{align}
+|v_1\rangle &= m|00\rangle + s|02\rangle + n|11\rangle, \nonumber\\
+|v_2\rangle &= a|01\rangle + b|10\rangle + c|12\rangle, \nonumber\\
+|v_3\rangle &= n|00\rangle - m|11\rangle + t|20\rangle, \nonumber\\
+|v_4\rangle &= b|01\rangle - a|10\rangle + d|21\rangle.
+\label{eq:chess_vectors_si}
+\end{align}
+The chessboard state is
+\begin{equation}
+\rho_{\mathrm{Chess}} = \frac{\sum_{k=1}^{4} |v_k\rangle\langle v_k|}{\mathrm{Tr}\bigl[\sum_k |v_k\rangle\langle v_k|\bigr]}.
+\label{eq:chess_state_si}
+\end{equation}
+Vectors $|v_1\rangle$, $|v_3\rangle$ have support on the even-parity basis states ($|00\rangle$, $|02\rangle$, $|11\rangle$, $|20\rangle$) and $|v_2\rangle$, $|v_4\rangle$ on the odd-parity states ($|01\rangle$, $|10\rangle$, $|12\rangle$, $|21\rangle$), which produces the checkerboard pattern of zeros.
+
+For real parameters the state is PPT, and for $mn \neq ab$ it is entangled and hence bound entangled. Its eigenvalue moments of $R(\rho)$ and $R(\rho^{T_A})$ are exactly equal ($\delta G_k = 0$ for all $k$), which eliminates the spectral comparison signal of section~\ref{sec:chess_anatomy}, and for most chessboard states the CCNR criterion fails ($\|R(\rho)\|_1 < 1$ for $81\%$ of the classification grid).
+
+We use two parameter regimes in this work. \textbf{Integer-grid states}: tuples $(a,b,c,d) \in \{1,2,3,4\}^4$, $(m,n) \in \{1,2,3\}^2$ satisfying the BE condition $mn \neq ab$. The classification set of section~\ref{subsubsec:extended_dataset} draws on the subgrid $a,c \in \{1,\dots,4\}$, $b,d,m,n \in \{1,2,3\}$. \textbf{Near-boundary states}: continuous parameters $a,b,c,d \sim \mathrm{Uniform}(0.3, 5)$, $m \sim \mathrm{Uniform}(0.3, 3)$, with $n = ab\cdot r / m$ where $r = 1 + \delta$, $\delta \sim \mathrm{Uniform}(0.02, 0.5)$ with random sign. These states have $mn/ab$ close to unity and are the hardest cases: $98\%$ of them have $\|R(\rho)\|_1 < 1$ (CCNR criterion fails) and $R(\rho) \approx R(\rho^{T_A})$ in all moments, providing minimal signal in most individual features.
+
+\subsection{Carath\'{e}odory distances and symmetric-extension certification}
+\label{subsec:caratheodory}
+
+As a numerical consistency check of the seed states, we compute the distance to the closest separable state found by optimizing Carath\'{e}odory decompositions. This distance is not a certificate of entanglement, which we obtain from the symmetric-extension hierarchy (section~\ref{subsec:dps_labels}). The standard tool for this problem is Gilbert's iterative algorithm~\cite{Gilbert1966}, introduced into entanglement detection by Pandya, Sakarya and Wie\'sniak~\cite{Pandya2020}, applied to unextendible-product-basis states in~\cite{Wiesniak2020upb} and further developed for two-qutrit classification~\cite{Wiesniak2022qutrit}. We used Marcin Wie\'sniak's \texttt{CSSFinder} repository~\cite{Wiesniak_CSSFinder_repo} as an independent cross-check on the BE states reported below.
+
+\subsubsection{Method}
+
+By the Carath\'{e}odory theorem, any separable state $\sigma$ in $d_A \times d_B$ dimensions can be written as a convex combination of at most $d^2 = (d_A d_B)^2$ product states:
+\begin{equation}
+\begin{aligned}
+\sigma &= \sum_{k=1}^{K} p_k \, |a_k\rangle\langle a_k| \otimes |b_k\rangle\langle b_k|, \\
+&\quad p_k \geq 0,\;\sum_k p_k = 1.
+\end{aligned}
+\label{eq:caratheodory}
+\end{equation}
+We parametrize the decomposition with unconstrained real variables: normalized product states $|a_k\rangle = v_A^{(k)}/\|v_A^{(k)}\|$, $|b_k\rangle = v_B^{(k)}/\|v_B^{(k)}\|$ with $v$ unconstrained complex vectors, and weights $p_k = \mathrm{softmax}(w)_k$ with $w \in \mathbb{R}^K$ unconstrained. This ensures that $\sigma$ is always a valid density matrix by construction, with no singularities or constraint violations. We obtain the closest separable state by minimizing the Frobenius distance,
+\begin{equation}
+d_F(\rho) = \min_{\sigma \in \mathrm{SEP}} \|\rho - \sigma\|_F.
+\end{equation}
+We minimize $d_F$ with the Adam optimizer and cosine learning-rate annealing (PyTorch autograd) in three phases, a broad search, a local refinement and a final polishing, with 50 random restarts each, and we test each value of $K$ from $\{10, 20, 40, 81\}$. The step numbers and learning rates are given in the repository folder \texttt{data/classifier}.
+
+\subsubsection{Results}
+
+Figure~\ref{fig:si_states}b lists the distances obtained for separable and bound entangled seed states.
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\textwidth]{figS_states.pdf}
+\caption{\textbf{Geometry and distance from the separable set of the seed states.} \textbf{a},~Effective dimensionality of the correlation ellipsoid: Shannon entropy $H_\sigma$ of the normalized singular-value spectrum of the correlation tensor $T$ (points, values printed) and the number of active correlation channels (the rank of $T$, right). For the separable states and the chessboard states of the classification set the bars give the range from the 5th to the 95th percentile around the median. The vertical line marks the maximum $\ln 8$, attained by $|\Phi^+\rangle$. \textbf{b},~Frobenius distance $d_F(\rho)$ to the closest separable state found by Carath\'{e}odory decomposition (logarithmic axis, the triangle marks the upper bound for separable states, which converge to $d_F \approx 0$). Bound entangled states show a stable, $K$-independent distance floor. The ranks are 4 for Tiles, Pyramid and chessboard states and 7 for Horodecki states. The Pyramid value was computed with Gilbert's algorithm ($4 \times 10^{4}$ iterations), and the same code gives $d_F = 0.0437$ for the Tiles state. Full numerical values: repository file \texttt{data/figure\_tables/figS\_states\_tables.csv}.}
+\label{fig:si_states}
+\end{figure}
+
+We find that all randomly generated separable states ($k = 2$--$20$ product terms) converge to $d_F < 2 \times 10^{-4}$, more than an order of magnitude below the smallest value found for a bound entangled state, which validates the algorithm. All tested bound entangled states show a stable, nonzero distance floor that persists across all $K \in \{10, 20, 40, 81\}$ and across multiple refinement phases, which indicates that the floor is not an optimization artifact. The Pyramid and Tiles UPB states have the largest gaps ($d_F = 0.0465$ and $0.0435$), followed by Horodecki $a = 0.5$ ($d_F = 0.0099$) and entangled chessboard states ($d_F = 0.004$--$0.008$). The entanglement condition $mn \neq ab$ is correctly reflected: chessboard states with $mn = ab$ (separable by construction) converge to $d_F < 2 \times 10^{-4}$, while those with $mn \neq ab$ show a clear gap. Noisy Horodecki states $\rho_\varepsilon = (1-\varepsilon)\rho_{\mathrm{H}}(a) + \varepsilon\,\mathbb{I}/d$ transition from $d_F > 0$ to $d_F < 10^{-7}$ between the symmetric-extension limit and the certified separability threshold of section~\ref{subsubsec:extended_dataset}. For $a = 0.5$ this happens between $\varepsilon = 0.05$ and $0.075$ (thresholds $0.053$ and $0.072$), and for $a = 0.9$ below $\varepsilon = 0.025$ (thresholds $0.016$ and $0.034$).
+
+These results are consistent with the inseparability of the seed states. A stable distance floor found numerically does not, however, certify the noisy variants built from these seeds, so we certify every bound entangled label of the classification set separately.
+
+\subsubsection{Symmetric-extension certification of the labels}
+\label{subsec:dps_labels}
+
+Let us recall that a separable state $\sigma = \sum_i p_i\, \alpha_i \otimes \beta_i$ has, for every $k$, the symmetric extension $\sum_i p_i\, \alpha_i \otimes \beta_i^{\otimes k}$, which remains positive under partial transposition of any subset of the copies. Thus, if such an extension does not exist at a single level $k$, the state is entangled. The hierarchy is also complete, i.e., every entangled state fails at some finite level. Level $k=1$ is the PPT criterion itself, and hence bound entangled states of two qutrits can be detected only at $k \geq 2$. Each level is a semidefinite program of modest size. On the symmetric subspace, the extension of a $3 \times 3$ state is a matrix of dimension $3\binom{k+2}{2}$, which gives $18$, $30$ and $45$ for $k = 2$, $3$ and $4$, respectively.
+
+We have computed the level-2 and level-3 thresholds of depolarized and marginal-noise Tiles and Pyramid states and found that they agree within $10^{-7}$, which indicates that for the states studied here the hierarchy saturates early. We also find that level 3 certifies only 15 of the 1{,}172 noisy candidates that remain open at level 2, and none of the nine sampled states that are still undecided after that can be certified at level 4. By combining the hierarchy with explicit separable decompositions, we can bound the separability boundary of each noisy family within a narrow interval, e.g., $\epsilon \in [0.135, 0.149]$ for depolarized Tiles and $[0.142, 0.156]$ for depolarized Pyramid states.
+
+For each noisy bound entangled candidate we solve the semidefinite program of the Doherty--Parrilo--Spedalieri hierarchy~\cite{Doherty2004} at level $k=2$ (solved with CVXPY and MOSEK): the smallest admixture $\epsilon$ of $\mathbb{I}/9$ for which the state has a PPT symmetric extension on $A \otimes \mathrm{Sym}^2(B)$. A positive value certifies entanglement. The certified fractions are $300/300$ for the Tiles-seeded and depolarized Tiles states, $421/500$ for depolarized Horodecki states, $715/1000$ for marginal-noise chessboard states and only $192/1000$ for marginal-noise Horodecki states. At level $k=3$ only 15 of the 1{,}172 uncertified states acquire a certificate. In a random sample of 32 uncertified states (16 marginal-noise Horodecki, 8 marginal-noise chessboard, 8 depolarized Horodecki) we decide separability with an explicit decomposition $\rho = (1-b)\sigma + b\,\omega$, where $\sigma$ is a mixture of product states found with Gilbert's algorithm and $\omega$ lies inside the Gurvits--Barnum ball~\cite{GurvitsBarnum2002}. 22 of the 32 states are certified separable (15 of the 16 marginal-noise Horodecki states), one is certified entangled at $k=3$ and nine remain undecided up to $k=4$. Thus, the classification set contains only the certified states.
+
+\subsection{Classifier}
+\label{subsec:classifier}
+
+This section reports the classifier study.
+
+\subsubsection{Overview}
+\label{subsubsec:clf_overview}
+
+To combine the channels, we train a random forest classifier on eight spectral and chirality features ($\Sigma_1$, $G_1$, $D_1$, $\Sigma_2$, $G_2$, $D_2$, $C_3$ and $C_4$). We split the states $4:1$ into a training and a held-out part and keep states with identical feature vectors in the same part, also within the cross-validation folds. We fix the decision threshold at the zero-false-positive point of the training folds and apply it once to states that took no part in fitting or in choosing it (section~\ref{subsubsec:extended_dataset}). With this procedure, we find that the classifier recovers $58.9\%$ of the held-out bound entangled states with zero false positives ($53.0$--$67.5\%$ over five random splits), and at a false-positive rate of at most $0.1\%$ the recall is $80.7\%$. These numbers are meaningful because we certify every bound entangled state in the training data with the symmetric-extension hierarchy, and we draw the separable states from eight distinct generators (section~\ref{subsubsec:clf_set}). A classifier trained on separable states from a single generator learns the properties of this generator only. In contrast, when we withhold one of the eight generators from training, the classifier misclassifies at most $1.0\%$ of its states. The same protocol applied to the six realignment moments alone recovers $59.2\%$ at zero false positives and $75.0\%$ at a false-positive rate of at most $0.1\%$, as compared to $58.9\%$ and $80.7\%$ for all eight features. In two of the five splits its zero-false-positive threshold classifies one held-out separable state as bound entangled. Thus, the chirality corrections add about six percentage points at a false-positive rate of at most $0.1\%$ and nothing at zero false positives.
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\textwidth]{fig_be_classification.pdf}
+\caption{\textbf{Bound entanglement classifier on the certified $3{\times}3$ dataset.}
+Dataset: 13{,}428 $3{\times}3$ states, 5{,}928 bound entangled (BE) from nine families with entanglement certified by the symmetric-extension hierarchy and 7{,}500 separable (SEP) from eight generators, each described by eight features: $\Sigma_1$, $G_1$, $D_1$, $\Sigma_2$, $G_2$, $D_2$, $C_3$, $C_4$. MN denotes the marginal-noise variants. States with identical feature vectors are always kept in the same part of a split.
+\textbf{a},~Coefficients of the Lasso-regularized logistic regression (LR). 22 of 44 degree-2 polynomial features are nonzero and the ten largest by absolute value are shown. Bars pointing right (vermilion online) increase $P(\mathrm{BE})$, bars pointing left (blue online) decrease it, and the sign is also printed next to each bar.
+\textbf{b},~Random-forest (RF) recall on held-out BE states of each family, summed over five random splits, at the zero-false-positive threshold (filled) and at a false-positive rate of at most $0.1\%$ (hatched).
+\textbf{c},~Receiver-operating-characteristic (ROC) curves with their areas, with the false-positive rate on a scale that is linear below $10^{-4}$ and logarithmic above, so that the zero-false-positive point is visible. Gray dotted vertical line: false-positive rate $10^{-3}$. Panels c and d show one of the five splits (seed 42, the split with the lowest held-out recall). In this split the RF reaches $56\%$ recall at zero false positives (FP) in cross-validation and $53\%$ on the held-out part ($58.9\%$ on average over the five splits, section~\ref{subsubsec:clf_overview}). Analytical criteria on the whole set for comparison: computable cross-norm or realignment (CCNR) $51\%$, product-vector gap ($\mathcal{F} > 0$) $34\%$.
+\textbf{d},~RF confusion matrix on the held-out part of the same split (1{,}186 BE and 1{,}501 SEP) at the zero-false-positive threshold fixed in cross-validation: $53.0\%$ recall and no false positive. At the threshold $P=0.5$ the cross-validated RF reaches $98.2\%$ recall at $1.3\%$ FP and the interpretable Lasso LR $90.0\%$ recall at $7.8\%$ FP (section~\ref{subsubsec:extended_dataset}).}
+\label{fig:be_classification}
+\end{figure}
+
+\subsubsection{Classification set}
+\label{subsubsec:clf_set}
+
+A large class of bound entangled states can be generated with the unextendible-product-basis construction of Refs.~\cite{Bennett1999upb,DiVincenzo2003upb}, and in the case of $3 \times 3$ systems the general unextendible product bases were classified in Ref.~\cite{Skowronek2011upb33}. Other families of bound entangled states can be obtained from constructions which do not use unextendible bases~\cite{PianiMora2007ppt}. The classification set contains 13{,}428 states of $\mathbb{C}^3 \otimes \mathbb{C}^3$, of which 5{,}928 are bound entangled and 7{,}500 are separable (table~\ref{tab:clf_set}). The bound entangled part is based on four structurally different families: Horodecki states~\cite{Horodecki1997} with $a \in [0.01, 0.99]$ (2{,}000 states), chessboard states~\cite{Bruss2000chess} from the integer grid $a, c \in \{1,\dots,4\}$, $b, d, m, n \in \{1,2,3\}$ with $mn \neq ab$ (2{,}000 rank-4 states with a checkerboard zero pattern, which are entangled when $mn \neq ab$) and the Tiles and Pyramid UPB states~\cite{Bennett1999upb} with depolarizing noise (100 states each). These 2{,}000 states are drawn with repetition from the $1{,}104$ points of this grid, and the group split of section~\ref{subsubsec:extended_dataset} keeps identical states in the same part. The remaining 1{,}728 bound entangled states are 1{,}307 marginal-noise (MN) variants $\rho_{\mathrm{mn}}(\rho_0,t) = (1-t)\,\rho_0 + t\,\rho_A\otimes\rho_B$, where $\rho_A$ and $\rho_B$ are the reduced states of the bound entangled seed $\rho_0$ (section~III of the article), and 421 depolarized Horodecki states. We selected them from larger candidate sets (1{,}000, 1{,}000 and 500 states for the Horodecki-seeded, chessboard-seeded and depolarized families, respectively) as the ones whose entanglement is certified by the symmetric-extension hierarchy at level $k=2$. The separable part comes from eight generators (the explicit constructions are given in section~\ref{subsec:bound_states_3x3}, the parameter sets in table~\ref{tab:clf_set}).
+
+\begin{table}[htbp]
+\centering
+\caption{Composition of the classification set of 13{,}428 states. Bound entangled (BE) families, with the number of states and the parameter range, and the eight generators of separable (SEP) states, 1{,}000 states each unless stated otherwise. $\epsilon$ is the depolarizing admixture of $\mathbb{I}/9$, $t$ the marginal-noise parameter, GB the Gurvits--Barnum ball.}
+\label{tab:clf_set}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rlrl@{}}
+\toprule
+\multicolumn{4}{@{}l}{\textit{BE families (5{,}928)}} \\
+ & Horodecki & 2{,}000 & $a \in [0.01, 0.99]$ \\
+ & Chessboard & 2{,}000 & drawn with repetition from the $1{,}104$ grid points \\
+ & Tiles UPB, Pyramid UPB & 100 each & $\epsilon \in [0, 0.05]$ \\
+ & MN Horodecki & 192 & $t \in [0.01, 0.20]$, certified part of 1{,}000 candidates \\
+ & MN Chessboard & 715 & $t \in [0.01, 0.15]$, certified part of 1{,}000 candidates \\
+ & MN Tiles, MN Pyramid & 200 each & $t \in [0.005, 0.08]$ \\
+ & Mixed BE & 421 & depolarized Horodecki, $\epsilon \in [0.005, 0.04]$, certified part of 500 candidates \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{SEP generators (7{,}500)}} \\
+1 & \multicolumn{3}{l}{mixtures of $n$ random complex product states, $n$ log-uniform in $[1,100]$} \\
+2 & \multicolumn{3}{l}{the same with real product vectors, $n \in [1,50]$} \\
+3 & \multicolumn{3}{l}{five-term mixtures of random complex product states} \\
+4 & \multicolumn{3}{l}{mixtures of the first kind with an admixture $\lambda\,\mathbb{I}/9$, $\lambda \sim \mathrm{Uniform}(0,1)$} \\
+5 & \multicolumn{3}{l}{products $\rho_A \otimes \rho_B$ of random mixed states of random rank} \\
+6 & \multicolumn{3}{l}{classically correlated states $\sum_{ij} p_{ij} |a_i b_j\rangle\langle a_i b_j|$ in random local orthonormal bases} \\
+7 & \multicolumn{3}{l}{500 random states inside the GB ball $\|\sigma - \mathbb{I}/9\|_F \leq 1/\sqrt{72}$~\cite{GurvitsBarnum2002}} \\
+8 & \multicolumn{3}{p{0.74\textwidth}}{depolarized Tiles, Pyramid, Horodecki ($a = 0.1, 0.3, 0.5, 0.7, 0.9$) and chessboard seeds, $\epsilon$ uniform between a certified separability threshold and $1$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Deciding separability is NP-hard as the dimension grows~\cite{Gurvits2003}, and no efficient complete test is known for $3 \times 3$ states. Thus, both the entangled and the separable parts of the dataset have to be certified. We certify the entanglement of every bound entangled state by the absence of a PPT symmetric extension at level $k=2$ of the Doherty--Parrilo--Spedalieri hierarchy~\cite{Doherty2004}, and we solve the corresponding semidefinite programs with CVXPY and the MOSEK solver. Separability holds by construction for seven generators, and in the case of the noisy bound entangled states it follows from an explicit decomposition found with Gilbert's algorithm~\cite{Gilbert1966,Pandya2020} combined with the separable ball around the maximally mixed state~\cite{GurvitsBarnum2002}. Let us note that the distance to the separable set computed with Gilbert's algorithm alone~\cite{Wiesniak_CSSFinder_repo,Wiesniak2022qutrit} does not certify entanglement. Out of the 2{,}500 noisy candidates, 1{,}172 have no symmetric-extension certificate at $k=2$, and we exclude all of them from the classification set. Only 15 of them acquire such a certificate at $k=3$, and in a random sample of 32 of them 22 are certified separable. The bound entangled families studied here are related to the states discussed in the literature on unextendible product bases~\cite{Bennett1999upb,Wiesniak2020upb}. Possible bound entanglement with negative partial transpose~\cite{DiVincenzo2000} lies outside the scope of this work (for a review of entanglement detection methods see, e.g., Ref.~\cite{Guhne2009}).
+
+\subsubsection{Classifier dataset and Lasso logistic regression}
+\label{subsubsec:extended_dataset}
+
+For the analysis of figure~\ref{fig:be_classification}, we train classifiers on a dataset of 13{,}428 certified $3 \times 3$ states (table~\ref{tab:clf_set}, 5{,}928 BE states from nine families) with eight features per state: six realignment spectral moments ($\Sigma_1$, $G_1$, $D_1$, $\Sigma_2$, $G_2$, $D_2$) and two chirality corrections ($C_3 = \mu_3 - I_3$, $C_4 = \mu_4 - I_4$). We compute the chirality features from the density matrices through the partial-transpose eigenvalues~\cite{CompanionI}.
+Every BE state has no PPT symmetric extension at level $k=2$ of the Doherty--Parrilo--Spedalieri hierarchy and is therefore entangled (section~\ref{subsec:caratheodory}). The 7{,}500 separable states come from the eight generators of table~\ref{tab:clf_set}.
+We obtain the thresholds from an explicit separable decomposition found with Gilbert's algorithm at a nearby $\epsilon_0$ and the Gurvits--Barnum ball: Tiles $0.149$, Pyramid $0.156$, Horodecki $0.034$--$0.081$, chessboard $0.027$--$0.044$.
+
+The extension of the separable class is essential. A random forest trained with the third generator as the only separable class reaches $99.9\%$ recall at zero false positives on its own held-out states. However, it calls $4{,}481$ of the $7{,}500$ states above bound entangled, including $\mathbb{I}/9$ ($P = 0.976$), $93\%$ of the real mixtures and $96\%$ of the classically correlated states. All these states are PPT. Thus, a protocol that applies the classifier after a PPT test passes them on. With all eight generators in training, each generator withheld in turn is misclassified in at most $1.0\%$ of its states over five group-aware splits (real mixtures are the worst case).
+
+The classifier uses polynomial features of degree~2 from the eight base features, yielding 44 features after expansion. The chirality corrections carry information orthogonal to the realignment spectrum: $C_3$ vanishes on every state that is isospectral to its partial transpose, which covers the chessboard, Tiles and Pyramid families, while the Horodecki family gives $C_3 \approx -7.5 \times 10^{-3}$ at $a = 0.5$. We split the set $4:1$ stratified by family and keep states with identical feature vectors in the same part. The same grouping holds inside the five cross-validation folds of the training part. It matters for the chessboard family, whose $2{,}000$ states take only $664$ distinct feature vectors, so that a split ignoring it puts copies of one feature vector on both sides. We fix the decision threshold at the zero-false-positive point of five-fold cross-validation on the training part and apply it once to the held-out part. The recall is lowest for the marginal-noise chessboard ($13.0\%$), chessboard ($18.9\%$) and marginal-noise Horodecki ($61.5\%$) families, whose realignment spectra resemble those of separable states. The Lasso logistic regression achieves AUC~$= 0.978$ (CV) / $0.984$ (test), with $90.0\%$ recall and $7.8\%$ false positive rate at $P = 0.5$. It reaches $34$--$42\%$ recall at zero false positives over the five splits ($38\%$ on average and $58\%$ at a false-positive rate of at most $0.1\%$). Of its 44 features, 22 have nonzero coefficients (figure~\ref{fig:be_classification}a). An earlier version of this analysis (arXiv:2605.14515v1) reported a higher recall because of an implementation error in generating the classes of training states. The present section reports the corrected analysis.
+
+\subsubsection{Physical interpretation}
+We ask which of the eight features the group-split random forest~\cite{Breiman2001} of
+figure~\ref{fig:be_classification} actually uses. On its own the trace norm
+$\Sigma_1=\|R(\rho)\|_1$ is the strongest feature: it separates bound entangled from separable
+states of the certified set with an area under the receiver-operating-characteristic curve (ROC AUC) $=0.888$ (larger $\Sigma_1$ indicates bound
+entanglement). It is followed by $G_2$ ($0.741$) and by the chirality corrections $C_3$ and $C_4$
+($0.701$ and $0.700$). The remaining features are close to chance, from $0.632$ for $G_1$ down to
+$0.509$ for $D_1$. We confirm this order by permuting each feature on the held-out part ($2687$ states, test AUC $=0.9989$). Permuting $\Sigma_1$ lowers the AUC by $0.115$, $\Sigma_2$ by $0.032$, and
+each of the other six features by at most $0.005$. Because the features are correlated we also
+permute them in pairs: the singular-value pair $(\Sigma_1,\Sigma_2)$ costs $0.251$, the pair
+$(C_3,C_4)$ $0.033$, the eigenvalue pair $(G_1,G_2)$ $0.010$ and the non-Hermiticity pair $(D_1,D_2)$ $0.005$.
+The chirality corrections carry information only for the Horodecki families. They vanish on
+every chessboard, Tiles and Pyramid state, which are isospectral to their partial transpose, and
+also on $53.7\%$ of the separable states. The Lasso model~\cite{Tibshirani1996} shows the same structure. Of its 44
+coefficients 22 are nonzero, and the largest are $\Sigma_1$ ($+3.68$), $G_1C_4$ ($-1.75$), $C_4^2$
+($-1.52$) and $G_2$ ($+1.23$). However, at the zero-false-positive threshold, permuting any
+single feature lowers the held-out recall from $53.0\%$ to between $6.0\%$ and $17.6\%$. A
+confident decision therefore requires all eight features to agree, even though the ranking is
+dominated by $\Sigma_1$.
+
+\subsubsection{Marginal-noise states and generalization}
+\label{subsubsec:clf_mn}
+
+The realignment of the product of the marginals is the rank-one matrix $\mathrm{vec}(\rho_A)\,\mathrm{vec}(\rho_B)^T$, so
+$R(\rho_{\mathrm{mn}}) = (1-t)\,R(\rho_0) + t\,\mathrm{vec}(\rho_A)\,\mathrm{vec}(\rho_B)^T$. Along the family, the dominant
+singular value of $R$ stays almost constant, while the sum of the other singular values decreases by about the factor $1-t$.
+Between $t = 0$ and $t = 0.2$, the dominant singular value changes from $0.3607$ to $0.3613$ for Tiles and from $0.3500$ to
+$0.3485$ for the Horodecki seed with $a = 0.5$, the sum of the other singular values drops from $0.727$ to $0.581$ and from
+$0.652$ to $0.522$, and $D_2$ decreases from $0.125$ to $0.080$ and from $0.0175$ to $0.0140$ but stays positive. The
+decrease of $\|R\|_1$ under marginal noise thus comes from the subdominant singular values.
+
+We find that in these parameter ranges the states obtained from different seed families occupy
+different regions of the feature space. The Horodecki-seeded states have high
+$G_1/\Sigma_1 \approx 0.75$--$0.99$ and low $D_1/\Sigma_1 \approx 0.01$--$0.25$, whereas the Tiles-
+and Pyramid-seeded states are found in narrow bands, $G_1/\Sigma_1 \approx 0.26$--$0.28$ and
+$0.32$--$0.33$, with $D_2 \approx 0.08$--$0.10$. The certified chessboard-seeded states are spread
+over $G_1/\Sigma_1 \approx 0.02$--$0.89$ and $D_1/\Sigma_1 \approx 0.11$--$0.98$, and thus they overlap
+with both of these regions.
+
+To test the generalization capability of the classifiers, we leave out a whole family of states from the training set including its marginal-noise variants and its noisy separable states, and apply the group split described in section~\ref{subsubsec:extended_dataset}. If the Pyramid states are withheld, the random forest detects $0$--$48\%$ of them at zero false positives over five splits and $69$--$100\%$ at a false-positive rate of at most $0.1\%$. For the Tiles states, it detects none of them at zero false positives and $14$--$54\%$ at a false-positive rate of at most $0.1\%$. The Lasso model detects all the states of either withheld family, but when the noisy separable states are withheld from training, it classifies $12$--$14\%$ of them as bound entangled. Hence, neither of the two models generalizes in both directions.
+
+The classifiers trained on the certified set detect these states up to values of the mixing parameter
+that do not exceed the certified limits. For the Horodecki seeds with $a = 0.3$, $0.5$ and $0.7$, the
+random forest stays above its zero-false-positive threshold up to $t = 0.05$, $0.05$ and $0.03$,
+respectively, on a grid of step $0.005$ (for $a = 0.3$ with a dip near $t = 0.005$). These values lie
+inside the certified limits $t = 0.066$, $0.055$ and $0.038$ and well beyond the CCNR limits
+$t = 0.005$, $0.004$ and $0.002$. The Lasso model is more conservative, as it detects these states up
+to $t = 0.01$ for $a = 0.5$ and $t = 0.025$ for $a = 0.7$, and it does not detect them for
+$a = 0.3$. In contrast, a classifier trained on a single separable generator assigns scores above the
+threshold to the whole family up to $t = 0.3$. This value lies past the certified limits, in the region where
+$15$ of $16$ sampled marginal-noise Horodecki states without a certificate are certified separable
+(section~\ref{subsec:dps_labels}). We thus interpret such detections as false positives, which do not extend
+the detection range.
+
+\subsubsection{Labels and training range}
+\label{subsubsec:clf_labels}
+
+The classifier is not a witness. Its decision boundary is learned instead of being derived, and its performance depends on the distribution of states used for training. Both classes of the training set must be certified and the separable class must be diverse.
+
+The labels of a bound entangled training set have to be obtained from a certifying criterion, and numerical distances to the separable set are not sufficient for this purpose. The certification by such distances accepted 1{,}172 states that are not certified by the hierarchy, and 22 of 32 sampled ones turned out to be separable.
+
+Moreover, the certified region has an influence on what is learned by a classifier. In our case, we chose the training states deep inside the certified intervals ($\epsilon \leq 0.05$ for Tiles and Pyramid, while the limits are $0.135$ and $0.142$). We find that the learned decision boundary is located at the edge of the training range instead of at the certified limit. In order to teach a classifier the physical boundary, we suggest using training sets that fill the bracket from both sides, i.e., entangled states up to the level-$k$ limit and separable states starting from the decomposition threshold.
+
+\section{Experimental certification of bound entanglement on ibm\_aachen}
+\label{sec:si_experiment}
+This section documents the experiment of section~II\,C of the article. The data come from a single job on the IBM Quantum processor ibm\_aachen (job db0cks6p9f3c73dakfeg, submitted on 3 October 2026 at 09:27:12 UTC, 171~s of processor time). The two-copy measurement of the gap is documented in section~\ref{sec:si_gap_hardware}.
+
+\subsection{Target state}
+\label{subsec:si_target}
+The state $\rho_{\mathrm{ico}}$ of equation~(6) of the article is real, has rank 4 and maximally mixed
+marginals $\mathbb{I}/3$. Its spectrum and the spectrum of its partial transpose consist of four eigenvalues
+$1/4$ and five zeros, and the singular values of $R(\rho_{\mathrm{ico}})$ are $1/3$ and $1/6$ (five times).
+Its kernel is spanned by six product vectors $|v_i\rangle|v_{\sigma(i)}\rangle$ in general position, which
+places the state in the class of bound entangled states associated with general unextendible product
+bases~\cite{Skowronek2011upb33}. Up to local unitaries, $\rho_{\mathrm{ico}}$ is the chessboard state~\cite{Bruss2000chess} with
+$(a,b,c,d,m,n) = (1,-1,2,2,1,1)$ of section~\ref{subsec:bound_states_3x3} (a numerical fit of $U_A \otimes U_B$ leaves
+a residual below $10^{-8}$ in the Frobenius norm), and $\rho_{\mathrm{ico}}^{T_A} = \rho_{\mathrm{ico}}$. We found it by a local maximization, over $3 \times 3$ PPT states, of the
+trace distance from the states that have a level-2 PPT symmetric extension~\cite{DohertyPRL2002,Doherty2004}.
+The largest value that we found is $1/9$, and $\rho_{\mathrm{ico}}$ attains it. This is also its trace distance from the separable set
+(corollary~\ref{ED-cor:si_ico}). For white noise, the realignment criterion and the level-2 symmetric extension
+have the same threshold $p = 0.2$, which is the exact separability threshold of this family (section~\ref{ED-sec:si_quant}), as compared to $0.110$ and $0.121$ (realignment) and $0.135$ and $0.143$ (level-2 symmetric extension) for the Tiles and Pyramid states.
+Other objectives give different optima: the largest $\|R\|_1$ that we found for a PPT state is $1.189$ (rank 5, complex), and the largest white-noise threshold of the level-2 extension is $0.279$, for a state that violates the realignment criterion only by $0.026$. We chose $\rho_{\mathrm{ico}}$ because it is real, has rank 4 and has a large realignment margin, which keeps the preparation short and the witness robust. Since $\rho_{\mathrm{ico}}^{T_A}$ has five zero eigenvalues, $\rho_{\mathrm{ico}}$ lies on the boundary of the PPT set (its radius in the Hilbert--Schmidt-ball figure of merit of Sent\'is \textit{et al}~\cite{Sentis2018} is zero), and the PPT margin of the prepared state comes only from the white-noise admixture.
+
+The product-vector gap of $\rho_{\mathrm{ico}}$ is $\mathcal{F} = 1/9$, which we obtained by alternating
+minimization over complex product vectors from 400 random starts (the same routine gives zero for a range
+spanned by product vectors). The admixture of $\mathbb{I}/9$ makes the state full rank, so the gap of the state vanishes
+for every $p > 0$. Nevertheless, the realignment witness of the experiment is the gap witness of the target range (section~\ref{subsec:si_gap}). The realignment moments do not
+offer a practical alternative. The lower bound on $\|R\|_1$ that follows from $\Sigma_2$ and $\Sigma_4$ alone is
+$0.995$ for $\rho_{\mathrm{ico}}$, so a moment-based certificate also needs $\Sigma_6$, i.e., six copies of
+the state. A feasibility study before the experiment showed that, with a budget of a few minutes of processor time,
+this multi-copy route is statistically out of reach, whereas the single-copy route described here fits into it.
+
+\subsection{Preparation, tiles and design}
+\label{subsec:si_design}
+\textit{Preparation.} The range of $\rho_{\mathrm{ico}}$ has an orthonormal basis $\{|\psi_i\rangle\}_{i=1}^{4}$ in
+which every vector has Schmidt rank 2, with Schmidt coefficients $(0.91, 0.41)$ for two vectors and
+$(0.91, 0.42)$ for the other two, and $\rho_{\mathrm{ico}} = \frac{1}{4}\sum_i |\psi_i\rangle\langle\psi_i|$
+holds up to a numerical error of $2 \times 10^{-15}$. Each $|\psi_i\rangle$ is prepared by a rotation and a CNOT that create the
+Schmidt form, followed by local unitaries on the two encoded qutrits. After transpilation with Qiskit at
+optimization level 3, each preparation contains 5 CZ gates. The code basis states are prepared with single-qubit
+gates only.
+
+\textit{Tiles.} A tile is a path $(a_1, a_0, b_0, b_1)$ of four coupled qubits, where $(a_0, a_1)$ encode the
+qutrit of party $A$ and $(b_0, b_1)$ that of party $B$. Using the calibration data of the device on the day of
+the experiment, we kept the 187 paths with CZ errors below $1\%$, readout errors below $3\%$, $T_1 > 80\,\mu$s
+and $T_2 > 50\,\mu$s. A mixed-integer program then selected the largest set of disjoint paths such that no
+coupler connects two different tiles, which leaves at least one idle qubit between tiles, and minimized a
+weighted sum of the error rates. The maximal set has 23 tiles.
+
+\textit{Design.} The design has two blocks. In block $b$, tile $t$ prepares a single state $J_b(t)$, which
+defines the slot $(b, t)$, and in circuit $r$ of the block it measures the setting $s_{(r+t) \bmod L}$ of a
+fixed sequence of length $L = 102$. The sequence contains the 81 Pauli settings once and the seven settings
+that enter the realignment witness three more times. Hence, every slot receives the full sequence with the
+same multiplicities, while the tiles of one circuit measure different settings. The 46 slots are assigned
+to the four states $|\psi_i\rangle$ (10, 9, 9 and 9 slots, on different tiles) and to the nine code basis
+states (one slot each). The two blocks give 204 tomography circuits. Four further circuits, placed at
+positions 1, 70, 139 and 208 of the job, prepare the patterns 0000, 1111, 0101 and 1010, rotated over the
+tiles, so that every qubit is calibrated twice in $|0\rangle$ and twice in $|1\rangle$. The 208 circuits have
+width 156, contain between 0 and 95 CZ gates and last between $2.2$ and $2.7\,\mu$s. Each was run with
+3100 shots, without dynamical decoupling and without twirling, which gives $644{,}800$ shots in total. The
+conservative time estimate of the plan was $198$~s and the job used $171$~s.
+
+\subsection{Analysis plan and provenance}
+\label{subsec:si_plan}
+The analysis plan consists of the following choices. The certified state is the
+mixture $\bar\rho$ of equation~(16) of the article with $p = 0.14$, after the local projection onto the code
+subspace. The estimator is linear inversion of the Pauli data. We mitigate readout errors with a product
+assignment matrix per tile, built from the rates $e_0 = P(1|0)$ and $e_1 = P(0|1)$ of every qubit measured in
+the calibration circuits of the same job. We average outcomes compatible with several settings with weights
+given by the numbers of shots, and we take the state of every component of the mixture as the equal-weight average over its
+slots. The statistics are $W = \mathrm{Tr}(M\hat\rho)/\mathrm{Tr}(\Pi\hat\rho)$, with $M$ fixed by the singular
+value decomposition of $R(\rho_{\mathrm{ico}})$, and $\lambda = \lambda_{\min}(\hat\rho_c^{\,T_A})$. We obtain the
+uncertainty from a bootstrap with $B = 1000$ replicas, in which the counts of every pair (circuit, tile),
+including the calibration circuits, are resampled from a multinomial distribution. The primary statement,
+bound entanglement at $5\sigma$, holds if $(W - 1)/\sigma_W \geq 5$ and $\lambda/\sigma_\lambda \geq 5$. The
+conservative statement holds if the matrix Bernstein bound of section~\ref{subsec:si_bound} gives a positive
+lower bound on the eigenvalue and a lower bound on $\mathrm{Tr}(M\bar\rho)$ larger than 1. We report the
+maximum-likelihood estimate, the two-stage bootstrap over tiles, the homogeneity test of the slots, the
+leave-one-tile-out analysis and the spread of the readout rates as checks, not as conditions.
+Since the statement is a conjunction of two one-sided tests, no correction for multiple testing is needed. The number of tiles and $p$ were selected from simulations only (full pipeline, grid $N \in \{20, 23\}$ and $p \in \{0.12, 0.14, 0.16, 0.18\}$, four noise models, selection by the smallest normalized margin of the Bernstein bounds, for $N = 23$, $p = 0.14$ is the only value on the grid for which the bound passes in all four models, details in the repository folder \texttt{data/experiment\_design}).
+
+The job carries a tag with the first ten hexadecimal digits of the SHA-256 hash of
+the plan (\texttt{1616c9512b}), which fixes the circuits and the design but not $p$ or the decision rule. For this reason, we report in figure~\ref{fig:si_robust} and in
+figure~2 of the article the window $0.06 \leq p \leq 0.16$ in which both conditions hold at
+$5\sigma$.
+
+\subsection{Estimator, bootstrap and checks}
+\label{subsec:si_estimator}
+For every slot, we sum the frequencies of each setting over its occurrences, correct them with the inverse
+of the product assignment matrix of the tile and convert them into the expectation values of the 256 Pauli
+strings. We form the mixture of equation~(16) of the article from these expectation values, and $\hat\rho$
+is the corresponding $16 \times 16$ matrix. The operator $M$ is defined by the singular value decomposition
+$R(\rho_{\mathrm{ico}}) = U\,\Sigma\,V^\dagger$ as the operator whose realignment is $UV^\dagger$ restricted to the
+nonzero singular values. Since all singular values of $UV^\dagger$ are 0 or 1, $\mathrm{Tr}(M\sigma) \leq \|R(\sigma)\|_1 \leq 1$
+for every separable $\sigma$ supported on the code subspace. The normalization by $\mathrm{Tr}(\Pi\hat\rho)$ makes $W$ the witness value of
+the projected state. With $B = 1000$ replicas, the bootstrap gives $\sigma_W = 0.00076$ and
+$\sigma_\lambda = 0.00048$. The maximum-likelihood estimate is computed with the diluted iterative
+algorithm~\cite{Hradil1997,Rehacek2007} from the mitigated and clipped frequencies of the mixture, and its
+bootstrap with 100 replicas gives $32.6\sigma$ and $31.1\sigma$. The two-stage bootstrap draws, in every replica,
+the slots of every $|\psi_i\rangle$ with replacement before resampling the shots, and it gives $7.6\sigma$ and
+$5.2\sigma$. The code basis states have one slot each and are not resampled in this step.
+
+The fidelities of the 37 slots of the states $|\psi_i\rangle$ with their target states range from $0.82$ to $0.98$, and a $\chi^2$ test
+rejects homogeneity within the slots of every $|\psi_i\rangle$ ($p$-value $\leq 3.4 \times 10^{-3}$). The lowest
+fidelity belongs to a slot on tile 13. The code basis states have fidelities between $0.997$ and $1.005$, where
+values above 1 are allowed for the linear estimate. Leaving out one tile at a time changes $W$ within
+$[1.0201, 1.0231]$ and $\lambda$ within $[0.0114, 0.0129]$.
+
+\subsection{Robustness}
+\label{subsec:si_robust}
+Figure~\ref{fig:si_robust} collects the variants of the analysis, the numerical values are in the repository file \texttt{data/figure\_tables/figS\_robust\_table.csv}. Filled markers use the planned estimator, open markers the independent reconstruction code of the audit (section~\ref{subsec:si_audit}), which differs in the least-squares inversion and uses 200 bootstrap replicas. With two calibration circuits only, 22 of the 92 qubits are calibrated in a single basis state and their other rate is set to zero, so these two points are indicative.
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\textwidth]{figS_robust.pdf}
+\caption{\textbf{Robustness of the certification} ($p = 0.14$ unless stated otherwise). \textbf{a},~Significance $z_W = (W-1)/\sigma_W$ of the realignment witness and \textbf{b},~significance $z_\lambda = \lambda/\sigma_\lambda$ of the PPT condition for the variants of the analysis, with $\sigma$ from the shot bootstrap (two-stage in the third variant). Filled markers: original analysis code, open markers: independent code of the audit. The vertical line marks $5\sigma$, the numbers give the value of the statistic ($W$ or $\lambda$), and the horizontal axis is linear below 10 and logarithmic above. Full numerical values: repository file \texttt{data/figure\_tables/figS\_robust\_table.csv}.}
+\label{fig:si_robust}
+\end{figure}
+
+\textit{Admixture weight.} The same data give $\lambda < 0$ for $p \leq 0.035$ (at $p = 0$, $\lambda = -0.0044$),
+the PPT condition reaches $5\sigma$ at $p = 0.06$ and the witness falls below $5\sigma$ above $p = 0.16$. The PPT
+margin is therefore a consequence of the admixture, and the planned value lies inside the window, closer
+to its upper edge.
+
+\textit{Projection onto the code subspace.} The code subspace contains $99.2\%$ of the weight of $\hat\rho$. The
+unprojected four-qubit estimate has $\lambda_{\min}(\hat\rho^{\,T_A}) = -0.0011$, i.e., $3.5\sigma$ below zero, at
+$p = 0.14$, and it stays negative for all $p$ (figure~2b of the article). Hence, as explained in item (i) of the scope of the claim in the article, the PPT property, and
+with it nondistillability, is established for the state conditioned on no leakage.
+
+\textit{Readout.} The median calibrated rates are $e_0 = 0.0029$ and $e_1 = 0.0073$. Without mitigation the witness
+fails, so the CCNR violation depends on the calibration. The dependence is smooth, and rescaling all rates by
+$0.8$, $1.2$ or $1.5$ keeps both statistics above $19\sigma$. Qubit 127 (tile 22) has $e_1 = 0.454$ in the
+calibration circuits, whereas the provider reports $0.027$. After mitigation, the slot on this tile reaches a
+fidelity of $0.97$, which indicates a readout error rather than a preparation error, and using the provider value
+changes the significances only slightly (figure~\ref{fig:si_robust}).
+
+\textit{Drift and crosstalk.} The audit compared the outcome distributions of repeated settings within the job. The likelihood-ratio statistic is $G = 14{,}606$ for $14{,}001$ degrees of freedom ($p$-value $1.8 \times 10^{-4}$), mainly because of tile 6, where qubit 105 changed its $e_1$ between calibration circuits. Removing the $|\psi_i\rangle$ slots of tiles 6, 13 and 22 increases both significances (figure~\ref{fig:si_robust}). The $5{,}708$ normalized correlations between the outcomes of qubits of different tiles at most two couplers apart (mean $-0.02$, standard deviation $1.01$, maximum modulus $3.97$) and the lag-one autocorrelation of the calibration outcomes (mean $7 \times 10^{-5}$) are consistent with independent tiles and independent shots.
+
+\subsection{Non-asymptotic bound}
+\label{subsec:si_bound}
+Let $T = (\Pi\hat\rho\,\Pi)^{T_A}$ be the unnormalized projected partial transpose. It is a sum of independent
+contributions of single shots, $T = \sum_k Y_k$, with $Y_k$ determined by the slot, the setting and the
+outcome of shot $k$, and its expectation is $(\Pi\bar\rho\,\Pi)^{T_A}$. We split the code subspace into the
+five-dimensional kernel $S$ of the ideal $\rho_{\mathrm{ico}}^{T_A}$, fixed in advance, and its complement. For
+$\Delta = T - \mathbb{E}T$, Weyl's inequality and the $2 \times 2$ block structure give
+\begin{equation}
+\lambda_{\min}(\mathbb{E}T) \geq \lambda_{\min}\begin{pmatrix} a & -c \\ -c & b \end{pmatrix},
+\end{equation}
+with $a = \lambda_{\min}(T_{SS}) - \tau_S - r_2$, $b = \lambda_{\min}(T_{\perp\perp}) - \tau_9$ and
+$c = \|T_{S\perp}\| + \tau_9$, where $\tau_S$ bounds $\lambda_{\max}(\Delta_{SS})$, $\tau_9$ bounds the operator
+norm $\|\Delta\|$ and $r_2$ is the second-order remainder of the readout calibration. Each $\tau$ follows from
+the matrix Bernstein inequality~\cite{Tropp2012},
+$P[\lambda_{\max}(\sum_k Z_k) \geq \tau] \leq d\,\exp[-\tau^2/(2\sigma^2 + 2L\tau/3)]$, where $\sigma^2$ bounds
+the variance, $L$ the norm of a single centered term and $d$ the dimension. We bound the variance of each group
+of shots by its empirical second moment, enlarged with the $L_1$ deviation bound of
+Weissman \textit{et al}~\cite{Weissman2003} for the outcome distribution. The readout calibration enters
+linearly through the derivatives of $T$ with respect to the rates $e_0$ and $e_1$, and we use upper
+Clopper--Pearson limits~\cite{ClopperPearson1934} for the rates. A quarter of $\alpha = 2.87 \times 10^{-7}$ is spent
+on these confidence intervals. For the witness, the scalar Bernstein inequality bounds $\mathrm{Tr}(M\hat\rho)$.
+
+\textit{Correction.} The cross term $c$ requires a bound on the operator norm $\|\Delta\|$, i.e., on both
+$\lambda_{\max}(\Delta)$ and $\lambda_{\max}(-\Delta)$. The original implementation used the one-sided
+bound with $d = 9$, which gave $\lambda_{\min} \geq 0.0015$. We use the two-sided bound with $d = 2 \times 9 = 18$
+and spend one third of the remaining $3\alpha/4$ on $\tau_S$ and two thirds on $\tau_9$, which gives $\lambda_{\min} \geq 0.0014$
+($\tau_S = 0.0081$, $\tau_9 = 0.0117$, $r_2 = 0.0002$). Weyl's inequality without the block structure gives
+$0.0006$. The witness bound is not affected by the error, and we obtain $\mathrm{Tr}(M\bar\rho) \geq 1.0077$, which implies
+$W > 1$ for the projected state because $0 < \mathrm{Tr}(\Pi\bar\rho) \leq 1$.
+With the variance replaced by its plug-in estimate, the bounds are $0.0033$ and $1.0087$, and with the
+worst-case variance, which does not use the data, they fail ($-0.0105$ and $0.9978$).
+
+\textit{Assumptions and margin.} The bound holds under three assumptions. Firstly, the shots are independent,
+although their distributions may differ between circuits. Secondly, the readout errors of a tile are described
+by a product assignment matrix. Thirdly, the dependence on the calibrated rates is linear, with a second-order
+remainder $r_2$ that we estimate heuristically by shifting each rate by five standard deviations. The margin of the bound is
+small. With variance bounds larger by a factor of $1.5$, the eigenvalue bound becomes $-0.0010$, and with the
+plug-in variance it becomes $0.0014$ for a factor of $1.5$ and $-0.0003$ for a factor of 2. We therefore regard
+the bound as a conditional confirmation of the bootstrap result and not as an assumption-free certificate.
+
+\subsection{Product-vector-gap witness}
+\label{subsec:si_gap}
+The identity of this section relates the certificate to the gap channel of the article. It does not change any number of the analysis of section~\ref{subsec:si_plan}.
+
+\textit{Gap witness.} Let $P$ be a projector on $\mathcal{H}_A \otimes \mathcal{H}_B$ and let
+$\mathcal{F}(P) = \min_{a,b} \langle a,b|(\mathbb{I}-P)|a,b\rangle$ be the gap of its subspace, so that
+$\mathcal{F}(\rho) = \mathcal{F}(P_{\mathrm{range}})$. A separable state is a mixture of product vectors, hence
+$\mathrm{Tr}[(\mathbb{I}-P)\sigma] \geq \mathcal{F}(P)$, and the operator
+$W_{\mathcal{F}} = \mathbb{I} - P - \mathcal{F}(P)\,\mathbb{I}$ of equation~(2) of the article satisfies
+$\mathrm{Tr}(W_{\mathcal{F}}\sigma) \geq 0$ for every separable $\sigma$. A negative value certifies
+entanglement also for full-rank states, for which $\mathcal{F}(\rho) = 0$. The witness has the form discussed in
+section~II\,A of the article. On the
+four qubits we use $\Pi(\mathbb{I} - P - \mathcal{F}\,\mathbb{I})\Pi$. For a separable four-qubit state
+$\sigma$, the operator $\Pi\sigma\Pi$ is an unnormalized separable state of two qutrits, so this witness needs
+no postselection. For $P = P_{\mathrm{range}}$ of $\rho_{\mathrm{ico}}$, its kernel term requires 27 Pauli
+strings, and all its strings are covered by the seven settings ZZZZ, XZZX, ZXXZ, XXXX, XXYY, YYXX and YYYY. These are the
+settings of the realignment witness, which received three extra repetitions in the design. For
+$(1-p)\rho_{\mathrm{ico}} + p\,\mathbb{I}/9$ the weight outside the range is $5p/9$, so the witness detects
+the mixture for $p < 9\mathcal{F}/5 = 0.2$, which is also the threshold of the realignment criterion. The mixture is separable for
+$p \geq 0.2$ (section~\ref{ED-sec:si_quant}), so these thresholds are exact.
+
+\textit{Identity.} The marginals of $\rho_{\mathrm{ico}}$ are $\mathbb{I}/3$, so $R(\rho_{\mathrm{ico}} - \mathbb{I}/9)$
+annihilates the vector $\mathrm{vec}(\mathbb{I})$ from both sides, and $R(\mathbb{I}/9)$ is supported on this
+vector with the singular value $1/3$. The five nonzero singular values of $R(\rho_{\mathrm{ico}} - \mathbb{I}/9)$
+are all equal to $1/6$. Therefore, the polar factor $UV^\dagger$ of $R(\rho_{\mathrm{ico}})$ restricted to its
+nonzero singular values is $3R(\mathbb{I}/9) + 6R(\rho_{\mathrm{ico}} - \mathbb{I}/9) = R(6\rho_{\mathrm{ico}} - \mathbb{I}/3)$.
+Since $\rho_{\mathrm{ico}}$ is real and $\rho_{\mathrm{ico}}^{T_A} = \rho_{\mathrm{ico}}$, the conventions of the
+realignment do not matter, and with $P_{\mathrm{range}} = 4\rho_{\mathrm{ico}}$ we obtain
+\begin{equation}\label{eq:si_M_identity}
+M = 6\rho_{\mathrm{ico}} - \tfrac{1}{3}\,\mathbb{I} = \tfrac{7}{6}\,\mathbb{I} - \tfrac{3}{2}\,P_K ,
+\qquad W_{\mathcal{F}} = \tfrac{2}{3}\,(\mathbb{I} - M) \quad \text{for } \mathcal{F} = 1/9 .
+\end{equation}
+The operator $M$ built by the original analysis code agrees with equation~(\ref{eq:si_M_identity}) to
+$1.1 \times 10^{-15}$ on the code subspace and vanishes outside it. Thus, $W = \mathrm{Tr}(M\hat\rho)/\mathrm{Tr}(\Pi\hat\rho)
+= 7/6 - 3\omega/2$, with $\omega = \mathrm{Tr}(P_K\hat\rho_c)$. The linear estimate, $W = 1.0211$, and the weight
+$\omega = 0.0971$ computed by separate code satisfy this relation to $1.1 \times 10^{-15}$. The identity also
+fixes the gap. For a product vector, $\mathrm{Tr}(M|a,b\rangle\langle a,b|) \leq \|R(|a,b\rangle\langle a,b|)\|_1 = 1$,
+which gives $\langle a,b|P_K|a,b\rangle \geq 1/9$. Alternating minimization reaches $1/9$ to $10^{-15}$, and on
+$2 \times 10^{5}$ random complex product vectors we find $\mathrm{Tr}(M|a,b\rangle\langle a,b|) \leq 0.968$. The
+level-2 symmetric-extension relaxation gives the independent lower bound $0.1111111103$. In the numbers below we
+use this lower bound instead of $1/9$, which changes the values by less than $10^{-9}$. The planned
+Bernstein bound of section~\ref{subsec:si_bound}, $\mathrm{Tr}(M\bar\rho) \geq 1.0077$, translates into
+$\omega \leq \frac{2}{3}(7/6 - 1.0077) = 0.1060 < 1/9$ for the projected mixture, because
+$\mathrm{Tr}(\Pi\bar\rho) \leq 1$.
+
+\textit{Results.} Figure~\ref{fig:si_gap}a,b gives the weight outside the target range and its significance as a function of $p$, panel c shows the entanglement bounds of section~\ref{ED-sec:si_quant}.
+The $z$ values agree with those of the realignment witness in figure~\ref{fig:si_robust}, because the statistic is the same. The Hoeffding
+bound on $\mathrm{Tr}[\Pi(P_K - \mathcal{F}\,\mathbb{I})\Pi\,\bar\rho]$ uses the one-sided level
+$\alpha = 2.87 \times 10^{-7}$ and assumes independent shots and exact readout assignment matrices. It certifies
+entanglement for $p \leq 0.14$ and fails at $p = 0.16$, where the shot bootstrap still gives $6.6\sigma$. For
+$p \leq 0.035$ the estimate is not PPT, and in these rows the witness certifies entanglement but not bound
+entanglement.
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\textwidth]{figS_gap.pdf}
+\caption{\textbf{Product-vector-gap witness and the resulting entanglement bounds for the projected mixture} $\bar\rho_c$ as a function of the admixture $p$ ($\mathcal{F} = 0.1111111103$, $d = 9$, planned value $p = 0.14$). \textbf{a},~Weight $\omega = \mathrm{Tr}(P_K\hat\rho_c)$ outside the range of $\rho_{\mathrm{ico}}$ (circles), its Hoeffding upper limit at the $5\sigma$ level $\omega_{\mathrm{H}} = \mathcal{F} - D\,(\mathrm{H})$ (squares) and the gap $\mathcal{F}$ (dashed line). \textbf{b},~Significance $z = (\mathcal{F} - \omega)/\sigma_\omega$ from the shot bootstrap and the two-stage bootstrap over tiles, the horizontal line marks $5\sigma$. \textbf{c},~Lower bounds of theorem~\ref{ED-thm:si_quant}: trace distance $D$ and generalized robustness $R_g$, random robustness $R_r$ and entangled weight $1 - \Lambda$ from the Hoeffding upper limit on $\omega$ at the $5\sigma$ level (H), and $D$ from $\omega + 5\sigma$ of the two-stage bootstrap (2S). All limits are rounded down, and zero means that the bound is trivial. Full numerical values: repository file \texttt{data/figure\_tables/figS\_gap\_tables.csv}.}
+\label{fig:si_gap}
+\end{figure}
+
+\textit{Subspace estimated from the data.} The witness above uses the range of the target state, fixed in
+advance. To test a witness that is not fixed in advance, we split the shots of every pair (circuit, tile) into two
+halves of equal size, drawn without replacement. From half A we reconstruct the unmixed state ($p = 0$) and take the
+projector $\hat P_4$ onto its four dominant eigenvectors, with $\|\hat P_4 - P_{\mathrm{range}}\| = 0.0584$.
+For every unit vector $x$, $|\langle x|(P - Q)|x\rangle| \leq \|P - Q\|$, hence
+$|\mathcal{F}(P) - \mathcal{F}(Q)| \leq \|P - Q\|$, and we obtain the lower bound
+$\mathcal{F}(\hat P_4) \geq 0.0527$. Alternating minimization gives $\mathcal{F}(\hat P_4) \leq 0.1035$, so the
+bound is conservative. The target range enters only this lower bound and not the witness operator. On half B,
+the witness $\Pi[\mathbb{I} - \hat P_4 - 0.0527\,\mathbb{I}]\Pi$ has the value $-0.0308$, and the Hoeffding bound
+gives at most $-0.0242$. This certifies entanglement, but not bound entanglement, since the state at $p = 0$
+is not PPT.
+
+\textit{Unmixed state.} At $p = 0$ the projected estimate has the eigenvalues $0.2567$, $0.2462$, $0.2437$ and
+$0.2326$, followed by $0.0077$, $0.0052$, $0.0038$, $0.0031$ and $0.0008$. The weight outside the four dominant
+directions is $0.0207 \pm 0.0006$, and $\mathrm{Tr}(P_{\mathrm{range}}\hat\rho_c) = 0.978$. The four dominant eigenvalues of the unmixed state lie between $0.233$ and $0.257$ and the remaining weight is $0.021$. The dominant
+eigenspace has the gap $\mathcal{F}(\hat P_4) = 0.1063$, with standard deviations $0.0007$ in the shot bootstrap
+($B = 1000$) and $0.0033$ in the two-stage bootstrap, and with the $95\%$ percentile interval $[0.1044, 0.1072]$
+from the shot bootstrap. Its distance from the target range is $\|\hat P_4 - P_{\mathrm{range}}\| = 0.055 \pm 0.002$,
+and the maximum-likelihood estimate gives $\mathcal{F}(\hat P_4) = 0.1051$. The difference from $1/9$ is
+$1.4\sigma$ in the two-stage bootstrap, so it lies within the spread of the tiles, but it is significant at the
+level of shots, which indicates that preparation errors rotate the dominant subspace. The Lipschitz bound gives
+$\mathcal{F}(\hat P_4) \geq 0.056$ without a minimization for $\hat P_4$. Before analyzing the data, we tested this pipeline on the expected counts of the ideal states, which return $\mathcal{F}(\hat P_4) = 1/9$ and $\omega = 0$ to $10^{-8}$, and on 20 simulated realizations of the design with the device noise model (bias of $\mathcal{F}(\hat P_4)$ of $-0.0007$, about one standard deviation, coverage of the $\pm 2\sigma$ intervals $80\%$ for $\mathcal{F}(\hat P_4)$ and $95\%$ for $\omega$, details in the repository folder \texttt{data/experiment\_design}).
+
+The value $\mathcal{F}(\hat P_4)$ characterizes a subspace and not the prepared state. The state has full rank and
+$\mathcal{F}(\hat\rho_c) = 0$. Moreover, $\mathcal{F}(\hat P_4) > 0$ does not certify entanglement without the weight
+outside $\hat P_4$. For example, the state $0.98\,\mathbb{I}/9 + 0.02\,\rho_{\mathrm{ico}}$ lies inside the
+Gurvits--Barnum ball~\cite{GurvitsBarnum2002} and is therefore separable, but its dominant four-dimensional
+eigenspace is the range of $\rho_{\mathrm{ico}}$, with the gap $1/9$. Its weight outside this range is
+$0.544 > 1/9$, so the gap witness correctly does not detect it.
+
+\subsection{Independent audit}
+\label{subsec:si_audit}
+An independent audit with separate code, which only read the data and the plan, checked the experiment
+after the data were taken. The circuits retrieved from the provider agree instruction by instruction with the
+local plan for all 208 circuits, and the counts used in the analysis agree with the retrieved bit strings. No
+shots, circuits or tiles were removed apart from the projection onto the code subspace. An independent
+reconstruction, which builds the measurement operators from the gate matrices of the circuits, reproduces
+$W = 1.0213$ and $\lambda = 0.0120$, with $24.7\sigma$ and $28.6\sigma$ in its own bootstrap. The level-2
+symmetric-extension test gives $v^* = 0.954$ for the linear estimate and $0.956$ for the maximum-likelihood
+estimate, both below 1. The audit found the implementation error in the non-asymptotic bound that we correct in section~\ref{subsec:si_bound}, and it required the qualifications stated in the article.
+
+\subsection{Relation to earlier experiments}
+\label{subsec:si_novelty}
+Earlier experiments on bound entanglement are discussed in the article. An earlier version of this work (arXiv:2605.14515v1) reported the detection of bound entanglement on the IBM Fez processor, inferred from positive values of the gaps $D_1$ and $D_2$ and from classifier scores. Neither establishes entanglement, because separable states populate the whole range of $D_2 \in [0,1]$, and the classifier of that version was affected by the error described in section~\ref{subsubsec:extended_dataset}. We withdraw that claim, and the experiment reported here replaces it.
+
+\subsection{Data and code}
+\label{subsec:si_data}
+Backend ibm\_aachen, job db0cks6p9f3c73dakfeg (circuits, shots and processor time are given in section~\ref{subsec:si_design}). The repository contains the measured bit strings and counts, the transpiled circuits in QPY format, the design table, the calibration snapshot of the device, the plan record with an English translation, the SHA-256 manifest, the analysis code and its outputs, the code and outputs of the audit and of the product-vector-gap analysis of section~\ref{subsec:si_gap} (identity check, gap and symmetric-extension bounds, reanalysis with bootstraps and the split-sample variant), and the code that generates figure~2 of the article (repository folders \texttt{data/hardware\_ibm\_aachen\_db0cks6p9f3c73dakfeg}, \texttt{data/experiment\_design}, \texttt{data/audit} and \texttt{data/product\_vector\_gap\_witness}).
+
+\section{Two-copy measurement of the product-vector gap on ibm\_aachen}
+\label{sec:si_gap_hardware}
+This section documents the two-copy experiment on ibm\_aachen that the article mentions in its data-availability statement. No result of the article depends on it. The data come from a single job on ibm\_aachen (job db12j6p4b8bs73aaofa0, created on
+4 October 2026 at 10:25:31 UTC, 38~s of processor time). Section~\ref{subsec:si_F_null} documents the null control
+(job db1477aboios73dt34b0, created on the same day at 12:16:30 UTC, 26~s of processor time).
+
+\subsection{Estimator}
+\label{subsec:si_F_estimator}
+For a product probe $|a,b\rangle$, the augmented moments $m_k(a,b)$ of section~\ref{ED-app:pvgap} for $\rho_{\mathrm{ico}} = P_{\mathrm{range}}/4$
+are $m_k = 4^{-k} q$, where $q = \langle a,b|P_{\mathrm{range}}|a,b\rangle$ is the overlap of the probe with the range. Hence,
+$m_1^2/m_2 = q$ and $\mathcal{F}(a,b) = 1 - q = 1 - m_1^2/m_2$, without any knowledge of the eigenvalue. The same relation
+holds for every state whose nonzero eigenvalues are equal, and this is the promise under which we use it. For a state with
+unequal nonzero eigenvalues, the Cauchy--Schwarz inequality gives $m_1^2 = (\sum_i \lambda_i p_i)^2 \leq
+(\sum_i \lambda_i^2 p_i)(\sum_i p_i) = m_2\, q$, so $1 - m_1^2/m_2 \geq \mathcal{F}(a,b)$ and the estimator remains an upper
+bound on the objective. In particular, for the full-rank state prepared on the device $\mathcal{F}(a,b) = 0$ at every probe,
+while $1 - m_1^2/m_2$ is positive. The minimum of $1 - m_1^2/m_2$ over probes is also positive for separable states of rank 3
+(between $0.003$ and $0.04$ for the random states that we tested). Thus, the measured value describes the protocol
+and is not a witness.
+
+The ancilla starts in $|0\rangle$ and undergoes a Hadamard gate, controlled SWAPs of the two four-qubit registers and a second
+Hadamard gate. Then a local unitary maps $|a^*,b^*\rangle$ on the first register to $|0000\rangle$ and all five qubits are
+measured. Since the two Hadamard gates turn the controlled SWAP into the projectors $(\mathbb{I} \pm S)/2$ conditioned on the
+ancilla, $\langle Z_{\mathrm{anc}} \otimes (O \otimes \mathbb{I})\rangle = \frac{1}{2}\mathrm{Tr}[(\rho\otimes\rho)
+\{S, O \otimes \mathbb{I}\}] = \mathrm{Tr}(\rho^2 O)$ for every observable $O$ on the first register. With
+$O = |a^*,b^*\rangle\langle a^*,b^*|$ this is $m_2$. We found the probe $(a^*, b^*)$ by minimizing $\langle a,b|P_K|a,b\rangle$
+(200 random starts). Its overlaps with the four range vectors $|\psi_i\rangle$ are $0.509$, $0.091$, $0.013$ and $0.276$, which
+sum to $8/9$, and the ideal values are $m_1 = 2/9$, $m_2 = 1/18$ and $\mathcal{F}(a^*,b^*) = 1/9$.
+
+\subsection{Circuits, reference states and design}
+\label{subsec:si_F_design}
+\textit{Tiles.} A nine-qubit tile contains two four-qubit paths $(a_1, a_0, b_0, b_1)$ for the two copies, encoded as in
+section~\ref{subsec:si_design}, and the ancilla. We enumerated the 2{,}556 connected nine-qubit subsets of the coupling graph
+that pass the thresholds and all assignments of the roles. We chose the shape with the fewest CZ gates after
+transpilation, a T-shaped tile with the ancilla at the end of the stem. The circuits of the two-copy slot types contain
+75--77 CZ gates, of which 10--12 prepare the copies. Their core (Hadamard gates, four controlled
+SWAPs and the rotation of the probe) is identical for all types with the same readout of the ancilla. The single-copy circuits
+on the four-qubit tiles contain 9 or 10 CZ gates. We selected disjoint tiles separated by at least one idle
+qubit with a mixed-integer program, under the thresholds of section~\ref{subsec:si_design} (CZ errors below $1\%$, readout errors below
+$3\%$, $T_1 > 80\,\mu$s, $T_2 > 50\,\mu$s). The maximum is 9 nine-qubit tiles, and 4 four-qubit tiles fit next to
+them, which gives 97 active qubits.
+
+\textit{Reference states.} We complete $a^*$ and $b^*$ to orthonormal bases $\{a, a', a''\}$ and $\{b, b', b''\}$ and set
+$s_0^2 = 5/6$ and $s_1^2 = 1/6$, which are the squared Schmidt coefficients of two of the range vectors to within $10^{-4}$ (the other two have
+$0.824$ and $0.176$). The states
+$\chi_1 = s_0|ab\rangle + s_1|a'b'\rangle$, $\chi_2 = s_1|ab\rangle - s_0|a'b'\rangle$ and
+$\chi_3 = s_0|a'b''\rangle + s_1|a''b'\rangle$ are mutually orthogonal and are prepared with the same circuit skeleton as the
+range vectors. Their single-copy values $|\langle ab|\chi_k\rangle|^2$ are $5/6$, $1/6$ and $0$. Their two-copy values
+$\mathrm{Re}\,\langle ab|\chi_k\rangle\langle\chi_k|\chi_l\rangle\langle\chi_l|ab\rangle$ are $5/6$ and $1/6$ for $k = l = 1, 2$
+and $0$ for $k = l = 3$ and for all mixed pairs. None of these values depends on $\rho_{\mathrm{ico}}$.
+
+\textit{Design.} We run every two-copy type in two versions of the ancilla readout, direct and flipped (an $X$ gate before the
+measurement and the sign of the estimator reversed). The two-copy cycle of a nine-qubit tile has 72 positions: the 16 target
+pairs in both versions (32) and the mixed reference pairs $\chi_1\chi_2$, $\chi_2\chi_1$, $\chi_1\chi_3$ and $\chi_3\chi_1$ in
+both versions three times each (24). The pairs $\chi_1\chi_1$, $\chi_2\chi_2$ and $\chi_3\chi_3$ appear in both versions four,
+two and two times (16). The single-copy cycle has 36 positions, the four range vectors six times each and $\chi_1$, $\chi_2$ and $\chi_3$ four
+times each. In measurement circuit $r$, nine-qubit tile $t$ runs position $(r+t) \bmod 72$ and four-qubit tile $u$ runs
+position $(r+u) \bmod 36$ of its cycle, so that over the 72 measurement circuits each nine-qubit tile runs every position once
+and each four-qubit tile twice. We run the measurement circuits in a random order. Four further circuits, at the beginning,
+after one and two thirds of the job and at the end, prepare the patterns 00000, 11111, 01010 and 10101, rotated over the tiles,
+and calibrate the readout. The 76 circuits have width 156, contain at most 722 CZ gates and last between
+$7.78$ and $7.97\,\mu$s. Each was run with 1750 shots, which gives $133{,}000$ shots in total. The conservative time
+estimate of the plan was $42.4$~s and the job used $38$~s.
+
+\textit{Dynamical decoupling and simulation checks.} In the measurement circuits, staggered XY4
+sequences~\cite{Viola1999,Ezzell2023} fill every idle window of at least 256~ns, and the sequences on the two color classes of a
+two-coloring of the coupling graph are offset in time. The 16{,}848 inserted blocks cover $93.5\%$ of the idle
+time. The readout calibration circuits contain no decoupling, and we use no twirling. For the ideal gates, the marginal
+distribution of every tile in every wide circuit agrees with the circuit of the single tile to
+$2.7 \times 10^{-15}$, and the transpiled single-tile circuits agree with the logical circuits to
+$6.9 \times 10^{-9}$.
+
+\subsection{Calibration and uncertainty}
+\label{subsec:si_F_calibration}
+We mitigate readout errors per qubit and per tile with the rates $e_0 = P(1|0)$ and $e_1 = P(0|1)$ measured in the
+calibration circuits of the job. Every shot $x$ receives the weight $w(x) = \prod_q (A_q^{-T} g_q)(x_q)$, where $A_q$ is the
+assignment matrix of qubit $q$ and $g_q$ the single-qubit observable, which is the unbiased inverse of the product
+assignment matrix. The single-copy signal of a shot is $y = 1[x = 0000]$. The two-copy signal is
+$y = s\,Z_{\mathrm{anc}}\,1[x_1 = 0000]$, where $x_1$ is the outcome of the first register and $s = \pm 1$ for the direct and the
+flipped readout, and we record $r = 1[x_1 = 0000]$ from the same shots. We average these quantities over the slots of every
+type and then with equal weights over the four range vectors ($k = 1$) or the 32 target types ($k = 2$). For a single
+copy, we fit $y = f_1 v + b_1$ to $\chi_1$, $\chi_2$ and $\chi_3$ by least squares, and $\hat m_1 = (\bar y - b_1)/f_1$.
+For two copies, we fit $y = f_2 v + g_2 r$ without intercept to the 14 reference types (seven
+pairs in two readout versions), and $\hat m_2 = (\bar y - g_2 \bar r)/f_2$. The text of the analysis plan mentions 16
+reference types, whereas the design contains 14, and the planned code fits all of them. Finally, $\hat{\mathcal{F}} = 1 - \hat m_1^2/\hat m_2$.
+
+The term $g_2 r$ is the outcome of the simulations made before submission. In the noise model of the device, the reference
+pairs with $v = 0$ give a two-copy signal proportional to $r$, because the ancilla relaxes toward $|0\rangle$, also during the
+decoupling pulses. A calibration affine in $v$ then converges to $\hat{\mathcal{F}} = 0.049$ instead of $1/9$, since every
+additive shift of $\hat m_2$ is multiplied by $\partial\mathcal{F}/\partial m_2 = 16$. The flipped readout makes this bias
+enter with both signs. The price is variance, since $g_2$ enters $\hat{\mathcal{F}}$ with the weight $16\,\bar r/f_2$, and for
+this reason we measured a single probe.
+
+The primary uncertainty is the standard deviation of a bootstrap with $B = 2000$ replicas, in which the histogram of every
+pair (circuit, tile), including the readout calibration circuits, is resampled from a multinomial distribution and the
+whole pipeline is repeated. The two-stage bootstrap (500 replicas) first draws the tiles of every class with replacement
+and then resamples the shots, and the jackknife leaves out one nine-qubit tile at a time. If the transfer of $f_2$ from the
+references to the target pairs has a relative error $\delta$, then $\hat m_2$ changes by the factor $(1+\delta)^{-1}$ and
+$\hat{\mathcal{F}}$ shifts by $(1 - \mathcal{F})\,\delta$ to first order. The analysis plan therefore also reports
+$z_\delta = \hat{\mathcal{F}}/[\sigma^2 + ((1-\hat{\mathcal{F}})\,\delta)^2]^{1/2}$ for $\delta = 1\%$ and $2\%$.
+
+\subsection{Analysis plan and provenance}
+\label{subsec:si_F_plan}
+The analysis plan consists of the part of the description of the experiment that defines the estimator and the rules,
+the parameter file and the analysis code. Rule S1 (primary) declares that the protocol resolves $\mathcal{F}(a^*,b^*) > 0$ if
+$z = \hat{\mathcal{F}}/\sigma \geq 5$. Rule S2 declares consistency with the ideal value if
+$|\hat{\mathcal{F}} - 1/9| \leq 3\,[\sigma^2 + (0.89 \times 0.02)^2]^{1/2}$. The leave-one-out closure of the references,
+the diagonal and off-diagonal target pairs, $m_1$ from the two-copy circuits, the intercept model, the separate readout
+versions, the jackknife and the two-stage bootstrap are checks, not conditions. The analysis plan also states what the
+experiment does not show, i.e., that it is not a certificate of entanglement, for the reasons given in
+section~\ref{subsec:si_F_estimator}.
+
+The plan hash (SHA-256, beginning with \texttt{7d80796d56db}) covers the analysis plan, the parameters, the analysis code, the
+probe, the tiles, the circuits and the number of shots. The submission script refused to submit when the working directory
+had uncommitted changes, when the hash did not match, when the ideal simulation check failed or when a tile no longer passed
+the thresholds. The job carries the tags \texttt{protF-7d80796d56} and \texttt{commit-503bd6aaada5}, which the provider stored when the
+job was created. Since a commit hash fixes the content of all files of the commit, these tags show that the analysis plan
+and the plan existed before the job, independently of the clocks of our computers. On 4 October 2026 (UTC), commit \texttt{f37f650} recorded the
+analysis plan, the parameters and the analysis code at 10:14:32, which remained unchanged up to the submission. The calibration snapshot of
+10:14:49 showed that two of the nine planned nine-qubit tiles failed the thresholds, and a new run of the mixed-integer program at
+10:15:00 gave 9 nine-qubit tiles, 4 of them unchanged, and 4 four-qubit tiles instead of 5, i.e., 97 instead of
+101 active qubits. Commit \texttt{503bd6a} recorded the plan, the tiles and the simulations at 10:21:27, the job was created at 10:25:31
+and finished at 10:26:26, and commit \texttt{eb990c9} recorded the results at 10:26:59 (the complete timeline is given in the repository folder \texttt{data/two\_copy\_gap}).
+The text of the analysis plan still describes 5 four-qubit tiles, the number before the new selection, whereas the
+hashed tile file and the job use 4. The control probe with $\mathcal{F} = 1/2$ is defined in the probe file but was not
+measured. With the calibration term $g_2 r$, splitting the budget between two probes would have pushed the main probe below
+$5\sigma$ in the device model, and this decision is recorded in the parameter file of the commit \texttt{f37f650}.
+
+\subsection{Simulations made before submission}
+\label{subsec:si_F_sim}
+We simulated every tile with a density-matrix model. The model uses the circuit of the tile cut out of the wide circuit
+with its decoupling sequences, depolarizing gate errors from the calibration data, $T_1$ and $T_2$ decay during the gates
+and the idle windows of the schedule, and asymmetric readout errors. We neglect crosstalk between tiles. The model with doubled gate
+errors also multiplies the readout errors by $1.5$. The coherent model adds a static $R_{ZZ}(\theta)$ after every CZ gate,
+$\theta \sim N(0, 0.04^2)$, and a static $R_X(\epsilon)$ after every $\sqrt{X}$ gate, $\epsilon \sim N(0, 0.01^2)$, so that the
+transfer of the calibration is broken by the structure of the circuits. The two transfer-error models reduce the contrast
+of the ancilla by $1\%$ or $2\%$ in the target slots only. For every model, we drew 40 realizations of the counts and ran the
+full pipeline with a bootstrap of 400 replicas on each. Figure~\ref{fig:si_sim}a compares these predictions with the
+experiment. We made these simulations for the tile set before the new selection. For the final tile set, we repeated single
+realizations of the first three models, which gave $z = 7.9$, $6.1$ and $4.4$. The observed $z = 6.02$ lies
+inside the predicted range, and the observed $z_{2\%} = 4.67$ agrees with the prediction that $5\sigma$ including a $2\%$
+transfer error was unlikely.
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\textwidth]{figS_sim.pdf}
+\caption{\textbf{Simulated and observed two-copy estimates before submission.} \textbf{a},~Estimate $\hat{\mathcal{F}}(a^*,b^*)$ of the main job (ideal value $1/9 = 0.1111$, dashed line): for every noise model the asymptotic value of the estimator (open diamond) and the mean $\pm$ standard deviation over 40 realizations (filled circle), the shaded band is the experiment, $0.1288 \pm 0.0214$ (shot bootstrap). The numbers give the probability that $z = \hat{\mathcal{F}}/\sigma \geq 5$ and, in brackets, that $z_{2\%} \geq 5$, the observed values are $z = 6.02$ and $z_{2\%} = 4.67$. \textbf{b},~The same for the null control (table~\ref{tab:F_results}, ideal value 0): the numbers give the probability that the control passes (both conditions N1 and N2 hold), the experiment gave $0.0102 \pm 0.0288$. Transfer-error models multiply the contrast of the ancilla in the target slots by $1 \pm 1\%$ or $1 \pm 2\%$ (negative values increase it). The numerical values, including the mean bootstrap deviation and the probabilities of N1 and N2 separately, are in the repository file \texttt{data/figure\_tables/figS\_sim\_tables.csv}.}
+\label{fig:si_sim}
+\end{figure}
+
+\subsection{Results and robustness}
+\label{subsec:si_F_results}
+Table~\ref{tab:F_results} collects the results of the main job and of the null control (section~\ref{subsec:si_F_null}). The single-copy calibration is close to ideal, $f_1 = 0.967$ and
+$b_1 = 0.0024$, whereas the two-copy test keeps only $f_2 = 0.573$ of its contrast. The population term is small,
+$g_2 = 0.0056$, and it differs between the direct and the flipped readout, $0.0076$ and $0.0035$, as expected for a bias of
+the ancilla toward $|0\rangle$. The calibrated mean of the four diagonal target pairs is $0.2203$ (ideal $0.2222$) and that
+of the twelve off-diagonal pairs is $-0.0005$ (ideal $0$). The value of $m_1$ obtained from the populations $r$ of the
+two-copy circuits, $0.2297$, is larger than the single-copy value $0.2183$ by about $0.01$. In the leave-one-out test, every
+two-copy reference pair is predicted within $0.0095$ of its ideal value. For the single-copy references, the errors are
+$0.0046$ and $0.0058$ for $\chi_2$ and $\chi_3$ and $0.0224$ for $\chi_1$. The reference $\chi_1$ is the only one with
+a large value, and without it the slope is fixed by the two points at $v = 1/6$ and $v = 0$. The $95\%$ interval of the shot bootstrap is
+$[0.087, 0.169]$. In two qubits of one four-qubit tile, the readout error rates measured in the job reached $7.2\%$, above
+the provider values used in the selection, and we mitigate with the measured rates.
+
+\begin{table}[!tbp]
+\centering
+\caption{Results and robustness checks of the two-copy measurement (job db12j6p4b8bs73aaofa0) and of the null control (job db1477aboios73dt34b0). The significance is $\hat{\mathcal{F}}$ (main job) or $\hat{\mathcal{F}}_0$ (null control) divided by the given standard deviation, with ideal values in brackets.}
+\label{tab:F_results}
+\small
+\begin{tabular}{lcc}
+\toprule
+Quantity & main job & null control \\
+\midrule
+$\hat{\mathcal{F}}$ or $\hat{\mathcal{F}}_0$, planned (ideal $0.1111$ or $0$) & $0.1288$ & $0.0102$ \\
+shot bootstrap $\sigma$ (significance) & $0.0214$ ($6.02$) & $0.0288$ ($0.35$) \\
+two-stage bootstrap $\sigma$ (significance) & $0.0342$ ($3.8$) & $0.0556$ ($0.18$) \\
+jackknife over nine-qubit tiles (significance) & $0.0218$ ($5.9$) & $0.0226$ ($0.45$) \\
+$95\%$ interval of the shot bootstrap & $[0.087, 0.169]$ & $[-0.049, 0.063]$ \\
+significance for $\delta = 1\%$ and $2\%$ & $5.57$, $4.67$ & $0.34$, $0.29$ \\
+rule S2: $|\hat{\mathcal{F}} - 1/9|$ and tolerance, rule N2: upper bound and limit & $0.0177$, $0.0835$ & $0.0576$, $0.0833$ \\
+$\hat m_1$ (single copy), $\hat m_1$ (two-copy populations) [ideal] & $0.2183$, $0.2297$ [$0.2222$] & $0.2478$, $0.2573$ [$0.2500$] \\
+$\hat m_2$ [ideal] & $0.0547$ [$0.0556$] & $0.0620$ [$0.0625$] \\
+$f_1$, $b_1$ [ideal $1$, $0$] & $0.967$, $0.0024$ & $0.976$, $0.0035$ \\
+$f_2$, $g_2$ [ideal $1$, $0$] & $0.573$, $0.0056$ & $0.562$, $0.0095$ \\
+diagonal and off-diagonal target pairs [ideal] & $0.2203$, $-0.0005$ [$0.2222$, $0$] & $0.2416$, $0.0022$ [$0.2500$, $0$] \\
+intercept model: $\hat{\mathcal{F}}$ or $\hat{\mathcal{F}}_0$, intercept & $0.1296$, $-5 \times 10^{-5}$ & $0.0358$, $-0.0019$ \\
+direct readout only: $\hat{\mathcal{F}}$ or $\hat{\mathcal{F}}_0$, $g_2$ & $0.1262$, $0.0076$ & $0.0172$, $0.0143$ \\
+flipped readout only: $\hat{\mathcal{F}}$ or $\hat{\mathcal{F}}_0$, $g_2$ & $0.1316$, $0.0035$ & $0.0034$, $0.0047$ \\
+leave-one-out, largest two-copy error [ideal 0] & $0.0095$ & $0.0218$ \\
+tomographic prediction (first experiment) [ideal $0.1111$] & $0.1109 \pm 0.0011$ & \\
+$\Delta = \hat{\mathcal{F}} - \hat{\mathcal{F}}_0$, shot bootstraps (significance) & & $0.1186 \pm 0.0359$ ($3.30$) \\
+$\Delta$, two-stage bootstraps (significance) & & $0.1186 \pm 0.0653$ ($1.82$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Null control}
+\label{subsec:si_F_null}
+\textit{Target.} The null control repeats the measurement with a target whose gap at the probe vanishes. We set
+$\rho_0 = \Pi_R/4$ with $R = \mathrm{span}\{a^*, a'\} \otimes \mathrm{span}\{b^*, b'\}$, where $a'$ and $b'$ are unit
+vectors orthogonal to $a^*$ and $b^*$. Then $\rho_0 = (\Pi_A/2) \otimes (\Pi_B/2)$ is a product state, it has the flat
+spectrum of $\rho_{\mathrm{ico}}$ with four eigenvalues $1/4$, and $|a^*,b^*\rangle \in R$ gives $\mathcal{F}(a^*,b^*) = 0$,
+$m_1 = 1/4$ and $m_2 = 1/16$. The minimization of section~\ref{subsec:si_F_estimator} (200 random starts) returns
+$\min \mathcal{F} = -6.4 \times 10^{-14}$. The derivatives $\partial\mathcal{F}/\partial m_1 = -8$ and
+$\partial\mathcal{F}/\partial m_2 = 16$ are the same as for $\rho_{\mathrm{ico}}$, so the errors of the moments
+propagate in the same way. The four members form a real orthonormal basis of $R$. Each of them has Schmidt rank 2 and,
+to within $10^{-5}$, the Schmidt coefficients of the member of $\rho_{\mathrm{ico}}$ with the same index. Their overlaps
+with the probe, $0.573$, $0.102$, $0.014$ and $0.310$, are $9/8$ times those of the members of $\rho_{\mathrm{ico}}$,
+so the 16 pairs enter with the same relative weights as in the main job. On the exact output distributions of all
+$76 \times 13$ slots, the analysis code returns $\mathcal{F} = -4.4 \times 10^{-16}$, $m_1 = 1/4$, $m_2 = 1/16$ and
+$f_1 = f_2 = 1$.
+
+\textit{Choice of the null range.} The complements $a'$ and $b'$ are free, but they change the members in the qubit encoding and thereby the state-dependent part of the bias of the calibration chain, because the model $y = f_2 v + g_2 r$ is exact only for white noise. A rule fixed them before submission on the noise model alone: on the grid $t_A, t_B \in \{k\pi/8\}$ of $8 \times 8$ angles we took the point at which the larger of the moduli of the asymptotic estimate $\mathcal{F}_0$ in a reduced simulation of the device model and of the coherent model is smallest, $t_A = 3\pi/8$ and $t_B = \pi/2$. This rule and the screening were fixed before the data, in the text of the analysis plan that is covered by the published hash. In the device model, every grid point gave a positive bias, between $+0.016$ and $+0.042$ with the median $+0.029$, so every candidate was biased in the direction that would fake a gap, whereas the measured value is $\hat{\mathcal{F}}_0 = +0.010$. Our first rule, which took the complements with the most spread components, gave $+0.040$, $+0.051$ and $+0.046$ in the full pipeline for the device model, the model with doubled gate errors and the coherent model. For comparison, the device model biases the estimate for $\rho_{\mathrm{ico}}$ by $+0.007$ (figure~\ref{fig:si_sim}a). We disclose this choice because the null target was selected for a small modeled bias, and because it shows that the bias of the protocol depends on the state.
+
+\textit{Identity with the main job.} In all 508 slots (circuit, tile) of the reference states and of the readout
+calibration, the circuits of the null control are identical gate by gate with those of the main job, on the same tiles, which all passed the thresholds in the calibration of the device of 10:26:16 UTC. The order of the circuits and the XY4 sequences are also the same. Only the number of shots differs,
+1150 instead of 1750, because 46~s remained on the account. The conservative time estimate was $29.0$~s and the job
+used 26~s. We did not repeat $\rho_{\mathrm{ico}}$ in this job, because splitting the budget would have left both
+estimates with $\sigma \approx 0.035$.
+
+\textit{Decision rule.} With $\sigma$ the standard deviation of the shot bootstrap, condition N1 requires
+$|\hat{\mathcal{F}}_0| \leq 2\sigma$ (consistency with zero) and condition N2 requires
+$\hat{\mathcal{F}}_0 + 1.645\,\sigma \leq 1/12 = 0.75 \times 1/9$ (an upper bound well below the value for
+$\rho_{\mathrm{ico}}$). The control passes if both hold. The analysis plan also states the readings of the other
+outcomes. If N1 fails with $\hat{\mathcal{F}}_0 > 2\sigma$, the calibration chain produces a positive artifact and the
+claim for $\rho_{\mathrm{ico}}$ is replaced by $\Delta = \hat{\mathcal{F}} - \hat{\mathcal{F}}_0$. If N1 fails with
+$\hat{\mathcal{F}}_0 < -2\sigma$, the bias is negative and $\hat{\mathcal{F}}$ for $\rho_{\mathrm{ico}}$ is more likely
+underestimated. If N1 holds and N2 fails, the control is inconclusive. In every case we report $\Delta$ with the standard
+deviation $(0.0214^2 + \sigma^2)^{1/2}$ of two independent jobs, and also with the two-stage bootstraps of both jobs.
+The checks of the main job are reported as checks, not as conditions. The analysis plan states that the control says
+nothing about entanglement and that the drifts between the two jobs are not controlled. As in the main job, its text
+mentions 16 reference types, whereas the design contains 14 and the code fits all of them.
+
+\textit{Analysis plan and timeline.} The plan hash (SHA-256, beginning with \texttt{96f6d2e61c0f}) covers the
+analysis plan, the parameters, the analysis code, the files of the null ensemble and of the probe, the template, the
+tiles, the circuits and the number of shots. The job carries the tags \texttt{protF0-96f6d2e61c} and
+\texttt{commit-8ac33c9f99e9}. On 4 October 2026 (UTC), the plan with the final text of the analysis plan was fixed at 11:38:34 (an earlier plan with the same circuits, commit \texttt{b22f557}, hash beginning with \texttt{29addf3b5e87}, had been used for the simulations of figure~\ref{fig:si_sim}b), commit \texttt{a461217} recorded the analysis plan and the file with the plan hash at 12:15:38. Commit \texttt{8ac33c9} added the file of the null ensemble, whose
+SHA-256 is part of the hashed plan, at 12:15:58. The job was created at 12:16:30 and finished at 12:17:26, and commit \texttt{8d97933} recorded the results at 12:18:18 (the complete timeline is given in the repository folder \texttt{data/two\_copy\_gap}). For the main job, the analysis plan was recorded only in our offline
+repository, and its order relative to the data rests on the commit hash stored by the provider.
+
+\textit{Predictions.} We simulated the null control with the models of section~\ref{subsec:si_F_sim} and with two further
+transfer-error models, in which the contrast of the ancilla in the target slots is larger by $1\%$ or $2\%$. This sign
+produces a false positive gap. Figure~\ref{fig:si_sim}b compares the predictions with the experiment. The device model
+predicts $\hat{\mathcal{F}}_0 = 0.034 \pm 0.020$ and a probability of $0.72$ that the control passes. The observed value
+lies below this mean by $1.2$ times the spread of the simulated estimates. In the device model, $\Delta$ is biased
+downwards by $0.007 - 0.027 = -0.020$, so that the significance of $\Delta$ is conservative if the model is correct.
+
+
+\textit{Results and robustness.} Table~\ref{tab:F_results} collects the results. Both conditions hold, so the control
+passes. The two-copy contrast, $f_2 = 0.562$, is close to that of the main job, $0.573$, whereas the population term,
+$g_2 = 0.0095$, is larger than $0.0056$. However, the estimate depends on the calibration model more strongly than for
+$\rho_{\mathrm{ico}}$. With an intercept in the two-copy fit we obtain $0.0358$, close to the modeled bias, whereas for
+$\rho_{\mathrm{ico}}$ the intercept changed the estimate by less than $0.001$. The direct and the flipped readout alone
+give $0.0172$ and $0.0034$. The two-stage bootstrap gives $\sigma = 0.0556$, about twice the shot bootstrap, so the tiles
+differ more than shot noise allows. In the leave-one-out test, the largest error of a two-copy reference pair is $0.0218$
+($\chi_1\chi_1$), and for the single-copy references the errors are $0.0352$, $0.0074$ and $0.0093$ for $\chi_1$,
+$\chi_2$ and $\chi_3$. We conclude that the systematic error of the protocol is state dependent at the level
+of $0.01$ to $0.04$. The null control constrains an artifact of the calibration chain that would mimic a gap of the
+measured size, but it is not an independent test at the $5\sigma$ level.
+
+
+\subsection{Data and code}
+\label{subsec:si_F_data}
+Backend ibm\_aachen, job db12j6p4b8bs73aaofa0, 76 circuits, 1750 shots per circuit, 38~s of processor time. The repository
+contains the counts of every tile in every circuit, the measured bit strings, the transpiled circuits in QPY format, the
+design table and the calibration snapshot of the device, the tile files before and after the new
+selection, the analysis plan with an English translation, the plan with its hash, the commit hashes, the simulations
+made before submission, the analysis code and its outputs, and the code that generates the figure of the two-copy result (repository folder \texttt{figures/extra\_two\_copy\_gap}).
+For the null control (job db1477aboios73dt34b0, 76 circuits, 1150 shots per circuit, 26~s of processor time), the repository
+contains the same items (repository folder \texttt{data/two\_copy\_gap}).
+
+
+\section*{Data in the repository}
+The numbers of the figures of this document are in \texttt{data/figure\_tables/} (one CSV file per figure). The classifier
+datasets, the certified candidate sets and the scripts that generate the classification set are in \texttt{data/classifier}
+and \texttt{code/}. The raw data, design, analysis plan, analysis and audit of the single-copy experiment (job
+db0cks6p9f3c73dakfeg) are in \texttt{data/hardware\_ibm\_aachen\_db0cks6p9f3c73dakfeg}, \texttt{data/design\_table},
+\texttt{data/experiment\_design}, \texttt{data/analysis\_plan} and \texttt{data/audit}, and the product-vector-gap
+analysis in \texttt{data/product\_vector\_gap\_witness}. The two-copy measurement of the gap and the null control (jobs
+db12j6p4b8bs73aaofa0 and db1477aboios73dt34b0) are in \texttt{data/two\_copy\_gap}.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\bibitem{Horodecki1997} Horodecki P 1997 Separability criterion and inseparable mixed states with positive partial transposition \textit{Phys. Lett. A} \textbf{232} 333--339
+
+\bibitem{QETLAB} Johnston N, Cosentino A and Russo V 2016 QETLAB: A MATLAB toolbox for quantum entanglement, version 0.9 (Zenodo) doi:10.5281/zenodo.44637
+
+\bibitem{Bennett1999upb} Bennett C H \textit{et al} 1999 Unextendible product bases and bound entanglement \textit{Phys. Rev. Lett.} \textbf{82} 5385--5388
+
+\bibitem{Bruss2000chess} Bru\ss{} D and Peres A 2000 Construction of quantum states with bound entanglement \textit{Phys. Rev. A} \textbf{61} 030301(R)
+
+\bibitem{Gilbert1966} Gilbert E G 1966 An iterative procedure for computing the minimum of a quadratic form on a convex set \textit{SIAM J. Control} \textbf{4} 61--80
+
+\bibitem{Pandya2020} Pandya P, Sakarya O and Wie\'sniak M 2020 Hilbert--Schmidt distance and entanglement witnessing \textit{Phys. Rev. A} \textbf{102} 012409
+
+\bibitem{Wiesniak2020upb} Wie\'sniak M, Pandya P, Sakarya O and Woloncewicz B 2020 Distance between bound entangled states from unextendible product bases and separable states \textit{Quantum Rep.} \textbf{2} 49--56
+
+\bibitem{Wiesniak2022qutrit} Wie\'sniak M 2023 Performance comparison of Gilbert's algorithm and machine learning in classifying Bell-diagonal two-qutrit entanglement \textit{Sci. Rep.} \textbf{13} 19500
+
+\bibitem{Wiesniak_CSSFinder_repo} Wie\'sniak M 2022 CSSFinder: Python implementation of Gilbert's algorithm for the closest separable state (GitHub repository) \url{https://github.com/wiesnim9/CSSFinder}
+
+\bibitem{Doherty2004} Doherty A C, Parrilo P A and Spedalieri F M 2004 Complete family of separability criteria \textit{Phys. Rev. A} \textbf{69} 022308
+
+\bibitem{GurvitsBarnum2002} Gurvits L and Barnum H 2002 Largest separable balls around the maximally mixed bipartite quantum state \textit{Phys. Rev. A} \textbf{66} 062311
+
+\bibitem{DiVincenzo2003upb} DiVincenzo D P, Mor T, Shor P W, Smolin J A and Terhal B M 2003 Unextendible Product Bases, Uncompletable Product Bases and Bound Entanglement \textit{Commun. Math. Phys.} \textbf{238} 379--410
+
+\bibitem{Skowronek2011upb33} Skowronek \L{} 2011 Three-by-three bound entanglement with general unextendible product bases \textit{J. Math. Phys.} \textbf{52} 122202
+
+\bibitem{PianiMora2007ppt} Piani M and Mora C E 2007 Class of positive-partial-transpose bound entangled states associated with almost any set of pure entangled states \textit{Phys. Rev. A} \textbf{75} 012305
+
+\bibitem{Gurvits2003} Gurvits L 2003 Classical deterministic complexity of Edmonds' problem and quantum entanglement \textit{Proc. 35th Annual ACM Symp. on Theory of Computing (STOC '03)} (ACM) pp 10--19
+
+\bibitem{DiVincenzo2000} DiVincenzo D P, Shor P W, Smolin J A, Terhal B M and Thapliyal A V 2000 Evidence for bound entangled states with negative partial transpose \textit{Phys. Rev. A} \textbf{61} 062312
+
+\bibitem{Guhne2009} G\"uhne O and T\'oth G 2009 Entanglement detection \textit{Phys. Rep.} \textbf{474} 1--75
+
+\bibitem{CompanionI} Tulewicz P, Bartkiewicz K and Nori F 2026 Partial-transpose moments as spin-chirality correlators submitted to \textit{New J. Phys.} (companion paper, an earlier version combining this work and the companion appeared as arXiv:2605.14515v1), code and data: \url{https://github.com/barkol/pt-moments-chirality-correlators}
+
+\bibitem{Breiman2001} Breiman L 2001 Random forests \textit{Mach. Learn.} \textbf{45} 5--32
+
+\bibitem{Tibshirani1996} Tibshirani R 1996 Regression shrinkage and selection via the lasso \textit{J. R. Stat. Soc. B} \textbf{58} 267--288
+
+\bibitem{DohertyPRL2002} Doherty A C, Parrilo P A and Spedalieri F M 2002 Distinguishing separable and entangled states \textit{Phys. Rev. Lett.} \textbf{88} 187904
+
+\bibitem{Sentis2018} Sent\'is G, Greiner J N, Shang J, Siewert J and Kleinmann M 2018 Bound entangled states fit for robust experimental verification \textit{Quantum} \textbf{2} 113
+
+\bibitem{Hradil1997} Hradil Z 1997 Quantum-state estimation \textit{Phys. Rev. A} \textbf{55} R1561--R1564
+
+\bibitem{Rehacek2007} \v{R}eh\'a\v{c}ek J, Hradil Z, Knill E and Lvovsky A I 2007 Diluted maximum-likelihood algorithm for quantum tomography \textit{Phys. Rev. A} \textbf{75} 042108
+
+\bibitem{Tropp2012} Tropp J A 2012 User-friendly tail bounds for sums of random matrices \textit{Found. Comput. Math.} \textbf{12} 389--434
+
+\bibitem{Weissman2003} Weissman T, Ordentlich E, Seroussi G, Verd\'u S and Weinberger M J 2003 Inequalities for the $L_1$ deviation of the empirical distribution \textit{Technical Report} HPL-2003-97 (Palo Alto, CA: Hewlett-Packard Laboratories)
+
+\bibitem{ClopperPearson1934} Clopper C J and Pearson E S 1934 The use of confidence or fiducial limits illustrated in the case of the binomial \textit{Biometrika} \textbf{26} 404--413
+
+\bibitem{Viola1999} Viola L, Knill E and Lloyd S 1999 Dynamical decoupling of open quantum systems \textit{Phys. Rev. Lett.} \textbf{82} 2417--2421
+
+\bibitem{Ezzell2023} Ezzell N, Pokharel B, Tewala L, Quiroz G and Lidar D A 2023 Dynamical decoupling for superconducting qubits: a performance survey \textit{Phys. Rev. Appl.} \textbf{20} 064027
+\end{thebibliography}\endgroup
+\end{document}

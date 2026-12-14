@@ -1,0 +1,24 @@
+{
+ "plan_hash": "7d80796d56dbbcac7dddeb9befb2a01c7d1b82119e57d9935157e1e613629327",
+ "backend": "ibm_aachen",
+ "instance": "ibm-account",
+ "jobs": [
+  {
+   "job_id": "db12j6p4b8bs73aaofa0",
+   "submitted_utc": "2026-10-04T10:25:31.418313+00:00",
+   "shots": 1750,
+   "n_pub": 76,
+   "est_kons_s": 42.389,
+   "remaining_before_s": 84.0,
+   "max_execution_time": 49,
+   "tags": [
+    "protF-7d80796d56",
+    "commit-503bd6aaada5",
+    "protokolF",
+    "rho_ico",
+    "ibm_aachen"
+   ],
+   "git_commit": "503bd6aaada59d3694b52681c33849e494981818"
+  }
+ ]
+}

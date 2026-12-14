@@ -1,0 +1,35 @@
+{
+ "prog": [
+  0.984,
+  0.97
+ ],
+ "rodziny": {
+  "MN_Tiles": {
+   "n": 200,
+   "klasa": 1,
+   "P_sr": 0.93829,
+   "oznaczone_BE": [
+    0,
+    45
+   ]
+  },
+  "SEP_szum_Tiles": {
+   "n": 87,
+   "klasa": 0,
+   "P_sr": 0.01793103448275862,
+   "oznaczone_BE": [
+    0,
+    0
+   ]
+  },
+  "Tiles": {
+   "n": 100,
+   "klasa": 1,
+   "P_sr": 0.9534800000000001,
+   "oznaczone_BE": [
+    4,
+    35
+   ]
+  }
+ }
+}

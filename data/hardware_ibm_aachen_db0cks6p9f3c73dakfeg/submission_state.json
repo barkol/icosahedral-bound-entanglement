@@ -1,0 +1,25 @@
+{
+ "plan_hash": "1616c9512b91b60170a0643e509151620e18038c2248684ad7407ded5387ba1f",
+ "backend": "ibm_aachen",
+ "instance": "ibm-account",
+ "jobs": [
+  {
+   "job_id": "db0cks6p9f3c73dakfeg",
+   "submitted_utc": "2026-10-03T09:27:12.711221+00:00",
+   "shots": 3100,
+   "n_pub": 208,
+   "est_kons_s": 198.28640000000001,
+   "remaining_before_s": 229.0,
+   "max_execution_time": 224,
+   "tags": [
+    "be-mux-1616c9512b",
+    "BE",
+    "ikosaedr",
+    "multipleks",
+    "ibm_aachen"
+   ],
+   "calibration_file": "kalibracja_przed_wysylka.json",
+   "calibration_date": "2026-10-03 11:02:06+02:00"
+  }
+ ]
+}

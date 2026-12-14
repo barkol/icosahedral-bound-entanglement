@@ -1,0 +1,387 @@
+{
+ "kolumny": [
+  "ccnr",
+  "fnf",
+  "dG3",
+  "F",
+  "klas"
+ ],
+ "rodziny": [
+  "Horo",
+  "Mixed",
+  "MN_Horo",
+  "Chess",
+  "MN_Chess",
+  "Tiles",
+  "MN_Tiles",
+  "Pyramid",
+  "MN_Pyramid"
+ ],
+ "tol": 1e-09,
+ "komorki": {
+  "Horo": {
+   "ccnr": {
+    "k": 2000,
+    "n": 2000
+   },
+   "fnf": {
+    "k": 1883,
+    "n": 2000
+   },
+   "dG3": {
+    "k": 2000,
+    "n": 2000
+   },
+   "F": {
+    "k": 0,
+    "n": 2000
+   },
+   "klas": {
+    "k": 1952,
+    "n": 2000
+   }
+  },
+  "Mixed": {
+   "ccnr": {
+    "k": 0,
+    "n": 421
+   },
+   "fnf": {
+    "k": 126,
+    "n": 421
+   },
+   "dG3": {
+    "k": 421,
+    "n": 421
+   },
+   "F": {
+    "k": 0,
+    "n": 421
+   },
+   "klas": {
+    "k": 361,
+    "n": 421
+   }
+  },
+  "MN_Horo": {
+   "ccnr": {
+    "k": 0,
+    "n": 192
+   },
+   "fnf": {
+    "k": 23,
+    "n": 192
+   },
+   "dG3": {
+    "k": 192,
+    "n": 192
+   },
+   "F": {
+    "k": 0,
+    "n": 192
+   },
+   "klas": {
+    "k": 118,
+    "n": 192
+   }
+  },
+  "Chess": {
+   "ccnr": {
+    "k": 381,
+    "n": 2000
+   },
+   "fnf": {
+    "k": 2000,
+    "n": 2000
+   },
+   "dG3": {
+    "k": 0,
+    "n": 2000
+   },
+   "F": {
+    "k": 2000,
+    "n": 2000
+   },
+   "klas": {
+    "k": 378,
+    "n": 2000
+   }
+  },
+  "MN_Chess": {
+   "ccnr": {
+    "k": 24,
+    "n": 715
+   },
+   "fnf": {
+    "k": 691,
+    "n": 715
+   },
+   "dG3": {
+    "k": 0,
+    "n": 715
+   },
+   "F": {
+    "k": 0,
+    "n": 715
+   },
+   "klas": {
+    "k": 93,
+    "n": 715
+   }
+  },
+  "Tiles": {
+   "ccnr": {
+    "k": 100,
+    "n": 100
+   },
+   "fnf": {
+    "k": 100,
+    "n": 100
+   },
+   "dG3": {
+    "k": 0,
+    "n": 100
+   },
+   "F": {
+    "k": 1,
+    "n": 100
+   },
+   "klas": {
+    "k": 99,
+    "n": 100
+   }
+  },
+  "MN_Tiles": {
+   "ccnr": {
+    "k": 200,
+    "n": 200
+   },
+   "fnf": {
+    "k": 200,
+    "n": 200
+   },
+   "dG3": {
+    "k": 0,
+    "n": 200
+   },
+   "F": {
+    "k": 0,
+    "n": 200
+   },
+   "klas": {
+    "k": 196,
+    "n": 200
+   }
+  },
+  "Pyramid": {
+   "ccnr": {
+    "k": 100,
+    "n": 100
+   },
+   "fnf": {
+    "k": 100,
+    "n": 100
+   },
+   "dG3": {
+    "k": 0,
+    "n": 100
+   },
+   "F": {
+    "k": 1,
+    "n": 100
+   },
+   "klas": {
+    "k": 100,
+    "n": 100
+   }
+  },
+  "MN_Pyramid": {
+   "ccnr": {
+    "k": 200,
+    "n": 200
+   },
+   "fnf": {
+    "k": 200,
+    "n": 200
+   },
+   "dG3": {
+    "k": 0,
+    "n": 200
+   },
+   "F": {
+    "k": 0,
+    "n": 200
+   },
+   "klas": {
+    "k": 197,
+    "n": 200
+   }
+  }
+ },
+ "diagnostyka": {
+  "Horo": {
+   "n": 2000,
+   "fnf_niezbiezne": 0,
+   "rank_hist": {
+    "7": 2000
+   },
+   "ccnr_max": 0.0030587952735681156,
+   "fnf_max": 0.014712408434369051,
+   "absdG3_min": 4.76299344612241e-06,
+   "absdG3_max": 0.008202802801047147,
+   "F_min_nonzero": 1.1102230246251565e-16,
+   "F_max": 1.1102230246251565e-16,
+   "F_ponowione": 0,
+   "F_szara_strefa": 0,
+   "dG3_szara_strefa": 0,
+   "ccnr_szara_strefa": 0,
+   "fnf_szara_strefa": 0
+  },
+  "Mixed": {
+   "n": 421,
+   "fnf_niezbiezne": 0,
+   "rank_hist": {
+    "9": 421
+   },
+   "ccnr_max": -0.0004370093868949487,
+   "fnf_max": 0.010457604298194756,
+   "absdG3_min": 1.655961268863526e-05,
+   "absdG3_max": 0.007793468798937685,
+   "F_min_nonzero": 0.0,
+   "F_max": 0.0,
+   "F_ponowione": 0,
+   "F_szara_strefa": 0,
+   "dG3_szara_strefa": 0,
+   "ccnr_szara_strefa": 0,
+   "fnf_szara_strefa": 0
+  },
+  "MN_Horo": {
+   "n": 192,
+   "fnf_niezbiezne": 0,
+   "rank_hist": {
+    "9": 192
+   },
+   "ccnr_max": -0.0011882591022146505,
+   "fnf_max": 0.006081577231374702,
+   "absdG3_min": 5.3723726290283436e-06,
+   "absdG3_max": 0.007688644108357373,
+   "F_min_nonzero": 0.0,
+   "F_max": 0.0,
+   "F_ponowione": 0,
+   "F_szara_strefa": 0,
+   "dG3_szara_strefa": 0,
+   "ccnr_szara_strefa": 0,
+   "fnf_szara_strefa": 0
+  },
+  "Chess": {
+   "n": 2000,
+   "fnf_niezbiezne": 0,
+   "rank_hist": {
+    "4": 2000
+   },
+   "ccnr_max": 0.04928065293271566,
+   "fnf_max": 0.1666666666666674,
+   "absdG3_min": 0.0,
+   "absdG3_max": 0.0,
+   "F_min_nonzero": 5.641029059644254e-06,
+   "F_max": 0.032149115351856716,
+   "F_ponowione": 0,
+   "F_szara_strefa": 0,
+   "dG3_szara_strefa": 0,
+   "ccnr_szara_strefa": 0,
+   "fnf_szara_strefa": 0
+  },
+  "MN_Chess": {
+   "n": 715,
+   "fnf_niezbiezne": 0,
+   "rank_hist": {
+    "9": 715
+   },
+   "ccnr_max": 0.028324822452736154,
+   "fnf_max": 0.15452203397097186,
+   "absdG3_min": 0.0,
+   "absdG3_max": 0.0,
+   "F_min_nonzero": 0.0,
+   "F_max": 0.0,
+   "F_ponowione": 0,
+   "F_szara_strefa": 0,
+   "dG3_szara_strefa": 0,
+   "ccnr_szara_strefa": 0,
+   "fnf_szara_strefa": 0
+  },
+  "Tiles": {
+   "n": 100,
+   "fnf_niezbiezne": 0,
+   "rank_hist": {
+    "4": 1,
+    "9": 99
+   },
+   "ccnr_max": 0.08741246483752096,
+   "fnf_max": 0.1595752466749647,
+   "absdG3_min": 0.0,
+   "absdG3_max": 0.0,
+   "F_min_nonzero": 0.02841621333572908,
+   "F_max": 0.02841621333572908,
+   "F_ponowione": 0,
+   "F_szara_strefa": 0,
+   "dG3_szara_strefa": 0,
+   "ccnr_szara_strefa": 0,
+   "fnf_szara_strefa": 0
+  },
+  "MN_Tiles": {
+   "n": 200,
+   "fnf_niezbiezne": 0,
+   "rank_hist": {
+    "9": 200
+   },
+   "ccnr_max": 0.08374069697284092,
+   "fnf_max": 0.15472558084169252,
+   "absdG3_min": 0.0,
+   "absdG3_max": 0.0,
+   "F_min_nonzero": 0.0,
+   "F_max": 0.0,
+   "F_ponowione": 0,
+   "F_szara_strefa": 0,
+   "dG3_szara_strefa": 0,
+   "ccnr_szara_strefa": 0,
+   "fnf_szara_strefa": 0
+  },
+  "Pyramid": {
+   "n": 100,
+   "fnf_niezbiezne": 0,
+   "rank_hist": {
+    "4": 1,
+    "9": 99
+   },
+   "ccnr_max": 0.09753655726781485,
+   "fnf_max": 0.16666666666666607,
+   "absdG3_min": 0.0,
+   "absdG3_max": 6.938893903907228e-18,
+   "F_min_nonzero": 0.03791181408477684,
+   "F_max": 0.03791181408477684,
+   "F_ponowione": 0,
+   "F_szara_strefa": 0,
+   "dG3_szara_strefa": 0,
+   "ccnr_szara_strefa": 0,
+   "fnf_szara_strefa": 0
+  },
+  "MN_Pyramid": {
+   "n": 200,
+   "fnf_niezbiezne": 0,
+   "rank_hist": {
+    "9": 200
+   },
+   "ccnr_max": 0.0937511904004662,
+   "fnf_max": 0.16187412567284287,
+   "absdG3_min": 0.0,
+   "absdG3_max": 1.3877787807814457e-17,
+   "F_min_nonzero": 0.0,
+   "F_max": 0.0,
+   "F_ponowione": 0,
+   "F_szara_strefa": 0,
+   "dG3_szara_strefa": 0,
+   "ccnr_szara_strefa": 0,
+   "fnf_szara_strefa": 0
+  }
+ }
+}

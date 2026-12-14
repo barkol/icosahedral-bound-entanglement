@@ -1,0 +1,550 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathrsfs,bm,booktabs,multirow,graphicx,xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xr}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\externaldocument[AR-]{additional_results}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+\renewcommand{\thesection}{E\arabic{section}}
+\renewcommand{\theequation}{E\arabic{equation}}
+\renewcommand{\thefigure}{E\arabic{figure}}
+\renewcommand{\thetable}{E\arabic{table}}
+\graphicspath{{figures/}}
+\sloppy\setlength\tabcolsep{3pt}
+\renewcommand{\texttt}[1]{{\ttfamily\hyphenchar\font=`\-\relax #1}}
+\setcounter{tocdepth}{2}
+\title{Extended derivations\\[2pt]\large for the article ``Icosahedral symmetry and separability of a bound entangled two-qutrit family certified on a superconducting processor''}
+\author{Karol Bartkiewicz, Patrycja Tulewicz and Franco Nori}
+\date{}
+\begin{document}
+\maketitle
+\noindent This document gives the proofs of the spectral identities, the properties of the product-vector gap and the range-overlap protocol, the quantitative entanglement bounds from the gap with their tightness and tests, and the numerical verification of these results. Numbers ``of the article'' refer to sections, equations and figures of the article. The article is shorter than this material: the spectral identities, the classifier study, the range-overlap protocol and the two-copy experiment are not part of it, and we state them here in full. Sections, equations, figures and tables of this document carry the prefix E, and those of the companion document (additional results) the prefix A.
+\tableofcontents
+\section{Proofs of the spectral identities}
+\label{app:spectral}
+In this section, we state and prove the spectral identities of the realignment matrix $R(\rho)$, with elements $R_{(i,k),(j,l)} = \langle i,j|\rho|k,l\rangle$: lemma~\ref{thm:universal_sv} gives the universal singular-value identity, proposition~\ref{prop:sep_R_minus} with corollary~\ref{cor:ent_witness} gives the witness under the real-product promise, and corollary~\ref{thm:chess_degeneracy} gives the annihilation of the antisymmetric sector on chessboard states.
+
+\subsection{Universal singular-value identity and chessboard eigenvalue degeneracy}
+
+Let us consider a hierarchy of spectral identities relating the realignment matrices $R(\rho)$ and $R(\rho^{T_A})$. The first identity holds universally, and the subsequent results apply only to real states and then only to the chessboard family.
+
+\begin{definition}[Realignment and permutation matrices]
+\label{def:realignment}
+For a bipartite $d\times d$ density matrix $\rho$, the \emph{realignment matrix} $R(\rho)$ is the $d^2\times d^2$ matrix with entries $R_{(i,k),(j,l)} = \rho_{(i,j),(k,l)}$. The \emph{row-swap permutation} $P$ is the $d^2\times d^2$ matrix defined by $P_{(i,k),(j,l)} = \delta_{ij}\delta_{kl}\cdot[(i,k)\mapsto(k,i)]$, i.e., $P\,|i,k\rangle = |k,i\rangle$. The \emph{column-swap permutation} $Q$ acts on columns: $Q\,|j,l\rangle = |l,j\rangle$. Both $P$ and $Q$ satisfy $P^2 = Q^2 = I$ and are thus unitary and Hermitian.
+\end{definition}
+
+\begin{lemma}[Universal singular-value identity]
+\label{thm:universal_sv}
+For any bipartite quantum state $\rho$ on $\mathcal{H}_A\otimes\mathcal{H}_B$ with $\dim\mathcal{H}_A = \dim\mathcal{H}_B = d$,
+\begin{equation}
+\mathrm{sv}\bigl(R(\rho^{T_B})\bigr) = \mathrm{sv}\bigl(R(\rho)\bigr),
+\end{equation}
+where $\mathrm{sv}(\cdot)$ denotes the vector of singular values (with multiplicities). Consequently, all singular-value moments $\Sigma_k = \sum_i \sigma_i^k$ are identical: $\Sigma_k(\rho) = \Sigma_k(\rho^{T_B})$ for every $k\geq 1$ and every state $\rho$.
+\end{lemma}
+
+\begin{proof}
+Let us compute the matrix elements of $R(\rho^{T_B})$ directly. Partial transposition on subsystem $B$ acts as $(\rho^{T_B})_{(i,j),(k,l)} = \rho_{(i,l),(k,j)}$, and by applying the realignment map we obtain
+\begin{equation}
+\begin{aligned}
+R(\rho^{T_B})_{(i,k),(j,l)} &= (\rho^{T_B})_{(i,j),(k,l)} = \rho_{(i,l),(k,j)} \\
+&= R(\rho)_{(i,k),(l,j)}.
+\end{aligned}
+\end{equation}
+In the last step we used the definition $R(\rho)_{(i,k),(l,j)} = \rho_{(i,l),(k,j)}$. It follows from the above equation that the column index $(j,l)$ of $R(\rho^{T_B})$ equals the value at column $(l,j)$ of $R(\rho)$, which is the action of the column-swap permutation $Q$, i.e.,
+\begin{equation}
+R(\rho^{T_B}) = R(\rho)\cdot Q.
+\end{equation}
+Since $Q$ is unitary ($Q^2 = I$), the right-multiplication by $Q$ preserves singular values, and we have
+\begin{equation}
+\sigma_i\bigl(R(\rho^{T_B})\bigr) = \sigma_i\bigl(R(\rho)\,Q\bigr) = \sigma_i\bigl(R(\rho)\bigr) \quad \forall\, i.
+\end{equation}
+This identity holds for every $\rho$ regardless of its rank, purity, or entanglement type.
+\end{proof}
+
+\begin{remark} An analogous identity holds for partial transposition on subsystem $A$: $R(\rho^{T_A}) = P\cdot R(\rho)$ (left-multiplication by the row-swap permutation), which likewise preserves singular values. This identity $\Sigma_k = SP_k$ observed empirically in our analysis of the spurious features (section~\ref{AR-sec:spurious} of the additional results) is thus an algebraic tautology, which does not provide any information that could be learned. \end{remark}
+
+As the singular values do not provide any information about partial transposition, let us now consider the eigenvalue moments $G_k = \mathrm{Re}\,\mathrm{Tr}[R(\rho)^k]$, which can differ between $R(\rho)$ and $R(\rho^{T_A})$.
+
+\begin{proposition}[$P$-sector decomposition for real states]
+\label{prop:P_sector}
+Let $\rho$ be a bipartite density matrix with all real entries (i.e., $\rho = \rho^*$ in the computational basis). Then (1) $\rho^{T_A} = \rho^{T_B}$, i.e., the partial transpose is unique, and (2) the realignment matrix $R(\rho)$ commutes with the row-swap permutation, $[R(\rho), P] = 0$. Moreover, (3) $R$ is block-diagonal in the eigenbasis of $P$, which decomposes $\mathbb{R}^{d^2}$ into $P$-symmetric and $P$-antisymmetric subspaces of dimensions $d(d+1)/2$ and $d(d-1)/2$, respectively, i.e.,
+\begin{equation}
+R = R_+ \oplus R_-,
+\end{equation}
+where $R_+$ acts on the symmetric sector $\{|i,k\rangle + |k,i\rangle\}$ and $R_-$ on the antisymmetric sector $\{|i,k\rangle - |k,i\rangle\}$.
+\end{proposition}
+
+\begin{proof}
+(1) For real $\rho$, transposing subsystem $A$ gives $(\rho^{T_A})_{(i,j),(k,l)} = \rho_{(k,j),(i,l)}$. Since $\rho$ is Hermitian and real, $\rho_{(k,j),(i,l)} = \rho_{(i,l),(k,j)}^* = \rho_{(i,l),(k,j)} = (\rho^{T_B})_{(i,j),(k,l)}$.
+
+(2) Using $R(\rho^{T_B}) = R(\rho)\,Q$ from lemma~\ref{thm:universal_sv} and $R(\rho^{T_A}) = P\,R(\rho)$, part (1) gives $R(\rho)\,Q = P\,R(\rho)$. For real $\rho$, the realignment matrix $R$ is also real, so $R\,Q = P\,R$. Since $P = Q$ when acting on real vectors (both swap the two sub-indices), we obtain $R\,P = P\,R$.
+
+(3) Since $P^2 = I$, the eigenvalues of $P$ are $\pm 1$, and $[R, P] = 0$ implies $R$ preserves each eigenspace. Hence $R = R_+ \oplus R_-$ in the $P$-eigenbasis.
+\end{proof}
+
+\begin{corollary}[Even-$k$ eigenvalue identity for real states]
+\label{cor:even_k}
+For any real Hermitian bipartite state $\rho$, the eigenvalue moment difference $\delta G_k = G_k - G_k^{PT}$ vanishes for all even $k$:
+\begin{equation}
+\delta G_{2m} = 0 \quad \text{for all } m \geq 1.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+From lemma~\ref{thm:universal_sv} and proposition~\ref{prop:P_sector}, $R(\rho^{T_A}) = P\,R(\rho)$, so $G_k^{PT} = \mathrm{Tr}[(PR)^k]$. Using the block decomposition $R = R_+ \oplus R_-$ and $P = I_+ \oplus (-I_-)$:
+\begin{equation}
+\mathrm{Tr}[(PR)^k] = \mathrm{Tr}[R_+^k] + (-1)^k\,\mathrm{Tr}[R_-^k].
+\end{equation}
+Moreover, $G_k = \mathrm{Tr}[R^k] = \mathrm{Tr}[R_+^k] + \mathrm{Tr}[R_-^k]$. Therefore:
+\begin{equation}
+\delta G_k = G_k - G_k^{PT} = \bigl(1 - (-1)^k\bigr)\,\mathrm{Tr}[R_-^k].
+\end{equation}
+For even $k$, the prefactor $(1 - 1) = 0$, so $\delta G_{2m} = 0$ regardless of the spectrum of $R_-$.
+\end{proof}
+
+\begin{corollary}[Odd-$k$ eigenvalue moments probe the antisymmetric sector]
+\label{cor:odd_k}
+For real Hermitian $\rho$ and odd $k$:
+\begin{equation}
+\delta G_k = 2\,\mathrm{Tr}[R_-^k].
+\end{equation}
+This quantity vanishes if and only if the $k$-th power-sum of the eigenvalues of $R_-$ is zero.
+\end{corollary}
+
+The role of the antisymmetric sector $R_-$ can be understood from the following results, which show that $\delta G_k$ is an entanglement witness and explain why this quantity vanishes entirely for the chessboard state.
+
+\begin{definition}[Wedge product characterization of $R_-$]
+\label{def:wedge}
+For a real bipartite state $\rho = \sum_m |v_m\rangle\langle v_m|$ on $\mathcal{H}_A\otimes\mathcal{H}_B$ with $\dim\mathcal{H}_A = \dim\mathcal{H}_B = d$, define the $d\times d$ matrix $V_m$ by $(V_m)_{ij} = (v_m)_{di+j}$, so that $v_m = \mathrm{vec}(V_m)$. Then the antisymmetric sector of the realignment matrix satisfies
+\begin{equation}
+(R_-)_{\alpha,(jl)} = \frac{1}{\sqrt{2}}\sum_m\bigl[(V_m)_{ij}(V_m)_{kl} - (V_m)_{kj}(V_m)_{il}\bigr]
+\end{equation}
+for each antisymmetric basis index $\alpha \leftrightarrow (i<k)$. In exterior-algebra notation, $R_- = 0$ if and only if the \emph{collective wedge product} vanishes pairwise:
+\begin{equation}
+\label{eq:wedge_condition}
+\begin{aligned}
+&\sum_m \mathrm{row}_i(V_m) \wedge \mathrm{row}_k(V_m) = 0 \\
+&\quad \text{for all } 0 \leq i < k \leq d-1.
+\end{aligned}
+\end{equation}
+\end{definition}
+
+\begin{proposition}[Real-product separable states have $R_- = 0$]
+\label{prop:sep_R_minus}
+Let $\rho$ on $\mathbb{R}^d\otimes\mathbb{R}^d$ admit a separable decomposition whose product vectors can be chosen real. Then the antisymmetric sector of the realignment matrix vanishes: $R_- = 0$, and consequently $\delta G_k = 0$ for all $k \geq 1$.
+\end{proposition}
+
+Note that this hypothesis is strictly stronger than the reality of $\rho$ together with its separability, and it cannot be dropped. For instance, for $|a\rangle = |b\rangle = (|0\rangle + i|1\rangle)/\sqrt{2}$ in $\mathbb{C}^3$, the state
+$\sigma_\star = \tfrac{1}{2}\bigl(|a,b\rangle\langle a,b| + |a^*,b^*\rangle\langle a^*,b^*|\bigr)$
+is real, positive under partial transposition and separable as an equal mixture of two product states, and it has spectrum $(\tfrac12,\tfrac12,0,\dots,0)$ and $\|R\|_1 = 1$. However, for this state $\|R_-\|_F = 1/2$, $\mathrm{Tr}[R_-^3] = -1/8$ and $\delta G_3 = -1/4$. Our numerical maximization over real separable states gives no value above $|\delta G_3| = 1/4$, the value obtained for $\sigma_\star$, which is about forty times larger than the corresponding Horodecki value given in table~\ref{tab:R_minus_verification}.
+
+\begin{proof}
+By hypothesis $\rho = \sum_m p_m\, |a_m\rangle|b_m\rangle\langle a_m|\langle b_m|$ with $a_m \in \mathbb{R}^d$, $b_m \in \mathbb{R}^d$. Setting $|v_m\rangle = \sqrt{p_m}\,|a_m\rangle\otimes|b_m\rangle$, we have $V_m = \sqrt{p_m}\, a_m\, b_m^T$ (a rank-1 matrix). The rows of $V_m$ are $\mathrm{row}_i(V_m) = \sqrt{p_m}\,(a_m)_i\, b_m^T$. The wedge product of any two rows is:
+\begin{equation}
+\begin{aligned}
+\mathrm{row}_i(V_m) \wedge \mathrm{row}_k(V_m) &= p_m\,(a_m)_i(a_m)_k\;\bigl(b_m^T \wedge b_m^T\bigr) \\
+&= 0,
+\end{aligned}
+\end{equation}
+since $b \wedge b = 0$ for any vector $b$. Each term in the sum~\eqref{eq:wedge_condition} vanishes individually, so $R_- = 0$.
+\end{proof}
+
+\begin{corollary}[Spectral entanglement witness on the real-product class]
+\label{cor:ent_witness}
+Let $\rho$ belong to the class of proposition~\ref{prop:sep_R_minus}, that is, either entangled or
+separable with a decomposition into real product vectors. If $\delta G_k \neq 0$ for some odd $k$,
+then $\rho$ is entangled.
+\end{corollary}
+
+\begin{proof}
+By corollary~\ref{cor:odd_k}, $\delta G_k = 2\,\mathrm{Tr}[R_-^k]$ for odd $k$. If $\rho$ were separable, proposition~\ref{prop:sep_R_minus} would give $R_- = 0$, hence $\delta G_k = 0$. The contrapositive yields the result.
+\end{proof}
+
+Now, let us show that the chessboard state satisfies $R_- = 0$ even though it is entangled, and thus the above entanglement witness vanishes for this state.
+
+\begin{corollary}[Antisymmetric sector annihilation for chessboard states]
+\label{thm:chess_degeneracy}
+For all real-parameter Bruss--Peres chessboard states (rank-4 $d\times d$ PPT entangled states constructed from vectors $|v_1\rangle,\ldots,|v_4\rangle$ with the standard checkerboard support pattern), the antisymmetric sector of the realignment matrix vanishes identically:
+\begin{equation}
+R_- = 0, \qquad \text{hence}\quad \delta G_k = 0 \quad \text{for all } k \geq 1.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Let us verify condition~\eqref{eq:wedge_condition} directly. For a $3\times 3$ chessboard state with parameters $(a,b,c,d,m,n)$, the four spanning vectors yield matrices (with $s = ac/n$, $t = ad/m$):
+\begin{align}
+V_1 &= \begin{pmatrix} m & 0 & s \\ 0 & n & 0 \\ 0 & 0 & 0 \end{pmatrix}, \quad
+V_2 = \begin{pmatrix} 0 & a & 0 \\ b & 0 & c \\ 0 & 0 & 0 \end{pmatrix}, \\
+V_3 &= \begin{pmatrix} n & 0 & 0 \\ 0 & -m & 0 \\ t & 0 & 0 \end{pmatrix}, \quad
+V_4 = \begin{pmatrix} 0 & b & 0 \\ -a & 0 & 0 \\ 0 & d & 0 \end{pmatrix}.
+\end{align}
+The matrices $V_1, V_3$ have the \emph{even-parity} checkerboard pattern, $(V_m)_{ij} = 0$ for odd $i+j$, and $V_2, V_4$ have the complementary \emph{odd-parity} pattern, $(V_m)_{ij} = 0$ for even $i+j$.
+
+In the case of the wedge product $\sum_m \mathrm{row}_i(V_m) \wedge \mathrm{row}_k(V_m)$, only some of the entries can contribute because of this parity structure. Within each parity class, row $i$ of $V_m$ has nonzero entries only at column positions $j$ with $j \equiv i \pmod{2}$ (even parity) or $j \not\equiv i \pmod{2}$ (odd parity). By performing an explicit symbolic computation, we find that all three wedge-product sums $(i,k) \in \{(0,1),(0,2),(1,2)\}$ vanish identically for arbitrary parameters $(a,b,c,d,m,n)$, i.e.,
+\begin{equation}
+\sum_{m=1}^{4} \mathrm{row}_i(V_m) \wedge \mathrm{row}_k(V_m) = 0 \quad \text{for all } i < k.
+\end{equation}
+Thus, by definition~\ref{def:wedge}, $R_- = 0$, which together with corollaries~\ref{cor:even_k} and~\ref{cor:odd_k} gives $\delta G_k = 0$ for all $k$.
+\end{proof}
+
+\noindent Since $\|R_-\|_F = \tfrac12\|\rho - \rho^{T_A}\|_F$, the statement is equivalent to $\rho^{T_A} = \rho$, i.e., it is a direct consequence of the invariance of real chessboard states under partial transposition, and the wedge computation above is one way to verify this invariance. Numerically, $\max|\rho^{T_A} - \rho| = 0$ for the $1{,}104$ chessboard states of the classification grid and for the $42{,}336$ states with parameters in $\{\pm 1, \pm 2, \pm 3\}^6$ and $mn \neq ab$, and it stays below $3 \times 10^{-17}$ for $20{,}000$ random real parameter sets.
+
+\begin{remark}[Contrast with Horodecki states]
+\label{rem:horodecki_contrast}
+The Horodecki family also consists of real matrices, so $\delta G_k = 0$ for even $k$ by corollary~\ref{cor:even_k}. However, the Horodecki construction lacks the checkerboard parity: its spanning vectors mix even- and odd-parity basis states, and $R_- \neq 0$ (numerically $\|R_-\|_F \approx 0.17$ for $a = 0.5$). Thus, the spectral entanglement witness of corollary~\ref{cor:ent_witness} detects Horodecki entanglement through $\delta G_3 \neq 0$.
+\end{remark}
+
+We verify these predictions numerically in section~\ref{sec:si_verification} (table~\ref{tab:R_minus_verification}).
+
+\section{Product-vector gap and range-overlap protocol}
+\label{app:pvgap}
+In this section, we prove the properties of the product-vector gap of section~II\,A of the article, and theorem~\ref{thm:vandermonde} describes the range-overlap protocol, which measures the gap objective at a product probe with controlled-SWAP circuits.
+
+\begin{proof}[Proof of the three properties of the gap]
+(1) If $\sigma = \sum_m p_m\, |\alpha_m\rangle\langle\alpha_m| \otimes |\beta_m\rangle\langle\beta_m|$, then each $|\alpha_m\rangle|\beta_m\rangle$ lies in range($\sigma$), so $\mathcal{F}(\sigma) = 0$.
+(2) If $\mathcal{F} > 0$, no product vector lies in range($\rho$). The range criterion~\cite{Horodecki1997} requires the range of a separable state to be spanned by product vectors $|a_i b_i\rangle$ whose partial conjugates $|a_i b_i^*\rangle$ span the range of $\rho^{T_B}$. Thus, $\rho$ violates this criterion and is entangled. However, the opposite implication does not hold, since a range can contain some product vectors without being spanned by them. Moreover, the ranges of Horodecki states are spanned by product vectors, which gives $\mathcal{F} = 0$, but none of the product vectors in the range has its partial conjugate in the range of $\rho^{T_B}$. Note that the range criterion is violated in both of these cases.
+(3) The definition of $\mathcal{F}$ involves only the range projector $P_{\mathrm{range}}$, hence any two states with the same range give the same gap. In contrast to that, the spectral moments depend only on the eigenvalues of various matrix restructurings and need not determine the range.
+\end{proof}
+
+\subsection{Augmented SWAP protocol}
+\label{subsubsec:augmented_swap}
+
+Here, we show that the product-vector gap $\mathcal{F}$ can be measured within the controlled-SWAP framework without performing full state tomography, with the augmented moments $m_k(a,b) = \mathrm{Tr}[\rho^k\,|a,b\rangle\langle a,b|] = \sum_{i=1}^{r}\lambda_i^k\,p_i(a,b)$ of a product probe $|a,b\rangle$. Here $\lambda_i$ are the nonzero eigenvalues of $\rho$ and $p_i(a,b) = |\langle e_i|a,b\rangle|^2$ are the overlaps of the probe with its eigenvectors $|e_i\rangle$. Each $m_k$ is the ancilla expectation value of a $(k+1)$-copy controlled-permutation circuit in which one register holds $|a,b\rangle$ instead of a copy of $\rho$.
+
+\begin{theorem}[Range-overlap protocol for the product-vector gap]
+\label{thm:vandermonde}
+Let $\rho$ have rank $r$ with distinct nonzero eigenvalues $\lambda_1 > \cdots > \lambda_r > 0$ (for a degenerate spectrum, replace the $\lambda_i$ by the distinct eigenvalues and $p_i$ by the summed overlap with each eigenspace). Then the following statements hold.
+(1) The augmented moments $\{m_k(a,b)\}_{k=1}^{r}$ determine the overlaps $\{p_i(a,b)\}_{i=1}^{r}$ uniquely via inversion of the Vandermonde system
+\begin{equation}
+\underbrace{\begin{pmatrix} \lambda_1 & \cdots & \lambda_r \\ \lambda_1^2 & \cdots & \lambda_r^2 \\ \vdots & & \vdots \\ \lambda_1^r & \cdots & \lambda_r^r \end{pmatrix}}_{V}
+\begin{pmatrix} p_1 \\ p_2 \\ \vdots \\ p_r \end{pmatrix}
+= \begin{pmatrix} m_1 \\ m_2 \\ \vdots \\ m_r \end{pmatrix}.
+\label{eq:vandermonde}
+\end{equation}
+(2) The product-vector gap is given as
+\begin{equation}
+\mathcal{F}(a,b) \;=\; 1 - \sum_{i=1}^{r} p_i(a,b) \;=\; 1 - \mathbf{c}^T \mathbf{m}(a,b),
+\label{eq:pvgap_linear}
+\end{equation}
+where $\mathbf{c} = V^{-T}\mathbf{1}$ are coefficients determined entirely by the eigenvalues of $\rho$.
+(3) $\mathcal{F} = \min_{|a\rangle,|b\rangle} \mathcal{F}(a,b)$, where the minimization is performed over normalized product states.
+\end{theorem}
+
+\begin{proof}
+(1)~The Vandermonde matrix $V_{ki} = \lambda_i^k$ is invertible when the eigenvalues are distinct, since $\det V = \prod_{i<j}(\lambda_i - \lambda_j) \prod_i \lambda_i \neq 0$.
+(2)~$\mathcal{F}(a,b) = \langle a,b|(I - P_{\mathrm{range}})|a,b\rangle = 1 - \sum_i p_i$. By~\eqref{eq:vandermonde}, $\sum_i p_i = \mathbf{1}^T V^{-1} \mathbf{m} = (V^{-T}\mathbf{1})^T \mathbf{m} = \mathbf{c}^T \mathbf{m}$.
+(3)~By definition.
+\end{proof}
+
+\paragraph{Conditioning caveat.}
+In exact arithmetic the protocol remains correct, which we verified numerically for all test cases including $mn/ab = 1.001$. The inversion of the Vandermonde system is ill conditioned when eigenvalues are close, and we can mitigate this by regularized inversion, by overdetermined least-squares fitting with higher moments, or by an adaptive selection of the product-state probes.
+
+\section{Quantitative entanglement bounds from the product-vector gap}
+\label{sec:si_quant}
+This section proves the bounds of equations~(3)--(5) of the article, shows that its bounds are tight for the target
+state $\rho_{\mathrm{ico}}$ and applies them to the data of section~\ref{AR-sec:si_experiment}. The bounds on the trace
+distance, the robustness and the best separable approximation follow from known results on witnessed
+entanglement~\cite{Brandao2005,BrandaoVianna2006,EisertBrandaoAudenaert2007,Sun2024witness}, and we state them for
+completeness. Our results are the closed form of the bound on the relative entropy, the tightness of all bounds for
+$\rho_{\mathrm{ico}}$, which follows from its icosahedral symmetry, and their use with a measured weight outside the
+target range.
+
+\subsection{Bounds and proofs}
+\label{subsec:si_quant_proofs}
+Let $P$ be the projector onto a subspace $\mathcal{R} \subset \mathbb{C}^{d_A} \otimes \mathbb{C}^{d_B}$ of dimension
+$r$, $d = d_A d_B$, $P_K = \mathbb{I} - P$, and $\mathcal{F} = \mathcal{F}(P) > 0$ the gap of $\mathcal{R}$ as in
+section~\ref{AR-subsec:si_gap}. For a state $\rho$ we write $\omega = \mathrm{Tr}(P_K\rho)$. We use the trace distance
+$D(\rho) = \min_{\sigma \in \mathrm{SEP}} \frac{1}{2}\|\rho - \sigma\|_1$, the generalized robustness $R_g$, i.e., the
+smallest $s \geq 0$ for which $(\rho + s\tau)/(1+s)$ is separable for some state $\tau$~\cite{Steiner2003}, the random
+robustness $R_r$, defined in the same way with $\tau = \mathbb{I}/d$~\cite{VidalTarrach1999}, the largest weight
+$\Lambda$ of a separable state in a decomposition $\rho = \Lambda\sigma + (1-\Lambda)\delta$ with $\delta \geq 0$, i.e., the
+best separable approximation~\cite{LewensteinSanpera1998}, the relative entropy of entanglement
+$E_R(\rho) = \min_{\sigma \in \mathrm{SEP}} S(\rho\|\sigma)$~\cite{VedralPlenio1998} with the natural logarithm, and the
+geometric measure $E_G$~\cite{WeiGoldbart2003}, which satisfies
+$E_G(\rho) = 1 - \max_{\sigma \in \mathrm{SEP}} \mathrm{Fid}(\rho,\sigma)$ with
+$\mathrm{Fid}(\rho,\sigma) = (\mathrm{Tr}|\sqrt{\rho}\sqrt{\sigma}|)^2$~\cite{Streltsov2010}.
+
+\begin{lemma}\label{lem:si_sep_weight}
+For every separable state $\sigma$, $\mathrm{Tr}(P_K\sigma) \geq \mathcal{F}$.
+\end{lemma}
+\begin{proof}
+Write $\sigma = \sum_i p_i|a_i,b_i\rangle\langle a_i,b_i|$. By definition~(1) of the article,
+$\langle a_i,b_i|P_K|a_i,b_i\rangle \geq \mathcal{F}$ for every $i$.
+\end{proof}
+
+\begin{theorem}[Bounds from the gap]\label{thm:si_quant}
+Let $\omega < \mathcal{F}$. Then the bounds on $D$, $R_g$, $R_r$ and $\Lambda$ of equation~(3) and the bounds on $E_R$ and $E_G$ of equations~(4) and~(5) of the article hold. For $\omega \geq \mathcal{F}$ the right-hand sides are replaced by $0$, and by $1$ for $\Lambda$.
+\end{theorem}
+
+\begin{proof}
+\textit{Distinguishability measures.} Let
+$\Phi(X) = \mathrm{Tr}(PX)\,|0\rangle\langle 0| + \mathrm{Tr}(P_K X)\,|1\rangle\langle 1|$ be the channel that measures
+$\{P, P_K\}$. For a separable $\sigma$ put $q = \mathrm{Tr}(P_K\sigma)$, so that $q \geq \mathcal{F} > \omega$ by
+lemma~\ref{lem:si_sep_weight}. The trace distance, the relative entropy and the fidelity obey data processing under
+$\Phi$. Hence $\frac{1}{2}\|\rho - \sigma\|_1 \geq q - \omega$,
+$S(\rho\|\sigma) \geq \omega\ln(\omega/q) + (1-\omega)\ln[(1-\omega)/(1-q)]$ and
+$\sqrt{\mathrm{Fid}(\rho,\sigma)} \leq \sqrt{(1-\omega)(1-q)} + \sqrt{\omega q}$. For $q \geq \omega$ the first two
+right-hand sides do not decrease with $q$, since the derivative of the second one is $(q - \omega)/[q(1-q)] \geq 0$,
+and the third one does not increase, since its derivative
+$\frac{1}{2}[\sqrt{\omega/q} - \sqrt{(1-\omega)/(1-q)}]$ is not positive. Setting $q = \mathcal{F}$ and minimizing over
+$\sigma$ gives the trace-distance bound of equation~(3) and the bound on $E_R$ of equation~(4) of the article, and
+$\max_{\sigma \in \mathrm{SEP}}\mathrm{Fid}(\rho,\sigma) \leq \cos^2(\theta_{\mathcal{F}} - \theta_\omega)$ with
+$\sin^2\theta_{\mathcal{F}} = \mathcal{F}$ and $\sin^2\theta_\omega = \omega$, which is the bound on $E_G$ of equation~(5) of the article.
+
+\textit{Robustness.} Let $W = (1 - \mathcal{F})\mathbb{I} - P$, which is the witness of
+equation~(2) of the article. By lemma~\ref{lem:si_sep_weight}, $\mathrm{Tr}(W\sigma) \geq 0$ for every separable
+$\sigma$, and $\mathrm{Tr}(W\rho) = \omega - \mathcal{F} < 0$. If $(\rho + s\tau)/(1+s)$ is separable, then
+$\omega - \mathcal{F} + s\,\mathrm{Tr}(W\tau) \geq 0$. For $R_g$ we use $\mathrm{Tr}(W\tau) \leq \lambda_{\max}(W) = 1 - \mathcal{F}$,
+and for $R_r$ we use $\mathrm{Tr}(W\mathbb{I})/d = 1 - \mathcal{F} - r/d$. This number is positive whenever a state
+with $\omega < \mathcal{F}$ exists. Indeed, it is not negative by lemma~\ref{lem:si_sep_weight}, and if it vanished, the
+states $\mathbb{I}/d + \epsilon(\rho - \mathbb{I}/d)$, which are separable for small
+$\epsilon > 0$~\cite{GurvitsBarnum2002}, would give $\mathrm{Tr}(W\,\cdot) = \epsilon(\omega - \mathcal{F}) < 0$.
+
+\textit{Best separable approximation.} If $\rho = \Lambda\sigma + (1-\Lambda)\delta$ with a separable $\sigma$ and
+$\delta \geq 0$, then $\omega \geq \Lambda\,\mathrm{Tr}(P_K\sigma) \geq \Lambda\mathcal{F}$.
+\end{proof}
+
+\begin{remark}
+The bounds on $D$, $R_g$, $R_r$ and $\Lambda$ of equation~(3) of the article also follow from the general bounds for normalized witnesses,
+namely Eq.~(3) of Ref.~\cite{Sun2024witness}, Eqs.~(73) and~(76) of Ref.~\cite{EisertBrandaoAudenaert2007} and the dual
+form of the best separable approximation, i.e., Eq.~(7) of Ref.~\cite{Brandao2005} with the witness set $W \geq -\mathbb{I}$, applied to $W$ with
+$\lambda_{\max}(W) - \lambda_{\min}(W) = 1$, $\lambda_{\max}(W) = 1 - \mathcal{F}$, $\mathrm{Tr}\,W = d(1-\mathcal{F}) - r$
+and $W \geq -\mathcal{F}\,\mathbb{I}$. For a one-dimensional $\mathcal{R}$, the bound on $E_G$ of equation~(5) of the article is the optimized
+bound of Eq.~(15) of Ref.~\cite{GuhneReimpellWerner2007}. The bound on $E_R$ of equation~(4) of the article is the relative entropy of
+entanglement measured with the single measurement $\{P, P_K\}$~\cite{Piani2009}, and it is stronger than the general
+bound $E_R \geq (2/\ln 2)\,w^2$ in bits, with $w = \mathcal{F} - \omega$, given in Eq.~(4) of Ref.~\cite{Sun2024witness}.
+Every bound depends on the data only through $\omega$. The lower bounds on $D$, $R_g$, $R_r$, $E_R$ and $E_G$ decrease
+and the upper bound on $\Lambda$ increases monotonically with $\omega$, so an upper confidence limit on $\omega$ gives
+lower confidence limits on these five quantities and an upper confidence limit on $\Lambda$ at the same level. All
+bounds become stronger as $\mathcal{F}$ increases (the five lower bounds increase and the upper bound on $\Lambda$
+decreases), so any rigorous lower bound on the gap, e.g., from the symmetric-extension
+relaxation, can be used in place of $\mathcal{F}$. Together with the Lipschitz bound of section~\ref{AR-subsec:si_gap}, this
+also covers a subspace estimated from the data.
+\end{remark}
+
+\subsection{Tightness and the icosahedral symmetry}
+\label{subsec:si_quant_tight}
+\begin{theorem}[Tightness]\label{thm:si_tight}
+Let $\sigma^* = (1-\mathcal{F})P/r + \mathcal{F}P_K/(d-r)$. If $\sigma^*$ is separable, then for every
+$\omega \in [0, \mathcal{F}]$ the state $\rho_\omega = (1-\omega)P/r + \omega P_K/(d-r)$ attains equality in all bounds of
+theorem~\ref{thm:si_quant}.
+\end{theorem}
+\begin{proof}
+The states $\rho_\omega$ and $\sigma^*$ commute and are uniform on $\mathcal{R}$ and on $\mathcal{R}^\perp$. Hence
+$\frac{1}{2}\|\rho_\omega - \sigma^*\|_1 = \mathcal{F} - \omega$, $S(\rho_\omega\|\sigma^*)$ equals the binary relative
+entropy of equation~(4) of the article and $\mathrm{Fid}(\rho_\omega,\sigma^*) = \cos^2(\theta_{\mathcal{F}} - \theta_\omega)$.
+With $s = (\mathcal{F} - \omega)/(1 - \mathcal{F})$ and $\tau = P_K/(d-r)$ we have $(\rho_\omega + s\tau)/(1+s) = \sigma^*$,
+and the same holds for $s = (\mathcal{F} - \omega)/(1 - \mathcal{F} - r/d)$ and $\tau = \mathbb{I}/d$. Finally,
+$\rho_\omega = (\omega/\mathcal{F})\,\sigma^* + (1 - \omega/\mathcal{F})\,P/r$, so $\Lambda(\rho_\omega) \geq \omega/\mathcal{F}$.
+\end{proof}
+
+\begin{proposition}[Symmetry criterion]\label{prop:si_twirl}
+Let $G$ be a compact group with unitary representations $U_g$ on $\mathbb{C}^{d_A}$ and $V_g$ on $\mathbb{C}^{d_B}$
+such that $U_g \otimes V_g$ leaves $\mathcal{R}$ invariant, and $\mathcal{R}$ and $\mathcal{R}^\perp$ carry inequivalent
+irreducible representations. Then $\sigma^*$ is separable. Explicitly,
+$\sigma^* = \int_G dg\,(U_g \otimes V_g)|a,b\rangle\langle a,b|(U_g \otimes V_g)^\dagger$ for every product vector
+$|a,b\rangle$ that attains the gap.
+\end{proposition}
+\begin{proof}
+The average over $G$ maps $|a,b\rangle\langle a,b|$ into the commutant of $\{U_g \otimes V_g\}$, which by Schur's lemma is
+spanned by $P$ and $P_K$. The average preserves the trace and $\mathrm{Tr}(P\,\cdot)$, which equals $1 - \mathcal{F}$ for a
+product vector that attains the gap, and it is a mixture of product states.
+\end{proof}
+
+\begin{corollary}[Icosahedral state]\label{cor:si_ico}
+Let the rotation group $A_5$ of the icosahedron act on $A$ by its defining representation $\mathbf{3}$ and on $B$ by
+the representation $\mathbf{3}'$ obtained by composing with the outer automorphism induced by the permutation $\sigma$
+of the diagonals in section~II\,B of the article. Then $\mathbf{3} \otimes \mathbf{3}' = \mathbf{4} \oplus \mathbf{5}$,
+where $\mathbf{4}$ is the range and $\mathbf{5}$ the kernel of $\rho_{\mathrm{ico}}$. The gap is attained by the product
+vectors $|d_j\rangle|d_{\tau(j)}\rangle$, where $d_j$ are the ten three-fold axes of the icosahedron, and
+\begin{equation}\label{eq:rho15}
+\tfrac{4}{5}\,\rho_{\mathrm{ico}} + \tfrac{1}{5}\,\tfrac{\mathbb{I}}{9}
+= \frac{1}{10}\sum_{j=1}^{10} |d_j\rangle\langle d_j| \otimes |d_{\tau(j)}\rangle\langle d_{\tau(j)}| .
+\end{equation}
+Hence, $\rho_p = (1-p)\rho_{\mathrm{ico}} + p\,\mathbb{I}/9$ is separable if and only
+if $p \geq 1/5$, and for $0 \leq p \leq 1/5$
+\begin{gather}
+D = \frac{1-5p}{9}, \qquad R_g = \frac{1-5p}{8}, \qquad R_r = \frac{1-5p}{4}, \qquad \Lambda = 5p, \nonumber\\
+E_G = \sin^2\Bigl(\arcsin\frac{1}{3} - \arcsin\sqrt{\frac{5p}{9}}\Bigr), \label{eq:si_ico_values}
+\end{gather}
+and $E_R$ is the binary relative entropy of equation~(4) of the article with $\omega = 5p/9$ and $\mathcal{F} = 1/9$. In
+particular, $D(\rho_{\mathrm{ico}}) = 1/9$, $R_g = 1/8$, $R_r = 1/4$, $E_R = \ln(9/8)$ and $E_G = 1/9$, and
+$\rho_{\mathrm{ico}}$ is an equal mixture of the ten pure states $P|d_j,d_{\tau(j)}\rangle/\sqrt{8/9}$, each with
+$E_G = 1/9$.
+\end{corollary}
+\begin{proof}
+$\rho_p = \rho_\omega$ with $\omega = 5p/9$ and $\sigma^* = \rho_{1/5}$. Proposition~\ref{prop:si_twirl} and
+theorem~\ref{thm:si_tight} give the values. For $p < 1/5$ the state is detected by $W$, and for $p \geq 1/5$ it is a
+mixture of $\rho_{1/5}$ and $\mathbb{I}/9$, which is separable. The last statement follows from
+$P\rho_{1/5}P = \frac{8}{9}\cdot\frac{P}{4}$ and $\langle d_j,d_{\tau(j)}|P|d_j,d_{\tau(j)}\rangle = 8/9$.
+\end{proof}
+
+\textit{Explicit form and checks.} We take $v_i \propto (0, 1, \varphi)$, $(0, -1, \varphi)$, $(1, \varphi, 0)$,
+$(-1, \varphi, 0)$, $(\varphi, 0, 1)$ and $(\varphi, 0, -1)$, with $\varphi = (1+\sqrt{5})/2$, and
+$\sigma = (1, 2, 5, 6, 4, 3)$ in section~II\,B of the article. The three-fold axes are
+$d_1, \ldots, d_{10} \propto (1,1,1)$, $(1,1,-1)$, $(1,-1,1)$, $(-1,1,1)$, $(0,\varphi,\varphi^{-1})$,
+$(0,\varphi,-\varphi^{-1})$, $(\varphi^{-1},0,\varphi)$, $(-\varphi^{-1},0,\varphi)$, $(\varphi,\varphi^{-1},0)$ and
+$(\varphi,-\varphi^{-1},0)$, and $\tau = (2, 4, 1, 3, 6, 5, 9, 10, 8, 7)$. We generated the 60 elements of the
+group numerically. They leave $P_K$ invariant to $1.1 \times 10^{-15}$, their commutant on $\mathbb{C}^3 \otimes \mathbb{C}^3$ has
+dimension 2, the orbit of $|d_1\rangle|d_{\tau(1)}\rangle$ consists of 10 product vectors and its average equals
+$\rho_{1/5}$ to $1.7 \times 10^{-16}$. In exact arithmetic over $\mathbb{Q}(\sqrt{5})$, equation~(\ref{eq:rho15}) holds and all ten
+product vectors give $\langle d_j,d_{\tau(j)}|P_K|d_j,d_{\tau(j)}\rangle = 1/9$. Thus, $\mathcal{F}(\rho_{\mathrm{ico}}) = 1/9$
+follows from the identity of section~\ref{AR-subsec:si_gap} (lower bound) and from these vectors (upper bound) without any
+numerical minimization. Since $\rho_{\mathrm{ico}}$ is a chessboard state up to local unitaries, the same values hold
+for the corresponding chessboard state. We did not find exact values of these measures for other bound entangled states
+from unextendible product bases or chessboards in the literature.
+
+\subsection{Application to the ibm\_aachen data}
+\label{subsec:si_quant_hw}
+\textit{Logical structure.} The subspace $\mathcal{R}$ is the range of the planned target state, fixed before
+the data were taken, and $\mathcal{F}(P) = 1/9$ is computed for it as shown above. The independent lower bound
+$0.1111111103$ from the level-2 relaxation of section~\ref{AR-subsec:si_gap} would change the numbers below by less than
+$10^{-8}$. Nothing
+is assumed about the prepared state, which has full rank. The data enter only through $\omega = \mathrm{Tr}(P_K\bar\rho_c)$,
+estimated by the planned linear inversion with product readout mitigation, or through the unnormalized value of
+the four-qubit witness $\Pi W \Pi$. The statistical assumptions are those of section~\ref{AR-subsec:si_gap}, i.e.,
+independent shots and exact readout assignment matrices for the Hoeffding bound, and fixed or resampled tiles for the
+two bootstraps. The estimate $\hat{\mathcal{F}} = 0.129 \pm 0.021$ of section~\ref{AR-sec:si_gap_hardware} is not an input.
+It is the value of the gap objective at one probe under the promise of a flat spectrum, so it estimates an upper bound on
+the gap of the target range, and the prepared state itself has $\mathcal{F} = 0$. Replacing $\mathcal{F}$ by
+$\hat{\mathcal{F}}$ would therefore inflate every bound. Even formally, $\hat{\mathcal{F}} - 5\sigma = 0.022$ is smaller
+than $\omega$. The role of $\hat{\mathcal{F}}$ is a consistency check of the prepared range, and it agrees with $1/9$ within
+$0.8\sigma$.
+
+\textit{Results.} Figure~\ref{AR-fig:si_gap}c shows the bounds for the projected mixture as a function of $p$. At the
+planned value $p = 0.14$, the Hoeffding upper limit on $\omega$ is $0.1013$, which gives $D \geq 0.0098$ at $5\sigma$
+($D \geq 0.0047$ under the two-stage bootstrap), and the point estimates of the other two measures are $E_G \geq 0.00053$ and
+$E_R \geq 0.00104$ (Hoeffding: $0.00025$ and $0.00050$). For the four-qubit mixture without postselection, the witness
+$\Pi W \Pi$ has the spectrum $[-\mathcal{F}, 1-\mathcal{F}] \cup \{0\}$, so the same argument gives $D \geq 0.0139$ as a
+point estimate and the same Hoeffding limits $D \geq 0.0098$ and $R_g \geq 0.011$, as well as $R_r \geq 0.039$ in dimension
+16 and the entangled weight $1 - \Lambda \geq 0.088$. The planned Bernstein bound of
+section~\ref{AR-subsec:si_bound}, $\omega \leq 0.1060$, gives $D \geq 0.0051$, $R_g \geq 0.0057$ and $R_r \geq 0.0115$. Since all
+bounds are tight on the family $\rho_p$, the measured state is at least as far from the separable set as the ideal
+mixture with $p = 9\omega/5 = 0.175$. The ideal state at $p = 0.14$ has $D = 0.0333$, so the noise of the device removes
+about 58\% of the distance. For comparison, we computed the distance of the maximum-likelihood estimate at $p = 0.14$
+directly. Its imaginary parts are below $0.005$, and for its real part the level-2 relaxation gives the lower bound
+$D \geq 0.01400$, while an explicit separable decomposition gives $D \leq 0.01405$. The point estimate $\mathcal{F} - \omega = 0.0141$ agrees with the distance of the real part of the
+maximum-likelihood estimate from the separable set, which lies between $0.01400$ and $0.01405$. The bound from its weight,
+$\omega = 0.0975$, gives $0.01357$, i.e., $97\%$ of the distance. For the generalized robustness these numbers are
+$0.0152$ and $[0.0168, 0.0171]$. The random robustness is bounded less tightly, because the noise of the device is not
+white.
+
+
+\subsection{Numerical and adversarial tests}
+\label{subsec:si_quant_tests}
+We tested theorem~\ref{thm:si_quant} on nine subspaces of $\mathbb{C}^3 \otimes \mathbb{C}^3$, namely the ranges of $\rho_{\mathrm{ico}}$, of the Tiles and Pyramid states, of two chessboard states, and of four random subspaces of dimensions 2, 3 and 4. For every subspace, the lower bound on $\mathcal{F}$ from the level-2 relaxation and the upper bound from 400 random complex starts agree within $2 \times 10^{-8}$. For every state we compare our bound (with $\mathcal{F}$ lowered by $10^{-6}$), the lower bound from the level-2 PPT symmetric-extension relaxation and an upper bound from an explicit separable state, which we construct by column generation over product vectors and evaluate without solver tolerances (for $R_r$ we certify its separability with the Gurvits--Barnum ball~\cite{GurvitsBarnum2002}). A violation would be a bound above the explicit upper bound. The test set contains 25 named states, 108 random states (12 per subspace) and 27 states near the boundary, built as $\rho_\omega + \epsilon X$ with a traceless $X$ that keeps $\omega$ fixed, for the ranges of $\rho_{\mathrm{ico}}$ (16 states), Tiles (6) and Pyramid (5), one further Pyramid state did not finish within the time limit and is not counted. We found no violation and no inconsistency with the level-2 relaxation. For the mixtures of $\rho_{\mathrm{ico}}$ with $p \leq 0.175$, the explicit upper bounds exceed our bounds by at most $2 \times 10^{-5}$ for $D$, $R_g$, $E_G$ and $E_R$ and by at most $2 \times 10^{-4}$ for $R_r$ and $\Lambda$. At $p = 0.2$ column generation stops $2.5 \times 10^{-4}$ above the bound on $D$, and the exact decomposition~(\ref{eq:rho15}) closes this gap. Near the boundary the explicit states approach our bounds without crossing them (to within $1.3 \times 10^{-6}$ for $D$ and $3.8 \times 10^{-6}$ for $R_g$, the other measures are listed in the repository file \texttt{data/figure\_tables/figS\_tests\_table.csv}).
+
+For Tiles and Pyramid the bounds are valid but not tight (figure~\ref{fig:si_tests}). Their symmetry groups are
+too small, and $\sigma^*$ is entangled, with $D(\sigma^*) \geq 0.0288$ for Tiles and $\geq 0.0251$ for Pyramid. For the pure
+states, the trace distance from the separable set lies in $[0.0507, 0.0509]$ for Tiles and in
+$[0.0540, 0.0543]$ for Pyramid, and our bound gives $56\%$ and $70\%$ of it. For the chessboard and
+random subspaces the gap is small, between $0.0012$ and $0.015$ except for one random subspace of dimension 2, and the
+bounds are correct but weak for generic states, which are strongly entangled in directions that the single witness $W$
+does not see. On the integer chessboard grid the gap can be as small as $4.8 \times 10^{-6}$, and then the bounds have no
+practical value.
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\textwidth]{figS_tests.pdf}
+\caption{\textbf{Tests of the bounds of theorem~\ref{thm:si_quant}} for the trace distance $D$ (\textbf{a}) and the generalized robustness $R_g$ (\textbf{b}): our bound (with $\mathcal{F}$ lowered by $10^{-6}$), the lower bound from the level-2 symmetric-extension relaxation (DPS-2) and the upper bound from an explicit separable state. The mixtures are $(1-p)\rho + p\,\mathbb{I}/9$. The bounds are tight for $\rho_{\mathrm{ico}}$ and valid but not tight for Tiles and Pyramid. Full numerical values, including $\mathcal{F}$ of every state: repository file \texttt{data/figure\_tables/figS\_tests\_table.csv}.}
+\label{fig:si_tests}
+\end{figure}
+
+\section{Numerical verification of the appendices}
+\label{sec:si_verification}
+
+This section collects the numerical checks of the results proved in sections~\ref{app:spectral} and~\ref{app:pvgap}.
+
+\subsection{Spectral identities}
+\label{subsec:si_ver_spectral}
+
+The predictions of section~\ref{app:spectral} are verified numerically in table~\ref{tab:R_minus_verification}.
+\begin{table}[htbp]
+\centering
+\caption{Numerical verification of the antisymmetric-sector norm $\|R_-\|_F$ and the eigenvalue-moment gaps $|\delta G_k|$ ($k=2,3,4$) for representative real and complex separable states, a Horodecki state ($a=0.5$), and a rank-4 chessboard state. Real separable and chessboard states give $R_-=0$.}
+\label{tab:R_minus_verification}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+State & $\|R_-\|_F$ & $|\delta G_2|$ & $|\delta G_3|$ & $|\delta G_4|$ \\
+\midrule
+Random separable (real) & $< 10^{-15}$ & $0$ & $0$ & $0$ \\
+Random separable (complex) & $\sim 0.04$ & $9.3 \times 10^{-3}$ & $2.3 \times 10^{-3}$ & $1.1 \times 10^{-3}$ \\
+Horodecki $a = 0.5$ (real) & $0.173$ & $< 10^{-15}$ & $6.0 \times 10^{-3}$ & $< 10^{-15}$ \\
+\textbf{Chessboard (real, BE)} & $\mathbf{< 10^{-15}}$ & $\mathbf{0}$ & $\mathbf{0}$ & $\mathbf{0}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+The results for real separable and chessboard states give $R_- = 0$ (proposition~\ref{prop:sep_R_minus} and corollary~\ref{thm:chess_degeneracy}), while the results for complex separable states show that the $P$-sector decomposition requires real entries ($[R,P] \neq 0$ for complex states). For the Horodecki state we find $R_- \neq 0$, in agreement with the spectral witness of corollary~\ref{cor:ent_witness}. For the chessboard state all spectral comparisons between $R(\rho)$ and $R(\rho^{T_A})$ give exactly zero, both for the singular-value moments (lemma~\ref{thm:universal_sv}) and for the eigenvalue moments (theorem~\ref{thm:chess_degeneracy}). For chessboard states with $\|R\|_1 \leq 1$ the remaining information is contained in the range of $\rho$, which is analyzed with the product-vector gap in appendix~\ref{app:pvgap}.
+
+\paragraph{Partial-transpose spectrum.} The chessboard state with $(a,b,c,d,m,n) = (1,1,2,1,1,3)$ lies exactly on the PPT boundary, as all eigenvalues of $\rho^{T_A}$ are $\geq 0$ with the minimum eigenvalue $\lambda_{\min}(\rho^{T_A}) \approx 10^{-16}$ (numerically zero). The trace norm of its realignment matrix is $\|R(\rho)\|_1 = 0.949 < 1$, thus the CCNR criterion fails as well. This chessboard state is PPT and rank-deficient, has $R_- = 0$ and is not detected by the CCNR criterion. However, it can be detected by CCNR in the filter normal form~\cite{Gittsovich2008}.
+
+\subsection{Product-vector gap}
+\label{subsec:si_ver_pvgap}
+
+We show the results of the numerical verification of this theorem for several families of states in table~\ref{tab:product_vector_gap}.
+\begin{table}[htbp]
+\centering
+\caption{Numerical verification of the product-vector gap $\mathcal{F}$ for several families of states, where we list the value of $\mathcal{F}$, the rank of the density matrix and the detection channel. A positive $\mathcal{F}$ (i.e., a violation of the range criterion) is found only for the unextendible-product-basis states (Tiles and Pyramid) and for the chessboard entangled states. The detection channels are denoted as follows: (B) partial-transpose spectrum, (C) realignment singular values including CCNR, (D) realignment eigenvalues, (E) comparison of $R(\rho)$ with $R(\rho^{T_A})$, (F) product-vector gap.}
+\label{tab:product_vector_gap}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{State family} & $\mathcal{F}$ & \textbf{Rank} & \textbf{Detection channel} \\
+\midrule
+Random separable ($n=200$) & $0$ (all) & 6--9 & --- \\
+Separable rank-4 ($n=100$) & $0$ (all) & 4 & --- \\
+Horodecki ($a \in [0.1, 0.9]$) & $0$ & 7 & B, C, D, E (spectral) \\
+Tiles UPB (pure) & $0.028$ & 4 & C (CCNR), F (gap) \\
+Tiles + noise ($\epsilon > 0$) & $0$ & 9 & C (CCNR) \\
+Pyramid UPB (pure) & $0.038$ & 4 & C (CCNR), F (gap) \\
+Pyramid + noise ($\epsilon > 0$) & $0$ & 9 & C (CCNR) \\
+Chessboard (integer grid, $n=2032$) & $\geq 4.8 \times 10^{-6}$ & 4 & F (C for $23\%$) \\
+Chessboard (near-boundary, $n=500$) & $3 \times 10^{-13}$--$1.1 \times 10^{-2}$ & 4 & F (C for $2\%$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+\begingroup\small
+\begin{thebibliography}{99}
+\bibitem{Horodecki1997} Horodecki P 1997 Separability criterion and inseparable mixed states with positive partial transposition \textit{Phys. Lett. A} \textbf{232} 333--339
+
+\bibitem{Brandao2005} Brand\~ao F G S L 2005 Quantifying entanglement with witness operators \textit{Phys. Rev. A} \textbf{72} 022310
+
+\bibitem{BrandaoVianna2006} Brand\~ao F G S L and Vianna R O 2006 Witnessed entanglement \textit{Int. J. Quantum Inf.} \textbf{4} 331--340
+
+\bibitem{EisertBrandaoAudenaert2007} Eisert J, Brand\~ao F G S L and Audenaert K M R 2007 Quantitative entanglement witnesses \textit{New J. Phys.} \textbf{9} 46
+
+\bibitem{Sun2024witness} Sun L-L, Zhou X, Tavakoli A, Xu Z-P and Yu S 2024 Bounding the amount of entanglement from witness operators \textit{Phys. Rev. Lett.} \textbf{132} 110204
+
+\bibitem{Steiner2003} Steiner M 2003 Generalized robustness of entanglement \textit{Phys. Rev. A} \textbf{67} 054305
+
+\bibitem{VidalTarrach1999} Vidal G and Tarrach R 1999 Robustness of entanglement \textit{Phys. Rev. A} \textbf{59} 141--155
+
+\bibitem{LewensteinSanpera1998} Lewenstein M and Sanpera A 1998 Separability and entanglement of composite quantum systems \textit{Phys. Rev. Lett.} \textbf{80} 2261--2264
+
+\bibitem{VedralPlenio1998} Vedral V and Plenio M B 1998 Entanglement measures and purification procedures \textit{Phys. Rev. A} \textbf{57} 1619--1633
+
+\bibitem{WeiGoldbart2003} Wei T-C and Goldbart P M 2003 Geometric measure of entanglement and applications to bipartite and multipartite quantum states \textit{Phys. Rev. A} \textbf{68} 042307
+
+\bibitem{Streltsov2010} Streltsov A, Kampermann H and Bru\ss{} D 2010 Linking a distance measure of entanglement to its convex roof \textit{New J. Phys.} \textbf{12} 123004
+
+\bibitem{GurvitsBarnum2002} Gurvits L and Barnum H 2002 Largest separable balls around the maximally mixed bipartite quantum state \textit{Phys. Rev. A} \textbf{66} 062311
+
+\bibitem{GuhneReimpellWerner2007} G\"uhne O, Reimpell M and Werner R F 2007 Estimating entanglement measures in experiments \textit{Phys. Rev. Lett.} \textbf{98} 110502
+
+\bibitem{Piani2009} Piani M 2009 Relative entropy of entanglement and restricted measurements \textit{Phys. Rev. Lett.} \textbf{103} 160504
+
+\bibitem{Gittsovich2008} Gittsovich O, G\"uhne O, Hyllus P and Eisert J 2008 Unifying several separability conditions using the covariance matrix criterion \textit{Phys. Rev. A} \textbf{78} 052319
+\end{thebibliography}\endgroup
+\end{document}

@@ -1,0 +1,37 @@
+{
+ "max_diff_M": 1.1102230246251565e-15,
+ "M16_poza_kodem": 0.0,
+ "S1": 1.1666666666666654,
+ "produkty_n": 200000,
+ "max_TrM_produkt": 0.967671365196632,
+ "min_kernel_produkt": 0.1326635343133573,
+ "max_diff_afiniczna_produkty": 2.4980018054066022e-15,
+ "F_num": 0.11111111111111197,
+ "TrM_minimalizator": 0.9999999999999992,
+ "ustawienia_ccnr": [
+  "XXXX",
+  "XXYY",
+  "XZZX",
+  "YYXX",
+  "YYYY",
+  "ZXXZ",
+  "ZZZZ"
+ ],
+ "ustawienia_luki": [
+  "XXXX",
+  "XXYY",
+  "XZZX",
+  "YYXX",
+  "YYYY",
+  "ZXXZ",
+  "ZZZZ"
+ ],
+ "te_same_ustawienia": true,
+ "omega_0.14": 0.09705590339432722,
+ "W_main": 1.021082811575177,
+ "W_z_omega": 1.021082811575176,
+ "diff_W_dane": 1.1102230246251565e-15,
+ "F_cert_dps2": 0.11111111026316711,
+ "Bernstein_TrM_dolna": 1.0077258539747167,
+ "omega_bar_gorna_Bernstein": 0.10596054179463336
+}

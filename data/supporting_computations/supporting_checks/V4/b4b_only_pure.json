@@ -1,0 +1,142 @@
+{
+ "C_Pyramid_42": {
+  "T0": 0.988487924682767,
+  "T1": 0.956487924682767,
+  "rodziny": {
+   "Pyramid": [
+    76,
+    100,
+    100
+   ]
+  },
+  "n_usunietych_przeciekow": 0,
+  "test_rec0": 0.6560891938250428,
+  "test_fp0": 0
+ },
+ "C_Pyramid_0": {
+  "T0": 0.992,
+  "T1": 0.962,
+  "rodziny": {
+   "Pyramid": [
+    59,
+    100,
+    100
+   ]
+  },
+  "n_usunietych_przeciekow": 0,
+  "test_rec0": 0.6283261802575107,
+  "test_fp0": 0
+ },
+ "C_Pyramid_1": {
+  "T0": 0.996,
+  "T1": 0.924,
+  "rodziny": {
+   "Pyramid": [
+    57,
+    100,
+    100
+   ]
+  },
+  "n_usunietych_przeciekow": 0,
+  "test_rec0": 0.5583190394511149,
+  "test_fp0": 0
+ },
+ "C_Pyramid_2": {
+  "T0": 1.0,
+  "T1": 0.974,
+  "rodziny": {
+   "Pyramid": [
+    10,
+    100,
+    100
+   ]
+  },
+  "n_usunietych_przeciekow": 0,
+  "test_rec0": 0.5141630901287554,
+  "test_fp0": 0
+ },
+ "C_Pyramid_7": {
+  "T0": 0.996,
+  "T1": 0.95,
+  "rodziny": {
+   "Pyramid": [
+    83,
+    100,
+    100
+   ]
+  },
+  "n_usunietych_przeciekow": 0,
+  "test_rec0": 0.5891938250428816,
+  "test_fp0": 0
+ },
+ "C_Tiles_42": {
+  "T0": 0.996,
+  "T1": 0.93,
+  "rodziny": {
+   "Tiles": [
+    0,
+    77,
+    100
+   ]
+  },
+  "n_usunietych_przeciekow": 0,
+  "test_rec0": 0.6042918454935622,
+  "test_fp0": 0
+ },
+ "C_Tiles_0": {
+  "T0": 0.984,
+  "T1": 0.936,
+  "rodziny": {
+   "Tiles": [
+    0,
+    20,
+    100
+   ]
+  },
+  "n_usunietych_przeciekow": 0,
+  "test_rec0": 0.696137339055794,
+  "test_fp0": 2
+ },
+ "C_Tiles_1": {
+  "T0": 0.996,
+  "T1": 0.954,
+  "rodziny": {
+   "Tiles": [
+    0,
+    4,
+    100
+   ]
+  },
+  "n_usunietych_przeciekow": 0,
+  "test_rec0": 0.5562231759656653,
+  "test_fp0": 0
+ },
+ "C_Tiles_2": {
+  "T0": 0.994,
+  "T1": 0.962,
+  "rodziny": {
+   "Tiles": [
+    0,
+    20,
+    100
+   ]
+  },
+  "n_usunietych_przeciekow": 0,
+  "test_rec0": 0.5931330472103005,
+  "test_fp0": 0
+ },
+ "C_Tiles_7": {
+  "T0": 0.99,
+  "T1": 0.948,
+  "rodziny": {
+   "Tiles": [
+    0,
+    26,
+    100
+   ]
+  },
+  "n_usunietych_przeciekow": 0,
+  "test_rec0": 0.6552315608919382,
+  "test_fp0": 1
+ }
+}

@@ -1,0 +1,6 @@
+This repository is dual-licensed:
+
+  * Source code (all *.py and *.sh files, in particular under code/ and figures/): MIT License,
+    see LICENSE-CODE-MIT.txt
+  * Data, results, figures and documents (everything else, in particular data/, figures/*/data/ and docs/):
+    CC BY 4.0, see LICENSE-DATA-CC-BY-4.0.txt

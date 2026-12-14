@@ -1,0 +1,15 @@
+{
+ "taken_utc": "2026-10-03T06:51:48.806589+00:00",
+ "backend": "ibm_aachen",
+ "read_instance": "ibm-account",
+ "last_update_date": "2026-10-03 07:59:41+02:00",
+ "usage": {
+  "plan_id": "5304b575-3cff-4455-90dc-ae4367762093",
+  "usage_consumed_seconds": 41,
+  "usage_consumed_ru": 0.6773,
+  "usage_limit_seconds": 156,
+  "usage_limit_ru": 2.6,
+  "usage_limit_reached": false,
+  "usage_remaining_seconds": 115
+ }
+}

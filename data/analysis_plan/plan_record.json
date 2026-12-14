@@ -1,0 +1,19 @@
+{
+ "plan_hash": "1616c9512b91b60170a0643e509151620e18038c2248684ad7407ded5387ba1f",
+ "N": 23,
+ "p": 0.14,
+ "wybor": "budzet 200 s (293 us + 45 ms): max_(N,p) min_scen min(lam_dolna_emp/tau_S, (Wu_dolna_emp-1)/tau_W), scen = aer, pesym, koher, koher_kaf, 4 realizacje; remis -> wieksze N",
+ "stan": "ikosaedr 3x3 (rho = Pi_zakres/4), zespol 4 czlonow o rownych wagach",
+ "definicja_rho_bar": "(definicja):\n  rho_bar = (1 - p) * (1/4) sum_i [ srednia po slotach czlonu i z rho_{i, t(slot)} ] + p * (1/9) sum_c rho_{c, t(slot c)},\nczyli mieszanina klasyczna stanow faktycznie przygotowanych na faktycznych kafelkach z wagami ustalonymi przed pomiarem\n(losowanie: slot czlonu i z prawd. (1-p)/4/n_i, slot stanu kodu c z prawd. p/9). Kazde ustawienie widzi dokladnie te sama\nmieszanine (kazdy slot ma pelna sekwencje), wiec estymator liniowy jest nieobciazony dla rho_bar. Po lokalnym filtrze\nPi_A x Pi_B (kod {00,01,10} na kazdej stronie) -> rho_c (heraldowany, 3x3). Filtr lokalny nie tworzy splatania.",
+ "statystyki": {
+  "CCNR": "W = Tr[M rho^]/Tr[Pi rho^], M z SVD realignmentu stanu idealnego (W_sep <= 1)",
+  "PPT": "lambda_min((Pi rho^ Pi / Tr)^Gamma_A)"
+ },
+ "estymator": "liniowy (inwersja Pauliego, mitygacja odczytu iloczynowa per kafelek z obwodow kal tego zadania)",
+ "niepewnosc": "bootstrap po strzalach B = 1000 (podstawowy); dwustopniowy (kafelki + strzaly) i MLE raportowane",
+ "regula_decyzji": "BE wykazane <=> (W - 1)/sd_boot(W) >= 5 ORAZ lambda_min/sd_boot(lambda) >= 5 (jednostronnie)",
+ "zachowawczo": "certyfikat scisly (scisle.py, wariant 'emp'): Bernstein macierzowy (Tropp) dla (Pi rho^ Pi)^Gamma, blok S = jadro idealnego rho^Gamma (5 wym.) + reszta, wariancja z danych (Weissman L1 + Clopper-Pearson), alpha = 2,87e-7 jednostronnie; CCNR: skalarny Bernstein dla Tr[M rho^]. Stwierdzenie zachowawcze: 'certyfikat nieasymptotyczny BE' <=> lam_dolna_emp > 0 ORAZ Tr[M rho] - tau_emp > 1. Zawsze raportowany; planowany budzet dobrany tak, by zdawal w 4 scenariuszach szumu (wybor_scisly.py)",
+ "dodatkowo": "MLE (rho >= 0), bootstrap dwustopniowy, spojnosc kafelkow (chi2, scyzoryk) -- kontrole, nie warunek",
+ "ustalone_utc": "2026-10-03T09:27:03.316568+00:00",
+ "dane_przed_ustaleniem": "brak (nic nie wyslano)"
+}

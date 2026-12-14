@@ -1,0 +1,25 @@
+{
+ "g5_orthogonal": true,
+ "g5^5=1": true,
+ "g3^3=1": true,
+ "group_order": 60,
+ "PK^2=PK": true,
+ "TrPK": "(5+0r5)",
+ "|<psi_k|psi_l>|^2": [
+  "(1/25+0r5)"
+ ],
+ "number_of_h_per_g (set)": [
+  1
+ ],
+ "h_bijection": true,
+ "h_homomorphism": true,
+ "traces (g -> h(g)): count": {
+  "(3+0r5) -> (3+0r5)": 1,
+  "(1/2+1/2r5) -> (1/2+-1/2r5)": 12,
+  "(0+0r5) -> (0+0r5)": 20,
+  "(1/2+-1/2r5) -> (1/2+1/2r5)": 12,
+  "(-1+0r5) -> (-1+0r5)": 15
+ },
+ "number_of_g_with_DxD_preserving_PK": 2,
+ "commutant_dimension": "(2+0r5)"
+}

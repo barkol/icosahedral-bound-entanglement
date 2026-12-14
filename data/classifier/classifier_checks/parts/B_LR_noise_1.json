@@ -1,0 +1,66 @@
+{
+ "T0": 0.9899857121717418,
+ "T1": 0.9438181434370296,
+ "rodziny": {
+  "SEP_szum_Chess_123122": [
+   0,
+   0,
+   85
+  ],
+  "SEP_szum_Chess_231213": [
+   0,
+   0,
+   94
+  ],
+  "SEP_szum_Chess_312121": [
+   0,
+   0,
+   88
+  ],
+  "SEP_szum_Chess_411332": [
+   0,
+   0,
+   108
+  ],
+  "SEP_szum_Horo_0.1": [
+   0,
+   18,
+   87
+  ],
+  "SEP_szum_Horo_0.3": [
+   20,
+   30,
+   83
+  ],
+  "SEP_szum_Horo_0.5": [
+   27,
+   34,
+   94
+  ],
+  "SEP_szum_Horo_0.7": [
+   31,
+   35,
+   85
+  ],
+  "SEP_szum_Horo_0.9": [
+   43,
+   45,
+   101
+  ],
+  "SEP_szum_Pyramid": [
+   0,
+   2,
+   88
+  ],
+  "SEP_szum_Tiles": [
+   0,
+   4,
+   87
+  ]
+ },
+ "n_usunietych_przeciekow": 0,
+ "n_wstrzymanych": 1000,
+ "test_rec0": 0.5008431703204047,
+ "test_fp0": 0,
+ "sekundy": 44
+}

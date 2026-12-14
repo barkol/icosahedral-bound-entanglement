@@ -1,0 +1,26 @@
+{
+ "kontrola_sep_t_min": [
+  -2.487794317822736e-10,
+  "optimal"
+ ],
+ "kontrola_Horodecki05_t_min_k2": [
+  0.05355462802259459,
+  "optimal"
+ ],
+ "Tiles_MN_k2": [
+  0.17801130384362407,
+  "optimal"
+ ],
+ "Tiles_MN_k3": [
+  0.17801136662435457,
+  "optimal"
+ ],
+ "Pyramid_MN_k2": [
+  0.18734577404082278,
+  "optimal"
+ ],
+ "Pyramid_MN_k3": [
+  0.18734580554327837,
+  "optimal"
+ ]
+}

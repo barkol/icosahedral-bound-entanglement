@@ -1,0 +1,15 @@
+table,state,value,range_lo,range_hi,channels_or_rank
+S2_ellipsoid,"Separable, classification set (7{,}500 states)",1.13,0.0,1.85,1--8
+S2_ellipsoid,"Separable, Gurvits--Barnum ball (500 states)",1.84,1.76,1.93,8/8
+S2_ellipsoid,BE Horodecki ($a=0.5$),1.87,nan,nan,7/8
+S2_ellipsoid,"BE chessboard $(1,1,2,1,1,3)$",1.34,nan,nan,5/8
+S2_ellipsoid,"BE chessboard, classification set (2{,}000 states)",1.38,0.97,1.55,4--5
+S2_ellipsoid,BE Tiles,1.47,nan,nan,5/8
+S2_ellipsoid,Maximally entangled $|\Phi^+\rangle$,2.08,nan,nan,8/8
+S3_caratheodory_dF,Separable ($k = 2$--$20$),0.0002,,,varies
+S3_caratheodory_dF,Tiles UPB,0.0435,,,4
+S3_caratheodory_dF,Pyramid UPB,0.0465,,,4
+S3_caratheodory_dF,"Chess($2,3,1,2,1,3$)",0.0084,,,4
+S3_caratheodory_dF,"Chess($3,1,2,1,2,1$)",0.0038,,,4
+S3_caratheodory_dF,Horodecki $a = 0.5$,0.0099,,,7
+S3_caratheodory_dF,Horodecki $a = 0.9$,0.0028,,,7

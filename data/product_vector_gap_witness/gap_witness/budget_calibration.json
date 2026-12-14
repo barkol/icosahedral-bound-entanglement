@@ -1,0 +1,359 @@
+{
+ "stan": "rho_ico",
+ "F": 0.1111111111111111,
+ "m1": 0.2222222222222222,
+ "m2": 0.05555555555555555,
+ "odczyt_na_danych": {
+  "V0": 0.1390520033850573,
+  "V1": 0.11085168879030227,
+  "V2": 0.10373040028833058,
+  "V4": 0.10674059758482568,
+  "kappa4": 10180678.057990564,
+  "P4_sonda": 0.11350482677109308,
+  "m1": 0.21523699915373568,
+  "m2": 0.05210263037184064,
+  "I2": 0.2401476065047588
+ },
+ "warianty": {
+  "ibm_aachen:V1_augmentowany_CSWAP": {
+   "f1": 0.9783303650844927,
+   "f2": 0.7841961553312013,
+   "P_ab": 0.44255,
+   "kafelki": [
+    23,
+    13
+   ],
+   "g": [
+    3.399585452757722,
+    13.573018668858005,
+    1.4809122987947057
+   ],
+   "wyniki": {
+    "F>0 przy 5 sigma | delta = 0%": {
+     "qpu_s": 14.153267905790917,
+     "strzaly_obwodow": [
+      161248.96937309997,
+      484010.95326026966,
+      52809.0169859606
+     ]
+    },
+    "F>0 przy 5 sigma | delta = 1%": {
+     "qpu_s": 16.8491284592749,
+     "strzaly_obwodow": [
+      191963.05877749994,
+      576203.5157860353,
+      62867.87736423882
+     ]
+    },
+    "F>0 przy 5 sigma | delta = 2%": {
+     "qpu_s": 39.31463307164146,
+     "strzaly_obwodow": [
+      447913.8038141668,
+      1344474.8701674165,
+      146691.71384989066
+     ]
+    },
+    "F>0 przy 5 sigma | delta = 3%": {
+     "qpu_s": Infinity,
+     "strzaly_obwodow": null
+    },
+    "sd(F) = 0,005 | delta = 0%": {
+     "qpu_s": 279.5707240650057,
+     "strzaly_obwodow": [
+      3185164.8271229616,
+      9560710.187857175,
+      1043141.0762658882
+     ]
+    },
+    "sd(F) = 0,005 | delta = 1%": {
+     "qpu_s": Infinity,
+     "strzaly_obwodow": null
+    },
+    "sd(F) = 0,005 | delta = 2%": {
+     "qpu_s": Infinity,
+     "strzaly_obwodow": null
+    },
+    "sd(F) = 0,005 | delta = 3%": {
+     "qpu_s": Infinity,
+     "strzaly_obwodow": null
+    },
+    "sd(F) = 0,002 | delta = 0%": {
+     "qpu_s": 1747.317025406286,
+     "strzaly_obwodow": [
+      19907280.16951851,
+      59754438.67410736,
+      6519631.726661802
+     ]
+    },
+    "sd(F) = 0,002 | delta = 1%": {
+     "qpu_s": Infinity,
+     "strzaly_obwodow": null
+    },
+    "sd(F) = 0,002 | delta = 2%": {
+     "qpu_s": Infinity,
+     "strzaly_obwodow": null
+    },
+    "sd(F) = 0,002 | delta = 3%": {
+     "qpu_s": Infinity,
+     "strzaly_obwodow": null
+    }
+   },
+   "delta_max_dla_5sigma": 0.024999999999999998
+  },
+  "ibm_aachen:V2_czystosc_Bell": {
+   "f1": 0.9783303650844927,
+   "f2": 0.9,
+   "P_ab": 0.44255,
+   "kafelki": [
+    23,
+    15
+   ],
+   "g": [
+    1.699792726378861,
+    3.849318571833101,
+    0.9876543209876543
+   ],
+   "wyniki": {
+    "F>0 przy 5 sigma | delta = 0%": {
+     "qpu_s": 1.5252454550675756,
+     "strzaly_obwodow": [
+      26467.227957456016,
+      48403.6439805729,
+      12419.358709038974
+     ]
+    },
+    "F>0 przy 5 sigma | delta = 1%": {
+     "qpu_s": 1.8157683988899709,
+     "strzaly_obwodow": [
+      31508.604711257158,
+      57623.38569115821,
+      14784.950844094014
+     ]
+    },
+    "F>0 przy 5 sigma | delta = 2%": {
+     "qpu_s": 4.236792930743268,
+     "strzaly_obwodow": [
+      73520.07765960008,
+      134454.56661270256,
+      34498.21863621939
+     ]
+    },
+    "F>0 przy 5 sigma | delta = 3%": {
+     "qpu_s": Infinity,
+     "strzaly_obwodow": null
+    },
+    "sd(F) = 0,005 | delta = 0%": {
+     "qpu_s": 30.128305285285435,
+     "strzaly_obwodow": [
+      522809.4411349335,
+      956121.3625792176,
+      245320.66585755988
+     ]
+    },
+    "sd(F) = 0,005 | delta = 1%": {
+     "qpu_s": Infinity,
+     "strzaly_obwodow": null
+    },
+    "sd(F) = 0,005 | delta = 2%": {
+     "qpu_s": Infinity,
+     "strzaly_obwodow": null
+    },
+    "sd(F) = 0,005 | delta = 3%": {
+     "qpu_s": Infinity,
+     "strzaly_obwodow": null
+    },
+    "sd(F) = 0,002 | delta = 0%": {
+     "qpu_s": 188.30190803303398,
+     "strzaly_obwodow": [
+      3267559.0070933346,
+      5975758.51612011,
+      1533254.1616097495
+     ]
+    },
+    "sd(F) = 0,002 | delta = 1%": {
+     "qpu_s": Infinity,
+     "strzaly_obwodow": null
+    },
+    "sd(F) = 0,002 | delta = 2%": {
+     "qpu_s": Infinity,
+     "strzaly_obwodow": null
+    },
+    "sd(F) = 0,002 | delta = 3%": {
+     "qpu_s": Infinity,
+     "strzaly_obwodow": null
+    }
+   },
+   "delta_max_dla_5sigma": 0.024999999999999998
+  },
+  "ibm_kingston:V1_augmentowany_CSWAP": {
+   "f1": 0.957021754302265,
+   "f2": 0.6836921777477447,
+   "P_ab": 0.412675,
+   "kafelki": [
+    23,
+    13
+   ],
+   "g": [
+    3.475279075089799,
+    15.033615950812438,
+    1.6402737887626868
+   ],
+   "wyniki": {
+    "F>0 przy 5 sigma | delta = 0%": {
+     "qpu_s": 16.977053617144687,
+     "strzaly_obwodow": [
+      180535.85503872833,
+      587144.4924162583,
+      64061.61526792991
+     ]
+    },
+    "F>0 przy 5 sigma | delta = 1%": {
+     "qpu_s": 20.210778115648434,
+     "strzaly_obwodow": [
+      214923.63695086705,
+      698981.5385907837,
+      76263.82769991655
+     ]
+    },
+    "F>0 przy 5 sigma | delta = 2%": {
+     "qpu_s": 47.158482269846374,
+     "strzaly_obwodow": [
+      501488.48621869006,
+      1630956.9233784962,
+      177948.9312998054
+     ]
+    },
+    "F>0 przy 5 sigma | delta = 3%": {
+     "qpu_s": Infinity,
+     "strzaly_obwodow": null
+    },
+    "sd(F) = 0,005 | delta = 0%": {
+     "qpu_s": 335.3492072522406,
+     "strzaly_obwodow": [
+      3566140.3464440154,
+      11597915.899580408,
+      1265414.622576393
+     ]
+    },
+    "sd(F) = 0,005 | delta = 1%": {
+     "qpu_s": Infinity,
+     "strzaly_obwodow": null
+    },
+    "sd(F) = 0,005 | delta = 2%": {
+     "qpu_s": Infinity,
+     "strzaly_obwodow": null
+    },
+    "sd(F) = 0,005 | delta = 3%": {
+     "qpu_s": Infinity,
+     "strzaly_obwodow": null
+    },
+    "sd(F) = 0,002 | delta = 0%": {
+     "qpu_s": 2095.932545326504,
+     "strzaly_obwodow": [
+      22288377.165275097,
+      72486974.37237756,
+      7908841.3911024565
+     ]
+    },
+    "sd(F) = 0,002 | delta = 1%": {
+     "qpu_s": Infinity,
+     "strzaly_obwodow": null
+    },
+    "sd(F) = 0,002 | delta = 2%": {
+     "qpu_s": Infinity,
+     "strzaly_obwodow": null
+    },
+    "sd(F) = 0,002 | delta = 3%": {
+     "qpu_s": Infinity,
+     "strzaly_obwodow": null
+    }
+   },
+   "delta_max_dla_5sigma": 0.024999999999999998
+  },
+  "ibm_kingston:V2_czystosc_Bell": {
+   "f1": 0.957021754302265,
+   "f2": 0.87,
+   "P_ab": 0.412675,
+   "kafelki": [
+    23,
+    15
+   ],
+   "g": [
+    1.7376395375448994,
+    3.9890076970906163,
+    1.0217113665389528
+   ],
+   "wyniki": {
+    "F>0 przy 5 sigma | delta = 0%": {
+     "qpu_s": 1.6272635228762853,
+     "strzaly_obwodow": [
+      27946.74653226032,
+      51810.54397346756,
+      13270.323274348782
+     ]
+    },
+    "F>0 przy 5 sigma | delta = 1%": {
+     "qpu_s": 1.9372184796146255,
+     "strzaly_obwodow": [
+      33269.93634792895,
+      61679.21901603282,
+      15798.003898034265
+     ]
+    },
+    "F>0 przy 5 sigma | delta = 2%": {
+     "qpu_s": 4.520176452434129,
+     "strzaly_obwodow": [
+      77629.85147850093,
+      143918.17770407666,
+      36862.00909541331
+     ]
+    },
+    "F>0 przy 5 sigma | delta = 3%": {
+     "qpu_s": Infinity,
+     "strzaly_obwodow": null
+    },
+    "sd(F) = 0,005 | delta = 0%": {
+     "qpu_s": 32.14347699508711,
+     "strzaly_obwodow": [
+      552034.4994026729,
+      1023418.1525623221,
+      262129.84245627222
+     ]
+    },
+    "sd(F) = 0,005 | delta = 1%": {
+     "qpu_s": Infinity,
+     "strzaly_obwodow": null
+    },
+    "sd(F) = 0,005 | delta = 2%": {
+     "qpu_s": Infinity,
+     "strzaly_obwodow": null
+    },
+    "sd(F) = 0,005 | delta = 3%": {
+     "qpu_s": Infinity,
+     "strzaly_obwodow": null
+    },
+    "sd(F) = 0,002 | delta = 0%": {
+     "qpu_s": 200.89673121929445,
+     "strzaly_obwodow": [
+      3450215.621266706,
+      6396363.453514514,
+      1638311.5153517013
+     ]
+    },
+    "sd(F) = 0,002 | delta = 1%": {
+     "qpu_s": Infinity,
+     "strzaly_obwodow": null
+    },
+    "sd(F) = 0,002 | delta = 2%": {
+     "qpu_s": Infinity,
+     "strzaly_obwodow": null
+    },
+    "sd(F) = 0,002 | delta = 3%": {
+     "qpu_s": Infinity,
+     "strzaly_obwodow": null
+    }
+   },
+   "delta_max_dla_5sigma": 0.024999999999999998
+  }
+ }
+}

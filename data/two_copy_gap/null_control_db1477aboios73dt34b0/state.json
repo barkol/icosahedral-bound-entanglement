@@ -1,0 +1,26 @@
+{
+ "plan_hash": "96f6d2e61c0f62c69772ae5da4cfe11da195ecc98de03011a09436ce63ec47a1",
+ "backend": "ibm_aachen",
+ "instance": "ibm-account",
+ "jobs": [
+  {
+   "job_id": "db1477aboios73dt34b0",
+   "submitted_utc": "2026-10-04T12:16:30.138146+00:00",
+   "shots": 1150,
+   "n_pub": 76,
+   "est_kons_s": 29.0282,
+   "remaining_before_s": 46.0,
+   "max_execution_time": 34,
+   "tags": [
+    "protF0-96f6d2e61c",
+    "commit-8ac33c9f99e9",
+    "kontrolaZerowaF",
+    "rho0_separowalny",
+    "ref-db12j6p4b8",
+    "ibm_aachen"
+   ],
+   "git_commit": "8ac33c9f99e91fa31835e9495aec6e0f2d1f6bbc",
+   "hash_publiczny": "https://gist.github.com/barkol/cf80aec53b996b8e48a49528caf49e0d"
+  }
+ ]
+}
